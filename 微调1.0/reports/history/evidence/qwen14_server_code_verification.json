@@ -1,0 +1,19 @@
+{
+  "local_sha256": "59340be760548e7fffefee18d0fb20b05646440208363f94bf3f3986523b1c7d",
+  "server_file_sha256": "b71c832c0c0138ea8f0790a833291e363de169a413ca38f3387692d5da13186a",
+  "run_config_sha256": "b71c832c0c0138ea8f0790a833291e363de169a413ca38f3387692d5da13186a",
+  "ast_equal": true,
+  "equal_after_trailing_whitespace_normalization": true,
+  "diff": [
+    "--- local\n",
+    "+++ server\n",
+    "@@ -289,5 +289,4 @@\n",
+    " \n",
+    " \n",
+    " if __name__ == \"__main__\":\n",
+    "-    main()\n",
+    "-    ",
+    "+    main()"
+  ],
+  "matches_run_config": true
+}

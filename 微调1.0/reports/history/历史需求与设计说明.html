@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交易客服模型微调｜项目需求与设计说明</title>
+<style>
+:root{--ink:#203047;--muted:#5e6c80;--blue:#245bc4;--line:#dfe5ed;--pale:#f1f5fb;--amber:#8b5b10}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2f4f7;color:var(--ink);font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:32px auto;background:#fff;padding:44px 56px;border:1px solid var(--line);border-radius:12px}h1{font-size:30px;margin:8px 0 12px;line-height:1.4}h2{font-size:22px;margin:36px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:15px}h3{font-size:17px;margin:23px 0 9px}p{margin:9px 0}.meta{font-size:13px;color:var(--muted)}.label{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:750}.tags{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.tag{padding:3px 11px;border-radius:20px;background:var(--pale);font-size:12px}.pending{background:#fff5df;color:var(--amber)}.note{padding:13px 17px;background:var(--pale);border-left:3px solid var(--blue);margin:17px 0}.note.warn{background:#fff8e9;border-color:#c38b31}nav{display:flex;gap:10px 17px;flex-wrap:wrap;padding:15px 0}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}th{background:#f5f7fa;text-align:left}ul,ol{padding-left:23px}li{margin:5px 0}code{font:13px/1.6 Consolas,monospace;background:#edf1f6;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}pre{padding:16px 19px;overflow:auto;background:#17263b;color:#edf4ff;border-radius:7px;line-height:1.7;font-size:13px}pre code{background:transparent;color:inherit;padding:0}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}.flow span{padding:9px 13px;border:1px solid #cad8ee;border-radius:6px;background:#f5f8ff}.flow b{color:#8494ad}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{padding:16px;border:1px solid var(--line);border-radius:7px}.box strong{display:block;margin-bottom:5px}summary{cursor:pointer;color:var(--muted);font-size:13px}details{margin:13px 0}.toolbar{display:flex;justify-content:space-between;align-items:center}button{font:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 13px;background:white;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #8cb2f3;outline-offset:3px}.small{font-size:13px;color:var(--muted)}.table-wrap{overflow-x:auto}footer{margin-top:32px;padding-top:13px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:750px){main{margin:0;border:0;border-radius:0;padding:24px 18px}h1{font-size:25px}.columns{grid-template-columns:1fr}table{font-size:13px}th,td{padding:8px}}
+@media print{body{background:white;font-size:10.5pt}main{max-width:none;border:0;margin:0;padding:0}nav,.toolbar button{display:none}h1{font-size:23pt}h2{font-size:16pt;break-after:avoid}h3{break-after:avoid}tr,.box,.note{break-inside:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3f6;color:#111;break-inside:avoid}pre code{color:inherit}details{display:none}a{color:inherit}table{font-size:9pt}.table-wrap{overflow:visible}}
+</style>
+</head>
+<body><main>
+<div class="toolbar"><span class="label">VIBE CODING 工程实践 · PRD + SPEC</span><button onclick="window.print()">打印 / 保存为 PDF</button></div>
+<h1>交易客服模型微调<br>项目需求与设计说明</h1>
+<p class="meta">版本：v1.0　｜　日期：2026-11-22　｜　对象：手写代码项目　｜　形式：个人课程项目</p>
+<div class="tags"><span class="tag">需求与设计：本文整理</span><span class="tag">代码审核：用户已完成</span><span class="tag pending">测试验收：待开展</span><span class="tag pending">交付与部署：未完成</span></div>
+<div class="note"><strong>项目现状：</strong>训练、评测与结构校验代码主体已编写，用户已说明代码审核完成。数据转换、命令行帮助及 8 项校验单元测试已做局部自测；GPU 模型加载、实际基线、训练、微调后评测及完整验收尚未开展。本文只描述这份手写版，不引用另一套历史实验的成绩作为本项目结果。</div>
+<nav aria-label="文档目录"><a href="#requirements">1 需求分析</a><a href="#acceptance">2 验收与追踪</a><a href="#architecture">3 系统设计</a><a href="#contracts">4 数据与接口</a><a href="#implementation">5 技术与运行</a><a href="#delivery">6 后续测试与交付</a></nav>
+
+<h2 id="requirements">1. 需求分析（PRD）</h2>
+<h3>1.1 背景与目标</h3>
+<p>交易客服需要根据用户消息、历史对话、已有状态及核验事实判断诉求。通用模型可能重复追问、混淆订单或账户、缺少证据却下结论。是否存在这些问题、微调能否改善，要通过实际基线与同条件对比确认。</p>
+<p>本项目使用一个共用的接待模型进行 QLoRA 微调，学习意图识别、信息提取、必要澄清和人工交接建议。模型输出结构化接待决策，由客服程序校验和执行后续操作。</p>
+<h3>1.2 范围</h3>
+<div class="columns"><div class="box"><strong>本期完成</strong>整理合成数据；运行基础模型；训练并保存 adapter；TensorBoard 查看曲线；比较微调前后输出；检查 JSON 与结构；形成真实结果和运行说明。</div><div class="box"><strong>后续接入</strong>将模型封装为推理接口，连接客服测试环境，验证状态管理、业务工具和异常处理。当前未实现 HTTP 服务、生产部署或真实资金操作。</div></div>
+<p>场景覆盖订单结果咨询、账户与资金诉求、行情问题及相关投诉，但本期训练对象是<strong>接待决策</strong>，不承诺完成端到端订单核查或故障诊断。先查询哪些事实由决策与程序共同安排；没有真实结果不能说“已查询”“已退款”或“已接入人工”。</p>
+<table><thead><tr><th>职责</th><th>边界</th></tr></thead><tbody>
+<tr><td>微调模型</td><td>理解诉求，提出路由、槽位变化、澄清、待办和交接建议。</td></tr>
+<tr><td>知识库</td><td>提供产品规则、操作说明、政策及版本；可变业务配置不固化为模型永久记忆。</td></tr>
+<tr><td>工具与客服程序</td><td>提供订单、账户、行情等当前事实；执行身份和访问范围校验、状态更新及真实业务动作。本期使用合成输入，不调用生产系统。</td></tr>
+</tbody></table>
+<h3>1.3 用户故事与角色权限</h3>
+<ul><li>作为项目开发者，我希望用统一脚本训练、评估模型，并能查到原始回答，判断微调是否值得使用。</li><li>作为客服接入方，我希望模型返回固定结构、有依据的接待建议，避免重复追问和错误执行。</li><li>作为课程评审者，我希望看到需求、代码、验证证据和实际结果之间的对应关系。</li></ul>
+<table><thead><tr><th>角色</th><th>允许操作</th><th>权限实现方式</th></tr></thead><tbody>
+<tr><td>开发者 / 实验操作者</td><td>维护数据与代码、执行训练和评测、保存实验文件。</td><td>本地或服务器文件与账号权限；不额外建设账户系统。</td></tr>
+<tr><td>教师 / 项目评审者</td><td>查看文档、代码、脱敏样例、日志和结果。</td><td>交付文件只读查看，不授予云主机凭据或业务操作权限。</td></tr>
+<tr><td>客服后端（后续）</td><td>提交受控上下文、读取接待决策。</td><td>接口接入时再实施鉴权；终端用户不能直接控制训练、文件或业务工具。</td></tr>
+</tbody></table>
+<p class="small">这是角色与操作边界说明，不表示已经实现 RBAC 模块。课程项目无需照搬大型系统的复杂权限平台。</p>
+
+<h2 id="acceptance">2. 功能需求、验收与追踪</h2>
+<p>P0 为本期必需；P1 为后续接入。下表同时作为简化的需求追踪矩阵（RTM）。“代码已写”不等于“运行验收通过”。</p>
+<div class="table-wrap"><table><thead><tr><th>编号 / 优先级</th><th>需求</th><th>设计与代码</th><th>验收方式</th><th>现状</th></tr></thead><tbody>
+<tr><td>FR-01 / P0</td><td>读取数据并分离输入与答案。</td><td><code>data.py</code></td><td>训练含目标回答；推理 messages 不含 target；原始数据不被修改。</td><td>已写，局部自测通过。</td></tr>
+<tr><td>FR-02 / P0</td><td>运行基础模型并记录真实输出。</td><td><code>evaluate.py</code></td><td>逐条保存编号、输入、原始回答与耗时；中断结果不能冒充完整评测。</td><td>已写，GPU 待验证。</td></tr>
+<tr><td>FR-03 / P0</td><td>QLoRA 训练，保存最佳 adapter。</td><td><code>train.py</code></td><td>量化及梯度有效；验证 loss 可用；导出 adapter 能重新加载。</td><td>已写，GPU 待验证。</td></tr>
+<tr><td>FR-04 / P0</td><td>查看训练曲线与 checkpoint。</td><td><code>SFTConfig</code>、TensorBoard</td><td>日志可打开，显示训练 loss、验证 loss、学习率；最佳 checkpoint 有记录。</td><td>配置已写，待运行。</td></tr>
+<tr><td>FR-05 / P0</td><td>校验并评分，定位格式错误。</td><td><code>validation.py</code>、<code>evaluate.py</code></td><td>区分解析失败、结构失败、答案不匹配；输出错误位置。</td><td>8 项局部单元测试通过。</td></tr>
+<tr><td>FR-06 / P0</td><td>同条件比较 A/B，记录失败和退步。</td><td><code>evaluate.py</code>及结果说明</td><td>同一独立测试集、规则和生成参数；输出分项指标、案例与局限。</td><td>基础评分已写，实际对比和业务复核待做。</td></tr>
+<tr><td>FR-07 / P0</td><td>形成可复现交付材料。</td><td>源码、环境记录、数据说明、运行与结果文档</td><td>按说明可复查结果、定位模型版本及 adapter；不包含凭据。</td><td>本文整理需求与设计；其余交付待完成。</td></tr>
+<tr><td>FR-08 / P1</td><td>接入客服测试环境。</td><td>后续推理接口与客服适配</td><td>完整多轮联调、结构异常及超时处理通过后，再评估上线。</td><td>仅设计，未实现。</td></tr>
+</tbody></table></div>
+<h3>2.1 核心验收标准（Given / When / Then）</h3>
+<table><thead><tr><th>对应需求</th><th>Given：条件</th><th>When：动作</th><th>Then：期望</th></tr></thead><tbody>
+<tr><td>FR-01</td><td>一条带 target 的合成样例。</td><td>构造推理消息。</td><td>只有 system/user；target 留在程序侧评分。</td></tr>
+<tr><td>FR-02、06</td><td>历史已索取订单号，当前消息提供有效订单号。</td><td>模型提出接待决策。</td><td>继续订单问题，提取正确编号，按规则进入查询；不重复索取编号、不编造盈亏。</td></tr>
+<tr><td>FR-05</td><td>回答缺 route、字段类型错误或有多余字段。</td><td>进行 Schema 校验。</td><td>结构失败并提供错误位置；不自动补成正确答案。</td></tr>
+<tr><td>FR-03、04</td><td>环境和数据检查通过。</td><td>完成两轮训练。</td><td>得到训练日志、验证结果、checkpoint 和选中的 adapter；按验证 loss 选择 best。</td></tr>
+<tr><td>FR-06</td><td>A/B 使用同一冻结测试集。</td><td>汇总结果并复核案例。</td><td>报告真实差异、失败和退步；若未改善，如实结论，不为了达标伪造提升。</td></tr>
+</tbody></table>
+<h3>2.2 非功能要求</h3>
+<ul><li><strong>可复现：</strong>记录基座版本、依赖版本、随机种子、数据版本和实际命令；本期限定单卡运行。当前完整训练依赖锁定尚未完成。</li><li><strong>资源可控：</strong>先做小规模检查，再执行正式任务；按实际 GPU 单价与运行时长统计费用，不预设耗时或准确率提升。</li><li><strong>可观察：</strong>训练有 TensorBoard 日志；评测保留逐条原始输出及耗时；不覆盖已有实验结果。</li><li><strong>数据边界：</strong>全部使用合成身份与订单；同源案例分组隔离，测试集不参与训练、选 checkpoint 或反复调提示词。</li><li><strong>性能记录：</strong>记录单条推理耗时及运行环境。课程实验不设置“5000 并发”“P95 &lt; 300ms”等未经测量的生产指标。</li></ul>
+
+<h2 id="architecture">3. 系统设计（SPEC）</h2>
+<h3>3.1 架构选择与模块</h3>
+<p>采用<strong>一个 Python 项目 + JSONL 文件 + 单卡训练与推理</strong>。现阶段使用命令行和 TensorBoard，模型存本地目录，不引入数据库、微服务、消息队列或额外管理后台。</p>
+<pre><code>手写代码/
+├── src/trading_support_ft/
+│   ├── data.py          # 数据读取与消息转换
+│   ├── train.py         # 检查、QLoRA、训练及保存
+│   ├── evaluate.py      # 模型加载、生成、记录与评分
+│   └── validation.py    # JSON 与 Schema 校验
+├── data/raw/            # 合成样例、输出 Schema
+├── tests/               # 校验与评分单元测试
+├── requirements-validation.txt
+└── outputs/             # 运行时生成：日志、adapter、评测结果</code></pre>
+<p class="small">模型目录由命令行指定，不要求放在项目内。<code>outputs/</code> 是计划的运行产物位置；当前不表示已经生成模型或实验结果。</p>
+<h3>3.2 运行流程</h3>
+<div class="flow" aria-label="项目流程"><span>冻结数据与规则</span><b>→</b><span>A 基础模型评测</span><b>→</b><span>QLoRA 训练</span><b>→</b><span>B 加载 adapter 评测</span><b>→</b><span>对比与交付</span></div>
+<p>A 与 B 是两种模型状态，不是两份数据。开发探针先用于流程验证和定位问题；独立测试在条件固定后运行。两组共用相同输入、量化方式、提示词与生成配置。</p>
+<details><summary>查看业务流程 Mermaid 源码（便于课程提交）</summary><pre><code>flowchart LR
+  D[冻结数据与规则] --> A[A 基础模型评测]
+  A --> T[QLoRA 训练与验证]
+  T --> B[B 基座加 adapter 评测]
+  B --> R[对比结果与失败案例]
+  R --> H[整理交付]
+  H -.后续.-> S[客服测试环境接入]</code></pre></details>
+<h3>3.3 单条评测时序</h3>
+<pre><code>操作者 → evaluate.py：指定模型、数据和输出路径
+evaluate.py → data.py：读取样例，生成不含答案的 messages
+evaluate.py → 模型：只发送 messages
+模型 → evaluate.py：原始回答
+evaluate.py → 结果文件：保存输入、回答、编号、耗时
+evaluate.py → validation.py：解析 JSON，检查 Schema
+evaluate.py → 标准答案：按 id 对照并汇总指标</code></pre>
+<details><summary>查看时序 Mermaid 源码</summary><pre><code>sequenceDiagram
+  participant E as 评测程序
+  participant D as 数据模块
+  participant M as 模型
+  participant V as 校验模块
+  E->>D: 读取评测样例
+  D-->>E: messages 与程序侧 target
+  E->>M: 仅 messages
+  M-->>E: 原始回答
+  E->>E: 写入 JSONL
+  E->>V: 解析与结构校验
+  V-->>E: 通过状态及错误位置
+  E->>E: 对照 target 汇总</code></pre></details>
+
+<h2 id="contracts">4. 数据、接口与交互设计</h2>
+<h3>4.1 数据存储与关系</h3>
+<table><thead><tr><th>数据</th><th>用途与字段</th><th>当前情况</th></tr></thead><tbody>
+<tr><td>训练样例</td><td><code>id / context / model_messages / target</code>；训练时转为 prompt + completion。</td><td><code>train.jsonl</code>，200 条合成样例。</td></tr>
+<tr><td>验证样例</td><td>格式同训练集，用于 eval_loss 与 best 选择，不更新模型参数。</td><td><code>validation.jsonl</code>，40 条。</td></tr>
+<tr><td>开发探针</td><td>观察基线问题与检查评测流程；来自训练开发数据。</td><td><code>development_probe.jsonl</code>，12 条，不是独立测试集。</td></tr>
+<tr><td>独立测试集</td><td>与训练、验证按原始案例分组隔离；A/B 共用。</td><td>当前手写目录未放入 <code>test.jsonl</code>；正式运行前补齐并审查分组、冻结版本。若复用历史测试，须说明其已知性。</td></tr>
+<tr><td>Schema</td><td><code>ReceptionDecision</code> 的结构、类型及枚举约束。</td><td><code>reception_decision_schema.json</code>；与当前样例内嵌 Schema 已做一致性检查。</td></tr>
+<tr><td>评测记录</td><td><code>id / messages / target / raw_reply / elapsed_seconds</code>。</td><td>运行后逐行写入新 JSONL；评分指标当前打印到终端，交付时另存报告。</td></tr>
+</tbody></table>
+<p>文件关系：同一个样例 id 对应 A、B 各一条结果；一条实验运行关联模型版本、数据版本及多条结果。无需建设数据库。</p>
+<details><summary>查看逻辑数据关系 Mermaid 源码</summary><pre><code>erDiagram
+  SAMPLE ||--o{ RESULT : 对应
+  RUN ||--o{ RESULT : 产生
+  SAMPLE {
+    string id
+    json context
+    json target
+  }
+  RUN {
+    string arm
+    string model_version
+    string data_version
+  }
+  RESULT {
+    string sample_id
+    string raw_reply
+    float elapsed_seconds
+  }</code></pre><p class="small">逻辑关系图用于说明追踪方式；RUN 版本信息计划记录在实验说明中，当前没有 RUN 数据表或自动清单功能。</p></details>
+<h3>4.2 核心函数与输出契约</h3>
+<table><thead><tr><th>接口</th><th>输入 → 输出</th></tr></thead><tbody>
+<tr><td><code>load_training_datasets(data_dir)</code></td><td>训练/验证文件目录 → messages 数据集；随后由 to_prompt_completion 转成输入与目标两部分。</td></tr>
+<tr><td><code>train(model_path, data_dir, output_dir)</code></td><td>本地基座、数据、新目录 → checkpoint、TensorBoard 日志、best adapter 与训练状态。</td></tr>
+<tr><td><code>load_evaluation_model(model_path, adapter_path=None)</code></td><td>无 adapter 为 A 组；指定 adapter 为 B 组 → 模型与 tokenizer。</td></tr>
+<tr><td><code>run_evaluation(...)</code></td><td>模型与评测数据 → 原始结果 JSONL；只把 messages 送给模型。</td></tr>
+<tr><td><code>score_evaluation(result_path, dataset)</code></td><td>完整结果与原评测集 → 解析、结构、完全匹配的数量及比例，并附逐条错误。</td></tr>
+</tbody></table>
+<p>接待输出遵循 <code>finance-reception-v2</code>：包含 <code>route</code>、<code>intents</code>、<code>slot_changes</code>、<code>conflicts</code>、<code>next_step</code>、待办与交接字段。完整字段以项目 Schema 为准。</p>
+<div class="note"><strong>结构正确 ≠ 业务正确。</strong> 订单号格式合法但来自编造，仍可能通过 Schema。完整答案匹配又可能把合理的不同措辞判为不匹配，因此需要补充业务案例复核，不把当前三项指标直接称为生产客服准确率。</div>
+<h3>4.3 当前交互原型</h3>
+<pre><code>[命令行运行]
+模型目录：由 --model-path 指定
+评测文件：由 --data-path 指定
+Adapter ：不传 = 基础模型；传入 = 微调模型
+结果位置：由 --output-path 指定
+
+[结果查看]
+样例编号 | 原始回答 | JSON解析 | 结构校验 | 完全匹配 | 耗时
+
+[训练观察]
+TensorBoard → 训练 loss / 验证 loss / 学习率</code></pre>
+<p class="small">这是命令行与结果查看的文字原型。当前没有 Web 管理页面；结果表是后续报告的呈现约定。</p>
+<h3>4.4 客服接入接口草案（P1，未实现）</h3>
+<p>后续由客服后端整理上下文并调用单独的推理服务。固定系统规则与输出 Schema 由服务端管理，返回经过结构校验的接待决策。业务授权、事实核验和执行仍由客服程序负责。</p>
+<pre><code>openapi: 3.1.0
+info:
+  title: 客服接待推理接口（设计草案）
+  version: 0.1.0
+paths:
+  /reception/decide:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [context]
+              properties:
+                context:
+                  type: object
+      responses:
+        '200':
+          description: 接待决策，仅为提议
+          content:
+            application/json:
+              schema:
+                $ref: './data/raw/reception_decision_schema.json'
+        '422':
+          description: 输入校验失败
+        '502':
+          description: 模型输出无效，交由客服程序回退
+        '503':
+          description: 推理不可用或超时</code></pre>
+<p class="small">仅定义未来接口方向，不是当前可调用 API。context 的完整字段、鉴权、限流和超时值在客服联调前补齐；不允许将未校验输出直接触发资金或人工队列操作。</p>
+
+<h2 id="implementation">5. 技术选择与运行设计</h2>
+<h3>5.1 简化架构决策（ADR）</h3>
+<table><thead><tr><th>决策</th><th>理由</th></tr></thead><tbody>
+<tr><td>一个共享接待模型</td><td>统一意图、澄清和交接行为；先不为每个智能体分别训练。</td></tr>
+<tr><td>QLoRA + SFTTrainer</td><td>使用四位基座和可训练 LoRA 参数；沿用老师的框架路线，训练循环不手写。</td></tr>
+<tr><td>prompt / completion 格式</td><td>用 <code>completion_only_loss=True</code> 明确只监督目标回答，避免依赖 assistant 范围模板标记；实际监督范围仍需运行验证。</td></tr>
+<tr><td>直接加载 adapter</td><td>便于同基座切换 A/B，减少完整权重副本；部署需要时再单独验证合并方案。</td></tr>
+<tr><td>本地文件与单机 CLI</td><td>满足个人实验和课程交付；先不引入数据库或微服务。</td></tr>
+</tbody></table>
+<h3>5.2 当前代码中的主要配置</h3>
+<table><thead><tr><th>项目</th><th>设计值 / 当前状态</th></tr></thead><tbody>
+<tr><td>基座</td><td>Qwen/Qwen3-4B-Instruct-2507；目标固定版本 <code>cdbee75f17c01a7cc42f958dc650907174af0554</code>。代码接收本地路径，不会自动核验该版本，运行前核对权重来源。</td></tr>
+<tr><td>量化与 LoRA</td><td>NF4、double quant、BF16；r=16、alpha=32、dropout=0.05，目标层 q/k/v/o_proj。</td></tr>
+<tr><td>训练</td><td>2 epochs；单卡 batch=1；梯度累积=8；学习率 1e-4；warmup_ratio=0.05；cosine；随机种子 20261121。</td></tr>
+<tr><td>长度与保存</td><td>完整训练序列上限 6144 tokens，超长报错；每 epoch 验证并保存，最多保留两个 checkpoint，按最低 eval_loss 回载并导出 best。</td></tr>
+<tr><td>推理与日志</td><td>单条生成、do_sample=False、最多生成 768 tokens；训练每个优化器步记录日志到 output_dir/logs。</td></tr>
+<tr><td>依赖</td><td>PyTorch、Transformers、TRL、PEFT、bitsandbytes、datasets、TensorBoard、jsonschema。当前只固定校验依赖 jsonschema==4.23.0；完整训练环境需 GPU 试跑后锁定。</td></tr>
+</tbody></table>
+<p>配置为当前代码设计，不代表已完成运行。显存、总时长与费用以实际测量为准；不默认增加数据、训练轮数或额外租用资源。</p>
+<h3>5.3 部署拓扑与运行位置</h3>
+<pre><code>本机：编写代码 / 查看样例 / 单元测试 / 阅读结果
+  │ 上传项目、指定模型路径
+  ▼
+云 GPU：模型权重 + 单卡 CLI 训练/评测 + TensorBoard 日志
+  │ 下载 adapter、日志、原始评测结果
+  ▼
+本机：复核对照结果、整理课程交付
+
+后续：客服后端 → 内网推理服务（基座 + adapter）
+                   ↓ 接待提议
+      客服程序校验 → 状态更新 / 知识库 / 业务工具</code></pre>
+<details><summary>查看部署 Mermaid 源码</summary><pre><code>flowchart TB
+  L[本机：开发与局部自测] -->|上传| G[单卡 GPU：训练与评测]
+  G --> W[adapter 与日志]
+  W -->|取回| R[本机：报告与交付]
+  C[后续客服后端] -.受控输入.-> I[后续内网推理服务]
+  I -.决策提议.-> C
+  C --> V[程序校验与业务工具]</code></pre></details>
+<p>本机曾确认 PyTorch 为 CPU 版，并出现 NumPy 依赖兼容提示；延后导入只隔离了纯校验路径，没有修复完整环境。GPU 训练环境重新核对，不直接宣称现有依赖兼容。</p>
+
+<h2 id="delivery">6. 后续测试、交付与待确认项</h2>
+<h3>6.1 实施顺序与状态</h3>
+<table><thead><tr><th>步骤</th><th>依赖与工作</th><th>状态</th></tr></thead><tbody>
+<tr><td>1 需求与设计</td><td>以用户业务背景、教师阶段 2/3 要求及现有代码整理本文，供本人核对。</td><td>本文已编写，未代填需求/设计签字。</td></tr>
+<tr><td>2 编码与审核</td><td>数据、训练、评测、校验模块主体。</td><td>已编写；用户已说明代码审核完成。</td></tr>
+<tr><td>3 环境与小规模检查</td><td>租到 GPU 后安装并锁定依赖；核对模型版本、NF4/BF16、监督范围、最长输入、显存、保存与重新加载。</td><td>待执行；当前脚本没有独立的短训练命令开关，试跑方式届时明确。</td></tr>
+<tr><td>4 基线 → 训练 → 微调后评测</td><td>确认开发探针及独立测试集边界，固定运行条件，记录 A/B 原始输出。</td><td>手写版尚未执行。</td></tr>
+<tr><td>5 测试验收与报告</td><td>汇总指标、逐例核查业务效果、保留退步和失败，并检查产物能复载。</td><td>待开展。</td></tr>
+<tr><td>6 交付与后续接入</td><td>整理源码和证据包；之后再完成客服接口与测试环境联调。</td><td>未交付、未部署。</td></tr>
+</tbody></table>
+<h3>6.2 测试计划（不是已完成的测试报告）</h3>
+<ul><li><strong>已有局部自测：</strong>8 项校验与评分单元测试通过，覆盖合法目标、缺字段、类型错误、多余字段、非法 JSON、重复键、错误根类型、结构与业务正确性区别、聚合完整性及样例 Schema 一致性。</li><li><strong>待做 GPU 检查：</strong>量化加载、实际 loss/梯度、completion 监督边界、显存和长度预算、TensorBoard 日志、checkpoint 与 adapter 重新加载。</li><li><strong>待做效果验收：</strong>同一独立测试集的 A/B 三项基础指标及人工业务案例复核；分别列出改善、退步和共同失败。</li><li><strong>验收判断：</strong>允许实验结论为“未证明改善”。实验交付完整与模型可部署是两项不同判断；不能因训练完成就接入生产。</li></ul>
+<h3>6.3 待交付清单</h3>
+<table><thead><tr><th>材料</th><th>说明</th><th>状态</th></tr></thead><tbody>
+<tr><td>需求与设计说明</td><td>本文，覆盖 PRD、SPEC、验收和需求追踪。</td><td>已编写。</td></tr>
+<tr><td>源码与数据说明</td><td>四个核心模块、来源与划分说明、Schema、固定版本和依赖记录。</td><td>源码已有，完整复现说明待补。</td></tr>
+<tr><td>模型与训练证据</td><td>最佳 adapter、基座版本说明、TensorBoard 日志、checkpoint 选择依据。</td><td>待运行产生。</td></tr>
+<tr><td>评测与失败案例</td><td>A/B 原始结果、统计口径、业务复核及未改善/退步案例。</td><td>待运行与整理。</td></tr>
+<tr><td>运行演示与接入说明</td><td>命令行操作演示；若开展 P1，再补服务启动、协议和联调说明。</td><td>待验证与交付。</td></tr>
+</tbody></table>
+<h3>6.4 待确认项与确认记录</h3>
+<ul><li>运行资源：实际租用显卡、可用显存、单价和本轮费用上限，由项目负责人在运行前确定。</li><li>独立测试：确定测试集来源及是否已用于先前调试；锁定分组和版本，避免测试泄漏。</li><li>环境：完成依赖兼容验证并生成版本清单；确认本地模型确为目标版本。</li><li>客服接入：确定测试环境、鉴权、输入契约和错误回退方式后再实施 P1。</li></ul>
+<p><strong>代码审核记录：</strong>用户在本次需求中明确说明“代码审核我已经审核过了”。本文据此记录状态，不补造审核签字、检查明细或生产批准。</p>
+<p><strong>需求 / 设计核对：</strong>待项目负责人阅读本文后确认。本文是基于已开展工作整理的课程材料，不虚构事前签字时间，也不表示测试与交付已经完成。</p>
+<footer>编写依据：用户提供的交易客服业务背景、当前手写代码与教师“需求分析 / 系统设计”要求。采用适合个人工程实践的简化实现；不套用截图中 EPMS 示例的微服务数量、并发目标或权限角色数量。</footer>
+</main></body></html>

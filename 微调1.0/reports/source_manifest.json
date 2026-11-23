@@ -1,0 +1,30 @@
+{
+  "assembled_date": "2026-11-23",
+  "source": "既有交易客服微调项目",
+  "originals_preserved": true,
+  "changes": [
+    "按职责迁移脚本并修正项目根路径",
+    "data.py去掉仅用于逐段打印的主入口，保留全部数据转换函数",
+    "新增文档、离线评分入口和示例推理入口"
+  ],
+  "copied_data_sha256": {
+    "development_probe.jsonl": "86b8c6eac4eec269e1a6a7dc82072d4661b865fd35338bb47cbe3e2658f20002",
+    "reception_decision_schema.json": "34610213ffc8efc389525ff1337347e3943330220562319fd859f3a4ca78d3ab",
+    "train.jsonl": "a2f96c736f36707a80f6d5c9d8d4eb150aca456993ee3494541630adaf0e8523",
+    "validation.jsonl": "a3cd14cdbb269cbaa4238a3c006483f0b9c7d80b498fb2bf288bb12edf7bcab4"
+  },
+  "adapter_sha256": {
+    "adapter_config.json": "f6262cfeae5b8a23b3b9baef2d9cb6c58e93b96df61f69583a03247078737162",
+    "adapter_model.safetensors": "90a5c3e2034bd272feec23e0ef70a3c39ed9a4de2bbe6628619a8ff30d8a1387",
+    "added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+    "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "README.md": "01516ea16186e1486e70f25f2f119fa7f3dc02d3a7cd56335559a157ee0036c7",
+    "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+    "training_args.bin": "4fcc97beb2eabb41373d218f9889e0b73cf323a6efb2f4a08c86943b281ed38d",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "weights_distribution": "权重仅随本地交付包提供；Git仓库不包含权重。"
+}

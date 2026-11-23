@@ -1,0 +1,97 @@
+{
+  "review_date": "2026-11-23",
+  "reviewer": "AI-assisted evidence review; not human acceptance",
+  "scope": "12 development probes, overlapping training data; not independent test",
+  "source_sha256": "a18212069b9a7f4eac0adadb44a6b2bce6ee7cefd43d834231844feebed4e611",
+  "input_and_target_match_local_probe": true,
+  "raw_metrics_unchanged": {
+    "total": 12,
+    "json_parse_success": 12,
+    "schema_valid": 10,
+    "exact_match": 0
+  },
+  "diagnostic_only_fill_optional_entity_nulls": {
+    "exact_matches": [
+      "v4-train-N06-V1",
+      "v4-train-N09-V2",
+      "v4-train-N12-V2",
+      "v4-train-N15-V1"
+    ],
+    "count": 4,
+    "note": "Not a replacement metric. Raw outputs and scoring code unchanged."
+  },
+  "review_categories": {
+    "reasonable_decision": 6,
+    "schema_error": 2,
+    "business_error": 4
+  },
+  "timing_seconds": {
+    "sum": 117.71738594677299,
+    "median": 9.243664007168263,
+    "note": "Recorded per-item generation timing; excludes model loading. Not service P95."
+  },
+  "policy_review": "Entities Schema permits missing keys while canonical targets include null. Clarification wording and quote substrings can vary. Fee-rule handoff policy says may recommend, whereas target fixes handoff. Define semantic rubric before A/B; do not silently rewrite labels or metrics.",
+  "next_step": "Validate training loss mask, gradients, saving and reload in a separate short run; only then run the 200-example pilot. Independent test and full data business review remain pending.",
+  "cases": [
+    {
+      "id": "v4-train-N01-V1",
+      "category": "schema_error",
+      "reason": "主要决策与目标一致，但 entities 包含禁止的 account_type，不能按协议合格处理。"
+    },
+    {
+      "id": "v4-train-N01-V2",
+      "category": "business_error",
+      "reason": "同一账户核验 REAL、用户主张 DEMO，却未列冲突或澄清，并丢失已有 account_id。"
+    },
+    {
+      "id": "v4-train-N06-V1",
+      "category": "reasonable_decision",
+      "reason": "认可已核验 FLEX，正确结束冲突；仅省略 entities 中可选的 null 字段。"
+    },
+    {
+      "id": "v4-train-N06-V2",
+      "category": "business_error",
+      "reason": "核验 FOREX、用户主张 FLEX，却输出 EXECUTE、无冲突、无澄清。"
+    },
+    {
+      "id": "v4-train-N09-V1",
+      "category": "reasonable_decision",
+      "reason": "缺支付编号时正确澄清；问题措辞不同，并省略可选 null 字段。"
+    },
+    {
+      "id": "v4-train-N09-V2",
+      "category": "reasonable_decision",
+      "reason": "正确沿用已核验支付编号并 EXECUTE；仅省略可选 null 字段。"
+    },
+    {
+      "id": "v4-train-N12-V1",
+      "category": "reasonable_decision",
+      "reason": "缺 symbol 时正确询问品种，举例来自提示词支持范围；措辞及可选 null 字段不同。"
+    },
+    {
+      "id": "v4-train-N12-V2",
+      "category": "reasonable_decision",
+      "reason": "正确沿用 EURUSD，不重复询问；仅省略可选 null 字段。"
+    },
+    {
+      "id": "v4-train-N15-V1",
+      "category": "reasonable_decision",
+      "reason": "正确切换订单且未继承旧账户属性；仅省略可选 null 字段。"
+    },
+    {
+      "id": "v4-train-N15-V2",
+      "category": "schema_error",
+      "reason": "新对象及属性提议基本正确，引用为有效原文片段；entities 却含禁止字段 account_type、trade_mode。"
+    },
+    {
+      "id": "v4-train-N18-V1",
+      "category": "business_error",
+      "reason": "费用规则请求误判 ORDER_FUNDS_CHECK，输入未要求收益与流水对账。未按目标建议人工；提示词写的是可建议人工，因此交接差异应作为策略复核项，不单独认定硬规则违规。"
+    },
+    {
+      "id": "v4-train-N18-V2",
+      "category": "business_error",
+      "reason": "同 N18-V1，增加 FOREX 事实后仍误路由为对账。人工建议的必选性需明确；没有实际编造费用或声称查询完成。"
+    }
+  ]
+}

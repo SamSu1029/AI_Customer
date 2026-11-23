@@ -1,0 +1,220 @@
+{
+  "scope": "200-sample QLoRA pilot; validation used for checkpoint selection, not independent quality evaluation",
+  "model": "Qwen/Qwen3-14B",
+  "enable_thinking": false,
+  "T": 20971520,
+  "optimizer_steps": 50,
+  "train_samples": 200,
+  "validation_samples": 40,
+  "epochs": 2,
+  "changed_parameter_tensors": 320,
+  "gradient_checks": [
+    {
+      "step": 1,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 2,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 3,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 4,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 5,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 6,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 7,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 8,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 9,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 10,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 11,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 12,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 13,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 14,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 15,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 16,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 17,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 18,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 19,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 20,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 21,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 22,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 23,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 24,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 25,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 26,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 27,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 28,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 29,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 30,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 31,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 32,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 33,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 34,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 35,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 36,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 37,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 38,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 39,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 40,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 41,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 42,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 43,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 44,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 45,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 46,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 47,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 48,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 49,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 50,
+      "finite_nonzero_gradients": true
+    }
+  ],
+  "train_runtime_seconds": 992.8533109119162,
+  "training_loss": 0.06985650373855606,
+  "best_eval_loss": 0.058930374681949615,
+  "best_checkpoint": "outputs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-50",
+  "training_peak_allocated_gib": 20.17860174179077,
+  "training_peak_reserved_gib": 30.732421875,
+  "experiment_notes": "Fresh base model, no smoke adapter loaded. Same frozen 200/40 dataset as 4B pilot; known handoff-policy label ambiguity retained and reported, not resolved by training. Non-thinking template and EOS normalization match passed 14B smoke. Supervision covers JSON and EOS only; 4B trainer also supervised the assistant header, so this is not a pure parameter-count comparison."
+}

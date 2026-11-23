@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+outputs/
+models/
+.hf_cache/
+artifacts/*
+!artifacts/README.md
+*.zip
+*.downloading
+.pytest_cache/

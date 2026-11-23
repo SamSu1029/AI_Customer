@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-23",
+  "source": "user terminal screenshot; failed run raw log not yet collected",
+  "event": "14B smoke stopped before trainer.train at exact sequence identity check",
+  "error": "Trainer changed or truncated rendered sequence",
+  "cause": "Official template ends completion with EOS plus newline. TRL 0.23.1 add_eos checks endswith(eos_token) and adds another EOS. Source inspection and 240 rendered samples reproduce this text transformation.",
+  "fix": "Remove only the one template newline after EOS; require exact original JSON answer plus EOS. Keep strict token sequence equality and label mask checks.",
+  "T": 20971520,
+  "trainable_percent_from_log": 0.1418,
+  "old_max_tokens": {
+    "train": 4283,
+    "validation": 4274
+  },
+  "checks": "240 template text cases and Python compilation passed; corrected GPU run pending",
+  "corrected_script_sha256": "25dda82dacc179a64aee0218c72b30c63342c1379d60029e1124498575833b32",
+  "no_quality_claim": true
+}

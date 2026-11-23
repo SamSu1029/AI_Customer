@@ -1,0 +1,112 @@
+Input check passed: 12 samples, max 3898 tokens
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:02<00:18,  2.66s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:06<00:20,  3.34s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:10<00:17,  3.54s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:14<00:14,  3.66s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:17<00:11,  3.74s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:21<00:07,  3.79s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:25<00:03,  3.80s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:26<00:00,  2.82s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:26<00:00,  3.30s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Completed 1/12: v4-train-N01-V1 (13.6s)
+Completed 2/12: v4-train-N01-V2 (14.8s)
+Completed 3/12: v4-train-N06-V1 (13.4s)
+Completed 4/12: v4-train-N06-V2 (14.9s)
+Completed 5/12: v4-train-N09-V1 (10.7s)
+Completed 6/12: v4-train-N09-V2 (10.8s)
+Completed 7/12: v4-train-N12-V1 (9.9s)
+Completed 8/12: v4-train-N12-V2 (10.1s)
+Completed 9/12: v4-train-N15-V1 (14.2s)
+Completed 10/12: v4-train-N15-V2 (23.8s)
+Completed 11/12: v4-train-N18-V1 (14.1s)
+Completed 12/12: v4-train-N18-V2 (15.7s)
+{
+  "total": 12,
+  "json_parse_success_count": 12,
+  "schema_valid_count": 12,
+  "exact_match_count": 5,
+  "json_parse_success_rate": 1.0,
+  "schema_valid_rate": 1.0,
+  "exact_match_rate": 0.4166666666666667,
+  "results": [
+    {
+      "id": "v4-train-N01-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": true,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N01-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N06-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": true,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N06-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N09-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N09-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": true,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N12-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N12-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": true,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N15-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": true,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N15-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N18-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N18-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    }
+  ]
+}
+ADAPTER_EVALUATION_COMPLETE: outputs/qwen14_after_20261123_115048

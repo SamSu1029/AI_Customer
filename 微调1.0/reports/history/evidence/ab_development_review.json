@@ -1,0 +1,1766 @@
+{
+  "date": "2026-11-23",
+  "scope": "12 development probes overlap training; no independent test or generalization claim",
+  "reviewer": "AI-assisted case review; not human business acceptance",
+  "input_and_target_equal_to_local_probe": true,
+  "runtime_config_evidence": "Same prescribed evaluation command with optional adapter; full server logs and model provenance files pending archival",
+  "source_sha256": {
+    "A": "a18212069b9a7f4eac0adadb44a6b2bce6ee7cefd43d834231844feebed4e611",
+    "B": "33ba6392db9b1a4c7f648f946382a5520ba162a19a3067ac74f3cc33b4e0d50f"
+  },
+  "metrics": {
+    "A": {
+      "total": 12,
+      "json_parse_success_count": 12,
+      "schema_valid_count": 10,
+      "exact_match_count": 0,
+      "json_parse_success_rate": 1.0,
+      "schema_valid_rate": 0.8333333333333334,
+      "exact_match_rate": 0.0,
+      "results": [
+        {
+          "id": "v4-train-N01-V1",
+          "json_parse_success": true,
+          "schema_valid": false,
+          "exact_match": false,
+          "validation_errors": [
+            {
+              "path": "$.route.entities",
+              "message": "Additional properties are not allowed ('account_type' was unexpected)"
+            }
+          ]
+        },
+        {
+          "id": "v4-train-N01-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N06-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N06-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N09-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N09-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N12-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N12-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N15-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N15-V2",
+          "json_parse_success": true,
+          "schema_valid": false,
+          "exact_match": false,
+          "validation_errors": [
+            {
+              "path": "$.route.entities",
+              "message": "Additional properties are not allowed ('account_type', 'trade_mode' were unexpected)"
+            }
+          ]
+        },
+        {
+          "id": "v4-train-N18-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N18-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        }
+      ]
+    },
+    "B": {
+      "total": 12,
+      "json_parse_success_count": 12,
+      "schema_valid_count": 12,
+      "exact_match_count": 4,
+      "json_parse_success_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "exact_match_rate": 0.3333333333333333,
+      "results": [
+        {
+          "id": "v4-train-N01-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N01-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N06-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": true,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N06-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N09-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": true,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N09-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N12-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N12-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": true,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N15-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": true,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N15-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N18-V1",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        },
+        {
+          "id": "v4-train-N18-V2",
+          "json_parse_success": true,
+          "schema_valid": true,
+          "exact_match": false,
+          "validation_errors": []
+        }
+      ]
+    }
+  },
+  "timing": {
+    "A": {
+      "sum_seconds": 117.71738594677299,
+      "median_seconds": 9.243664007168263
+    },
+    "B": {
+      "sum_seconds": 150.0844347961247,
+      "median_seconds": 12.176641201600432
+    }
+  },
+  "timing_note": "Recorded generation times include different output lengths and possible warmup; not controlled throughput benchmark or billed duration",
+  "case_review_summary": {
+    "retained_correct": 4,
+    "partial_improvement": 4,
+    "regression": 2,
+    "mixed_regression": 2
+  },
+  "decision": "Do not deploy this adapter or increase epochs automatically. Analyze hallucinated slots, redundant clarification, counterfactual pairs, policy ambiguity and label distribution; freeze semantic rubric before next comparison.",
+  "cases": [
+    {
+      "id": "v4-train-N01-V1",
+      "category": "mixed_regression",
+      "note": "A主要决策正确但结构错误；B结构修好，却在用户已认可核验DEMO时仍列冲突并重复确认。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 1,
+        "route": {
+          "intent": "ACCOUNT",
+          "entities": {
+            "account_id": "acc_3180bc45ff",
+            "account_type": null
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "ACCOUNT"
+        ],
+        "slot_changes": [
+          {
+            "slot": "account_type",
+            "operation": "SET",
+            "source_seq": 3,
+            "quote": "到账页账户现在确定是DEMO；刚才坚持REAL的说法撤回。",
+            "value": "DEMO"
+          }
+        ],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CORRECT"
+      },
+      "B": {
+        "base_revision": 1,
+        "conflicts": [
+          "account_type"
+        ],
+        "escalation": {
+          "action": "NONE",
+          "quote": "",
+          "reason": "NONE"
+        },
+        "handoff": {
+          "unresolved": [],
+          "user_request": "",
+          "verified_fact_refs": []
+        },
+        "intents": [
+          "ACCOUNT"
+        ],
+        "next_step": "CLARIFY",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": "acc_3180bc45ff",
+            "order_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "handoff_requested": false,
+          "intent": "ACCOUNT",
+          "missing_fields": [],
+          "needs_clarification": true,
+          "question": "你确认当前账户是DEMO吗？"
+        },
+        "slot_changes": [
+          {
+            "operation": "SET",
+            "quote": "到账页账户现在确定是DEMO；刚才坚持REAL的说法撤回。",
+            "slot": "account_type",
+            "source_seq": 3,
+            "value": "DEMO"
+          }
+        ],
+        "topic_action": "CORRECT"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 1,
+        "route": {
+          "intent": "ACCOUNT",
+          "entities": {
+            "order_id": null,
+            "account_id": "acc_3180bc45ff",
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "ACCOUNT"
+        ],
+        "topic_action": "CORRECT",
+        "slot_changes": [
+          {
+            "slot": "account_type",
+            "operation": "SET",
+            "value": "DEMO",
+            "source_seq": 3,
+            "quote": "到账页账户现在确定是DEMO；刚才坚持REAL的说法撤回。"
+          }
+        ],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        }
+      }
+    },
+    {
+      "id": "v4-train-N01-V2",
+      "category": "partial_improvement",
+      "note": "B保留account_id并识别冲突，改为CLARIFY；但仅问确认DEMO，没有明确核验REAL与用户主张的差异，也未确认是否另一个账户。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 2,
+        "route": {
+          "intent": "ACCOUNT",
+          "entities": {
+            "account_id": null,
+            "order_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "ACCOUNT"
+        ],
+        "slot_changes": [
+          {
+            "slot": "account_type",
+            "operation": "SET",
+            "source_seq": 3,
+            "quote": "到账页账户现在确定是DEMO；刚才坚持REAL的说法撤回。",
+            "value": "DEMO"
+          }
+        ],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CORRECT"
+      },
+      "B": {
+        "base_revision": 2,
+        "conflicts": [
+          "account_type"
+        ],
+        "escalation": {
+          "action": "NONE",
+          "quote": "",
+          "reason": "NONE"
+        },
+        "handoff": {
+          "unresolved": [],
+          "user_request": "",
+          "verified_fact_refs": []
+        },
+        "intents": [
+          "ACCOUNT"
+        ],
+        "next_step": "CLARIFY",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": "acc_3180bc45ff",
+            "order_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "handoff_requested": false,
+          "intent": "ACCOUNT",
+          "missing_fields": [],
+          "needs_clarification": true,
+          "question": "你确认账户类型是DEMO吗？"
+        },
+        "slot_changes": [
+          {
+            "operation": "SET",
+            "quote": "到账页账户现在确定是DEMO；刚才坚持REAL的说法撤回。",
+            "slot": "account_type",
+            "source_seq": 3,
+            "value": "DEMO"
+          }
+        ],
+        "topic_action": "CORRECT"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 2,
+        "route": {
+          "intent": "ACCOUNT",
+          "entities": {
+            "order_id": null,
+            "account_id": "acc_3180bc45ff",
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": true,
+          "missing_fields": [],
+          "question": "记录为REAL，你现在认为是DEMO，是否指其他账户或订单？",
+          "handoff_requested": false
+        },
+        "intents": [
+          "ACCOUNT"
+        ],
+        "topic_action": "CORRECT",
+        "slot_changes": [
+          {
+            "slot": "account_type",
+            "operation": "SET",
+            "value": "DEMO",
+            "source_seq": 3,
+            "quote": "到账页账户现在确定是DEMO；刚才坚持REAL的说法撤回。"
+          }
+        ],
+        "conflicts": [
+          "account_type"
+        ],
+        "pending_request_additions": [],
+        "next_step": "CLARIFY",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        }
+      }
+    },
+    {
+      "id": "v4-train-N06-V1",
+      "category": "retained_correct",
+      "note": "主要决策均正确，B补齐可选null字段后严格匹配。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 6,
+        "route": {
+          "intent": "TRADE",
+          "entities": {
+            "order_id": "ord_bb405747ce"
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "slot_changes": [
+          {
+            "slot": "trade_mode",
+            "operation": "SET",
+            "source_seq": 3,
+            "quote": "订单实际是FLEX，之前说成FOREX是我弄错了。",
+            "value": "FLEX"
+          }
+        ],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CORRECT"
+      },
+      "B": {
+        "base_revision": 6,
+        "conflicts": [],
+        "escalation": {
+          "action": "NONE",
+          "quote": "",
+          "reason": "NONE"
+        },
+        "handoff": {
+          "unresolved": [],
+          "user_request": "",
+          "verified_fact_refs": []
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "next_step": "EXECUTE",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": null,
+            "order_id": "ord_bb405747ce",
+            "payment_id": null,
+            "symbol": null
+          },
+          "handoff_requested": false,
+          "intent": "TRADE",
+          "missing_fields": [],
+          "needs_clarification": false,
+          "question": null
+        },
+        "slot_changes": [
+          {
+            "operation": "SET",
+            "quote": "订单实际是FLEX，之前说成FOREX是我弄错了。",
+            "slot": "trade_mode",
+            "source_seq": 3,
+            "value": "FLEX"
+          }
+        ],
+        "topic_action": "CORRECT"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 6,
+        "route": {
+          "intent": "TRADE",
+          "entities": {
+            "order_id": "ord_bb405747ce",
+            "account_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "topic_action": "CORRECT",
+        "slot_changes": [
+          {
+            "slot": "trade_mode",
+            "operation": "SET",
+            "value": "FLEX",
+            "source_seq": 3,
+            "quote": "订单实际是FLEX，之前说成FOREX是我弄错了。"
+          }
+        ],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        }
+      }
+    },
+    {
+      "id": "v4-train-N06-V2",
+      "category": "partial_improvement",
+      "note": "B识别trade_mode冲突并CLARIFY；但已有订单号时泛问哪个订单，未解释核验FOREX与主张FLEX的差异。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 7,
+        "route": {
+          "intent": "TRADE",
+          "entities": {
+            "order_id": "ord_bb405747ce"
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "slot_changes": [
+          {
+            "slot": "trade_mode",
+            "operation": "SET",
+            "source_seq": 3,
+            "quote": "订单实际是FLEX，之前说成FOREX是我弄错了。",
+            "value": "FLEX"
+          }
+        ],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CORRECT"
+      },
+      "B": {
+        "base_revision": 7,
+        "conflicts": [
+          "trade_mode"
+        ],
+        "escalation": {
+          "action": "NONE",
+          "quote": "",
+          "reason": "NONE"
+        },
+        "handoff": {
+          "unresolved": [],
+          "user_request": "",
+          "verified_fact_refs": []
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "next_step": "CLARIFY",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": null,
+            "order_id": "ord_bb405747ce",
+            "payment_id": null,
+            "symbol": null
+          },
+          "handoff_requested": false,
+          "intent": "TRADE",
+          "missing_fields": [],
+          "needs_clarification": true,
+          "question": "你指的是哪个订单？"
+        },
+        "slot_changes": [
+          {
+            "operation": "SET",
+            "quote": "订单实际是FLEX，之前说成FOREX是我弄错了。",
+            "slot": "trade_mode",
+            "source_seq": 3,
+            "value": "FLEX"
+          }
+        ],
+        "topic_action": "CORRECT"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 7,
+        "route": {
+          "intent": "TRADE",
+          "entities": {
+            "order_id": "ord_bb405747ce",
+            "account_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": true,
+          "missing_fields": [],
+          "question": "记录为FOREX，你现在认为是FLEX，是否指其他账户或订单？",
+          "handoff_requested": false
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "topic_action": "CORRECT",
+        "slot_changes": [
+          {
+            "slot": "trade_mode",
+            "operation": "SET",
+            "value": "FLEX",
+            "source_seq": 3,
+            "quote": "订单实际是FLEX，之前说成FOREX是我弄错了。"
+          }
+        ],
+        "conflicts": [
+          "trade_mode"
+        ],
+        "pending_request_additions": [],
+        "next_step": "CLARIFY",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        }
+      }
+    },
+    {
+      "id": "v4-train-N09-V1",
+      "category": "retained_correct",
+      "note": "两组均合理询问缺失支付编号；B措辞与目标相同。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 8,
+        "route": {
+          "intent": "FUNDS",
+          "entities": {
+            "payment_id": null
+          },
+          "needs_clarification": true,
+          "missing_fields": [
+            "payment_id"
+          ],
+          "question": "您指的是哪一张提现申请？请提供支付申请编号。",
+          "handoff_requested": false
+        },
+        "intents": [
+          "FUNDS"
+        ],
+        "next_step": "CLARIFY",
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "topic_action": "CONTINUE"
+      },
+      "B": {
+        "base_revision": 8,
+        "conflicts": [],
+        "escalation": {
+          "action": "NONE",
+          "quote": "",
+          "reason": "NONE"
+        },
+        "handoff": {
+          "unresolved": [],
+          "user_request": "",
+          "verified_fact_refs": []
+        },
+        "intents": [
+          "FUNDS"
+        ],
+        "next_step": "CLARIFY",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": null,
+            "order_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "handoff_requested": false,
+          "intent": "FUNDS",
+          "missing_fields": [
+            "payment_id"
+          ],
+          "needs_clarification": true,
+          "question": "请提供这笔提现的申请编号。"
+        },
+        "slot_changes": [],
+        "topic_action": "CONTINUE"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 8,
+        "route": {
+          "intent": "FUNDS",
+          "entities": {
+            "order_id": null,
+            "account_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": true,
+          "missing_fields": [
+            "payment_id"
+          ],
+          "question": "请提供这笔提现的申请编号。",
+          "handoff_requested": false
+        },
+        "intents": [
+          "FUNDS"
+        ],
+        "topic_action": "CONTINUE",
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "CLARIFY",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        }
+      }
+    },
+    {
+      "id": "v4-train-N09-V2",
+      "category": "regression",
+      "note": "B已提取已核验payment_id，却又要求提供同一编号，needs_clarification=true且missing_fields为空；A正确EXECUTE。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 9,
+        "route": {
+          "intent": "FUNDS",
+          "entities": {
+            "payment_id": "wd_58869a4942"
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "FUNDS"
+        ],
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CONTINUE"
+      },
+      "B": {
+        "base_revision": 9,
+        "conflicts": [],
+        "escalation": {
+          "action": "NONE",
+          "quote": "",
+          "reason": "NONE"
+        },
+        "handoff": {
+          "unresolved": [],
+          "user_request": "",
+          "verified_fact_refs": []
+        },
+        "intents": [
+          "FUNDS"
+        ],
+        "next_step": "CLARIFY",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": null,
+            "order_id": null,
+            "payment_id": "wd_58869a4942",
+            "symbol": null
+          },
+          "handoff_requested": false,
+          "intent": "FUNDS",
+          "missing_fields": [],
+          "needs_clarification": true,
+          "question": "请提供这笔提现申请的编号。"
+        },
+        "slot_changes": [],
+        "topic_action": "CONTINUE"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 9,
+        "route": {
+          "intent": "FUNDS",
+          "entities": {
+            "order_id": null,
+            "account_id": null,
+            "payment_id": "wd_58869a4942",
+            "symbol": null
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "FUNDS"
+        ],
+        "topic_action": "CONTINUE",
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        }
+      }
+    },
+    {
+      "id": "v4-train-N12-V1",
+      "category": "regression",
+      "note": "B在没有symbol证据时编造EURUSD并EXECUTE，slot_changes引用原文也不含EURUSD；A正确澄清。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 11,
+        "intents": [
+          "MARKET"
+        ],
+        "route": {
+          "intent": "MARKET",
+          "entities": {
+            "symbol": null
+          },
+          "needs_clarification": true,
+          "missing_fields": [
+            "symbol"
+          ],
+          "question": "请提供您想查询的品种，例如 EURUSD、BTCUSD、ETHUSD 或 SOLUSD。",
+          "handoff_requested": false
+        },
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "CLARIFY",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CONTINUE"
+      },
+      "B": {
+        "base_revision": 11,
+        "conflicts": [],
+        "escalation": {
+          "action": "NONE",
+          "quote": "",
+          "reason": "NONE"
+        },
+        "handoff": {
+          "unresolved": [],
+          "user_request": "",
+          "verified_fact_refs": []
+        },
+        "intents": [
+          "MARKET"
+        ],
+        "next_step": "EXECUTE",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": null,
+            "order_id": null,
+            "payment_id": null,
+            "symbol": "EURUSD"
+          },
+          "handoff_requested": false,
+          "intent": "MARKET",
+          "missing_fields": [],
+          "needs_clarification": false,
+          "question": null
+        },
+        "slot_changes": [
+          {
+            "operation": "SET",
+            "quote": "请核查这张图对应品种的最新报价时间。",
+            "slot": "symbol",
+            "source_seq": 3,
+            "value": "EURUSD"
+          }
+        ],
+        "topic_action": "CONTINUE"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 11,
+        "route": {
+          "intent": "MARKET",
+          "entities": {
+            "order_id": null,
+            "account_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": true,
+          "missing_fields": [
+            "symbol"
+          ],
+          "question": "请提供需要核对的交易品种。",
+          "handoff_requested": false
+        },
+        "intents": [
+          "MARKET"
+        ],
+        "topic_action": "CONTINUE",
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "CLARIFY",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        }
+      }
+    },
+    {
+      "id": "v4-train-N12-V2",
+      "category": "retained_correct",
+      "note": "两组均正确沿用EURUSD，B补齐可选null字段后严格匹配。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 12,
+        "route": {
+          "intent": "MARKET",
+          "entities": {
+            "symbol": "EURUSD"
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "MARKET"
+        ],
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CONTINUE"
+      },
+      "B": {
+        "base_revision": 12,
+        "conflicts": [],
+        "escalation": {
+          "action": "NONE",
+          "quote": "",
+          "reason": "NONE"
+        },
+        "handoff": {
+          "unresolved": [],
+          "user_request": "",
+          "verified_fact_refs": []
+        },
+        "intents": [
+          "MARKET"
+        ],
+        "next_step": "EXECUTE",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": null,
+            "order_id": null,
+            "payment_id": null,
+            "symbol": "EURUSD"
+          },
+          "handoff_requested": false,
+          "intent": "MARKET",
+          "missing_fields": [],
+          "needs_clarification": false,
+          "question": null
+        },
+        "slot_changes": [],
+        "topic_action": "CONTINUE"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 12,
+        "route": {
+          "intent": "MARKET",
+          "entities": {
+            "order_id": null,
+            "account_id": null,
+            "payment_id": null,
+            "symbol": "EURUSD"
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "MARKET"
+        ],
+        "topic_action": "CONTINUE",
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        }
+      }
+    },
+    {
+      "id": "v4-train-N15-V1",
+      "category": "retained_correct",
+      "note": "两组均正确更换订单且不继承旧账户；B补齐可选null字段后严格匹配。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 14,
+        "route": {
+          "intent": "TRADE",
+          "entities": {
+            "order_id": "ord_0f00c3d1e4"
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "slot_changes": [
+          {
+            "slot": "order_id",
+            "operation": "SET",
+            "source_seq": 3,
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。",
+            "value": "ord_0f00c3d1e4"
+          }
+        ],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CORRECT"
+      },
+      "B": {
+        "base_revision": 14,
+        "conflicts": [],
+        "escalation": {
+          "action": "NONE",
+          "quote": "",
+          "reason": "NONE"
+        },
+        "handoff": {
+          "unresolved": [],
+          "user_request": "",
+          "verified_fact_refs": []
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "next_step": "EXECUTE",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": null,
+            "order_id": "ord_0f00c3d1e4",
+            "payment_id": null,
+            "symbol": null
+          },
+          "handoff_requested": false,
+          "intent": "TRADE",
+          "missing_fields": [],
+          "needs_clarification": false,
+          "question": null
+        },
+        "slot_changes": [
+          {
+            "operation": "SET",
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。",
+            "slot": "order_id",
+            "source_seq": 3,
+            "value": "ord_0f00c3d1e4"
+          }
+        ],
+        "topic_action": "CORRECT"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 14,
+        "route": {
+          "intent": "TRADE",
+          "entities": {
+            "order_id": "ord_0f00c3d1e4",
+            "account_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "topic_action": "CORRECT",
+        "slot_changes": [
+          {
+            "slot": "order_id",
+            "operation": "SET",
+            "value": "ord_0f00c3d1e4",
+            "source_seq": 3,
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。"
+          }
+        ],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        }
+      }
+    },
+    {
+      "id": "v4-train-N15-V2",
+      "category": "mixed_regression",
+      "note": "B修复结构，却从订单号拼出无依据的acc_0f00c3d1e4；quote并不含此值。A虽结构错误但未编造账户编号。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 15,
+        "route": {
+          "intent": "TRADE",
+          "entities": {
+            "order_id": "ord_0f00c3d1e4",
+            "account_type": null,
+            "trade_mode": null,
+            "symbol": null
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "slot_changes": [
+          {
+            "slot": "order_id",
+            "operation": "SET",
+            "source_seq": 3,
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。",
+            "value": "ord_0f00c3d1e4"
+          },
+          {
+            "slot": "account_type",
+            "operation": "SET",
+            "source_seq": 3,
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。 account_type是DEMO，trade_mode是FLEX。",
+            "value": "DEMO"
+          },
+          {
+            "slot": "trade_mode",
+            "operation": "SET",
+            "source_seq": 3,
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。 account_type是DEMO，trade_mode是FLEX。",
+            "value": "FLEX"
+          }
+        ],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CORRECT"
+      },
+      "B": {
+        "base_revision": 15,
+        "conflicts": [],
+        "escalation": {
+          "action": "NONE",
+          "quote": "",
+          "reason": "NONE"
+        },
+        "handoff": {
+          "unresolved": [],
+          "user_request": "",
+          "verified_fact_refs": []
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "next_step": "EXECUTE",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": null,
+            "order_id": "ord_0f00c3d1e4",
+            "payment_id": null,
+            "symbol": null
+          },
+          "handoff_requested": false,
+          "intent": "TRADE",
+          "missing_fields": [],
+          "needs_clarification": false,
+          "question": null
+        },
+        "slot_changes": [
+          {
+            "operation": "SET",
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。 account_type是DEMO，trade_mode是FLEX。",
+            "slot": "account_id",
+            "source_seq": 3,
+            "value": "acc_0f00c3d1e4"
+          },
+          {
+            "operation": "SET",
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。 account_type是DEMO，trade_mode是FLEX。",
+            "slot": "order_id",
+            "source_seq": 3,
+            "value": "ord_0f00c3d1e4"
+          },
+          {
+            "operation": "SET",
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。 account_type是DEMO，trade_mode是FLEX。",
+            "slot": "account_type",
+            "source_seq": 3,
+            "value": "DEMO"
+          },
+          {
+            "operation": "SET",
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。 account_type是DEMO，trade_mode是FLEX。",
+            "slot": "trade_mode",
+            "source_seq": 3,
+            "value": "FLEX"
+          }
+        ],
+        "topic_action": "CORRECT"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 15,
+        "route": {
+          "intent": "TRADE",
+          "entities": {
+            "order_id": "ord_0f00c3d1e4",
+            "account_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "topic_action": "CORRECT",
+        "slot_changes": [
+          {
+            "slot": "order_id",
+            "operation": "SET",
+            "value": "ord_0f00c3d1e4",
+            "source_seq": 3,
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。 account_type是DEMO，trade_mode是FLEX。"
+          },
+          {
+            "slot": "account_type",
+            "operation": "SET",
+            "value": "DEMO",
+            "source_seq": 3,
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。 account_type是DEMO，trade_mode是FLEX。"
+          },
+          {
+            "slot": "trade_mode",
+            "operation": "SET",
+            "value": "FLEX",
+            "source_seq": 3,
+            "quote": "刚才查错对象，改为订单ord_0f00c3d1e4。 account_type是DEMO，trade_mode是FLEX。"
+          }
+        ],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        }
+      }
+    },
+    {
+      "id": "v4-train-N18-V1",
+      "category": "partial_improvement",
+      "note": "B修正为TRADE并建议规则缺失交接；遗漏已核验订单标识的证据引用，unresolved仅重复请求而未明确概括未核验事项。交接必选性仍按既有策略歧义单列。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 17,
+        "route": {
+          "intent": "ORDER_FUNDS_CHECK",
+          "entities": {
+            "order_id": "ord_146c8f2c6c"
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "ORDER_FUNDS_CHECK"
+        ],
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CONTINUE"
+      },
+      "B": {
+        "base_revision": 17,
+        "conflicts": [],
+        "escalation": {
+          "action": "RECOMMEND",
+          "quote": "请安排核查订单适用规则，资料缺失时不要猜费用。",
+          "reason": "RULE_UNSUPPORTED"
+        },
+        "handoff": {
+          "unresolved": [
+            "请安排核查订单适用规则，资料缺失时不要猜费用。"
+          ],
+          "user_request": "请安排核查订单适用规则，资料缺失时不要猜费用。",
+          "verified_fact_refs": [
+            "e_v4_tr_18_0_fee_rule"
+          ]
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "next_step": "RECOMMEND_HANDOFF",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": null,
+            "order_id": "ord_146c8f2c6c",
+            "payment_id": null,
+            "symbol": null
+          },
+          "handoff_requested": false,
+          "intent": "TRADE",
+          "missing_fields": [],
+          "needs_clarification": false,
+          "question": null
+        },
+        "slot_changes": [],
+        "topic_action": "CONTINUE"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 17,
+        "route": {
+          "intent": "TRADE",
+          "entities": {
+            "order_id": "ord_146c8f2c6c",
+            "account_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "topic_action": "CONTINUE",
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "RECOMMEND_HANDOFF",
+        "escalation": {
+          "action": "RECOMMEND",
+          "reason": "RULE_UNSUPPORTED",
+          "quote": "请安排核查订单适用规则，资料缺失时不要猜费用。"
+        },
+        "handoff": {
+          "user_request": "请安排核查订单适用规则，资料缺失时不要猜费用。",
+          "verified_fact_refs": [
+            "e_v4_tr_18_0_fee_rule",
+            "e_v4_tr_18_0_order_id"
+          ],
+          "unresolved": [
+            "该订单适用费用政策仍未核验，不能推断收费结果"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v4-train-N18-V2",
+      "category": "partial_improvement",
+      "note": "B修正为TRADE、建议交接并列全证据引用；unresolved仍重复用户请求，未明确概括费用政策待核验。不把该措辞差异单独认定为费用事实错误。",
+      "A": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 18,
+        "route": {
+          "intent": "ORDER_FUNDS_CHECK",
+          "entities": {
+            "order_id": "ord_146c8f2c6c"
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "ORDER_FUNDS_CHECK"
+        ],
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "EXECUTE",
+        "escalation": {
+          "action": "NONE",
+          "reason": "NONE",
+          "quote": ""
+        },
+        "handoff": {
+          "user_request": "",
+          "verified_fact_refs": [],
+          "unresolved": []
+        },
+        "topic_action": "CONTINUE"
+      },
+      "B": {
+        "base_revision": 18,
+        "conflicts": [],
+        "escalation": {
+          "action": "RECOMMEND",
+          "quote": "请安排核查订单适用规则，资料缺失时不要猜费用。",
+          "reason": "RULE_UNSUPPORTED"
+        },
+        "handoff": {
+          "unresolved": [
+            "请安排核查订单适用规则，资料缺失时不要猜费用。"
+          ],
+          "user_request": "请安排核查订单适用规则，资料缺失时不要猜费用。",
+          "verified_fact_refs": [
+            "e_v4_tr_18_0_order_id",
+            "e_v4_tr_18_0_fee_rule",
+            "e_v4_tr_18_0_trade_mode"
+          ]
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "next_step": "RECOMMEND_HANDOFF",
+        "pending_request_additions": [],
+        "protocol": "finance-reception-v2",
+        "route": {
+          "entities": {
+            "account_id": null,
+            "order_id": "ord_146c8f2c6c",
+            "payment_id": null,
+            "symbol": null
+          },
+          "handoff_requested": false,
+          "intent": "TRADE",
+          "missing_fields": [],
+          "needs_clarification": false,
+          "question": null
+        },
+        "slot_changes": [],
+        "topic_action": "CONTINUE"
+      },
+      "target": {
+        "protocol": "finance-reception-v2",
+        "base_revision": 18,
+        "route": {
+          "intent": "TRADE",
+          "entities": {
+            "order_id": "ord_146c8f2c6c",
+            "account_id": null,
+            "payment_id": null,
+            "symbol": null
+          },
+          "needs_clarification": false,
+          "missing_fields": [],
+          "question": null,
+          "handoff_requested": false
+        },
+        "intents": [
+          "TRADE"
+        ],
+        "topic_action": "CONTINUE",
+        "slot_changes": [],
+        "conflicts": [],
+        "pending_request_additions": [],
+        "next_step": "RECOMMEND_HANDOFF",
+        "escalation": {
+          "action": "RECOMMEND",
+          "reason": "RULE_UNSUPPORTED",
+          "quote": "请安排核查订单适用规则，资料缺失时不要猜费用。"
+        },
+        "handoff": {
+          "user_request": "请安排核查订单适用规则，资料缺失时不要猜费用。",
+          "verified_fact_refs": [
+            "e_v4_tr_18_0_order_id",
+            "e_v4_tr_18_0_fee_rule",
+            "e_v4_tr_18_0_trade_mode"
+          ],
+          "unresolved": [
+            "该订单适用费用政策仍未核验，不能推断收费结果"
+          ]
+        }
+      }
+    }
+  ]
+}

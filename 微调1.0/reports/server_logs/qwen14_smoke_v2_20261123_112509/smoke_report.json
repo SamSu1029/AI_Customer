@@ -1,0 +1,30 @@
+{
+  "scope": "Two-step engineering smoke only; not formal training or independent quality evaluation",
+  "model": "Qwen/Qwen3-14B",
+  "enable_thinking": false,
+  "T": 20971520,
+  "optimizer_steps": 2,
+  "changed_parameter_tensors": 320,
+  "gradient_checks": [
+    {
+      "step": 1,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 2,
+      "finite_nonzero_gradients": true
+    }
+  ],
+  "train_runtime_seconds": 42.72833666950464,
+  "training_loss": 0.1313309222459793,
+  "best_eval_loss": 0.09318473935127258,
+  "best_checkpoint": "outputs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2",
+  "training_peak_allocated_gib": 20.178658962249756,
+  "training_peak_reserved_gib": 29.78125,
+  "differences_from_formal": "8 longest training rows, 1 longest validation row; max_steps=2; warmup=0; evaluate/save each step. NF4/BF16, r16 attention LoRA, batch1/accum8/lr1e-4 retained; 14B non-thinking rendered prompt/completion replaces 4B conversational preprocessing. Only JSON answer and end token supervised. This will also be required for full 14B training.",
+  "reload_forward_scope": "last 16 prompt tokens only; full length forward/backward checked during training",
+  "status": "PASSED",
+  "adapter_reload_equal": true,
+  "reload_forward_finite": true,
+  "loss_mask_check": true
+}

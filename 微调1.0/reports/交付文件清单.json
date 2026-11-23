@@ -1,0 +1,1019 @@
+{
+  "description": "本地完整交付清单；Git排除artifacts模型文件，保留artifacts/README.md；本清单不包含自身。",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 86,
+      "sha256": "7e7bc62f03334c0aaee429dfb1a4c6f0c33c589a921531e13fd84b7bc3703084",
+      "in_git": true
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 166,
+      "sha256": "7d1044bc0cd8f7b1911020ad76cbddc25d93a41e00f6da884cc1858707c0baf4",
+      "in_git": true
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/adapter_config.json",
+      "bytes": 896,
+      "sha256": "f6262cfeae5b8a23b3b9baef2d9cb6c58e93b96df61f69583a03247078737162",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/adapter_model.safetensors",
+      "bytes": 83929160,
+      "sha256": "90a5c3e2034bd272feec23e0ef70a3c39ed9a4de2bbe6628619a8ff30d8a1387",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/chat_template.jinja",
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/README.md",
+      "bytes": 5232,
+      "sha256": "01516ea16186e1486e70f25f2f119fa7f3dc02d3a7cd56335559a157ee0036c7",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/training_args.bin",
+      "bytes": 6225,
+      "sha256": "4fcc97beb2eabb41373d218f9889e0b73cf323a6efb2f4a08c86943b281ed38d",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/qwen3_14b_adapter/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "in_git": false
+    },
+    {
+      "path": "artifacts/README.md",
+      "bytes": 837,
+      "sha256": "f8d02cda91b7edbd76d612d9a1c3d563255e1446aeba91ce8b9d83ba426fe5e2",
+      "in_git": true
+    },
+    {
+      "path": "configs/constraints-cloud.txt",
+      "bytes": 20,
+      "sha256": "1400ab4f8dc73f6571b6ca1fae2005823321e8ac0161549c2df5d6562fc3e63c",
+      "in_git": true
+    },
+    {
+      "path": "configs/experiment.json",
+      "bytes": 696,
+      "sha256": "ea442598b1d60cd84aecc544ca06831fb69ff404f8aa9cef5ff911f8236c08d5",
+      "in_git": true
+    },
+    {
+      "path": "configs/requirements-train.txt",
+      "bytes": 272,
+      "sha256": "3b2f617e7c9a6627a24ce0a243818d77336cfff69362d69d8d6063da0bee1e6a",
+      "in_git": true
+    },
+    {
+      "path": "configs/requirements-validation.txt",
+      "bytes": 20,
+      "sha256": "373dd495566d5da33b2e830ac8588528e2f5ebf67ad312a4219618d6fcfadb9f",
+      "in_git": true
+    },
+    {
+      "path": "data/raw/development_probe.jsonl",
+      "bytes": 246401,
+      "sha256": "86b8c6eac4eec269e1a6a7dc82072d4661b865fd35338bb47cbe3e2658f20002",
+      "in_git": true
+    },
+    {
+      "path": "data/raw/reception_decision_schema.json",
+      "bytes": 8969,
+      "sha256": "34610213ffc8efc389525ff1337347e3943330220562319fd859f3a4ca78d3ab",
+      "in_git": true
+    },
+    {
+      "path": "data/raw/train.jsonl",
+      "bytes": 4025484,
+      "sha256": "a2f96c736f36707a80f6d5c9d8d4eb150aca456993ee3494541630adaf0e8523",
+      "in_git": true
+    },
+    {
+      "path": "data/raw/validation.jsonl",
+      "bytes": 818360,
+      "sha256": "a3cd14cdbb269cbaa4238a3c006483f0b9c7d80b498fb2bf288bb12edf7bcab4",
+      "in_git": true
+    },
+    {
+      "path": "data/README.md",
+      "bytes": 1477,
+      "sha256": "c96ba76f5646bcf82a09fd84ca50c3b86a63507d39b5b655fd366ccfb7241a3f",
+      "in_git": true
+    },
+    {
+      "path": "documents/README.md",
+      "bytes": 1343,
+      "sha256": "8305067298436a292f0570996ac13318656fba993c4a4249124a6418356b9d97",
+      "in_git": true
+    },
+    {
+      "path": "documents/工程流程说明.md",
+      "bytes": 1938,
+      "sha256": "a9938690650b1b91c03c543f08a50040cd049ea2f7110a4551bda030ef91f40f",
+      "in_git": true
+    },
+    {
+      "path": "documents/运行手册.md",
+      "bytes": 4874,
+      "sha256": "543cd2a08ae90be05dc5cc0e742fa09fbfbd02ca42551363cd6c15977a96126e",
+      "in_git": true
+    },
+    {
+      "path": "documents/阶段1-问题定义与可行性分析报告.md",
+      "bytes": 3403,
+      "sha256": "4230aa5793ebbffbace39a5a6c489c404f7afbd0e6c72af7fb0a45af29d66a92",
+      "in_git": true
+    },
+    {
+      "path": "documents/阶段2-需求规格说明书(PRD).md",
+      "bytes": 4871,
+      "sha256": "6e433734f02153f477626c0e4fb9f3200fd2aa2714c27d8bbd7216237aa9bf91",
+      "in_git": true
+    },
+    {
+      "path": "documents/阶段3-系统架构设计说明书.md",
+      "bytes": 5867,
+      "sha256": "e4089dc04d824b9ad406611806a3fac8213d0fc3460afe8eff3effc9de789b9a",
+      "in_git": true
+    },
+    {
+      "path": "documents/阶段4-详细设计与编码实现.md",
+      "bytes": 3424,
+      "sha256": "f1d95ecd8dbe4741ca07965bd2ecb53fe59e19d09baaab612890068243917563",
+      "in_git": true
+    },
+    {
+      "path": "documents/阶段5-测试计划与测试用例.md",
+      "bytes": 3384,
+      "sha256": "8f182439b55f47d5a1fce8298aa499ecfda0c0e01461d43f29199c6480f8a4e8",
+      "in_git": true
+    },
+    {
+      "path": "documents/阶段6-部署与交付方案.md",
+      "bytes": 2910,
+      "sha256": "01813cf1afd8095437168718f4b5cedae23d2f898c71249553786465bbae302b",
+      "in_git": true
+    },
+    {
+      "path": "documents/需求追踪矩阵.md",
+      "bytes": 1091,
+      "sha256": "839aad24fc2814f8c3f22738a929b66b7dc683838c6488b215869d1446d7a337",
+      "in_git": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 2753,
+      "sha256": "1aa412250c27828d1a0cdc1c577b756bbb50655f64e74025f3b8ee90ae5c636c",
+      "in_git": true
+    },
+    {
+      "path": "reports/data_audit.json",
+      "bytes": 744,
+      "sha256": "8d5d8a8695d7e9578c4bb8f49918e2f790d135afb1dff54b7901ea583f787e3d",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/ab_development_review.json",
+      "bytes": 52023,
+      "sha256": "b59a29efdfcb38e9f6821d92f367f453b8cf6e93fecf3d36295cc1989dfb2a59",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/baseline_predictions.jsonl",
+      "bytes": 205205,
+      "sha256": "a18212069b9a7f4eac0adadb44a6b2bce6ee7cefd43d834231844feebed4e611",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/baseline_review.json",
+      "bytes": 4130,
+      "sha256": "addef7ebf96f88b1bf5d981e3a95af96287a11c9063860f6cbb6b40bafc65865",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/finetuned_predictions.jsonl",
+      "bytes": 204725,
+      "sha256": "33ba6392db9b1a4c7f648f946382a5520ba162a19a3067ac74f3cc33b4e0d50f",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/qwen14_baseline_metrics.json",
+      "bytes": 2355,
+      "sha256": "5841203bee2faf59289936fc986fb14308763410e02976b73a3fd7656256db7b",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/qwen14_baseline_predictions.jsonl",
+      "bytes": 205769,
+      "sha256": "069cbcd3d4b523c5f71d94ce5d5dd33df80755db36e231f27636574c1e89fb5a",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/qwen14_baseline_review.json",
+      "bytes": 100191,
+      "sha256": "3ff5db18f13829f1f7e8fe1975d7d9a80cf99c0afa20ded85dac66fdccf29b3b",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/qwen14_baseline_run_config.json",
+      "bytes": 4102,
+      "sha256": "67e3c2f5222db140ae2306a6a085515f1eeb30819fc879905f73482296b2a995",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/qwen14_evaluate_server.py",
+      "bytes": 7861,
+      "sha256": "b71c832c0c0138ea8f0790a833291e363de169a413ca38f3387692d5da13186a",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/qwen14_pilot_complete_screenshot_record.json",
+      "bytes": 1007,
+      "sha256": "8cbd2da8f92e79ae14afada244265e6ba6be1a31866aea0d42db3ff687be5b53",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/qwen14_server_code_verification.json",
+      "bytes": 597,
+      "sha256": "79629e6564e4fdab83e71caeb26da0663d0163553c8877120c23707abf3bdf57",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/qwen14_smoke_eos_fix.json",
+      "bytes": 996,
+      "sha256": "2bbadba995ce1de7252aa407b14a713ea23bef865eb368db1312ea8d929020b0",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/qwen14_smoke_pass_screenshot_record.json",
+      "bytes": 1928,
+      "sha256": "8c3c7ea1b97b9d8f0378dec4165f29019acd7fc36c918c7e2eb9fe1fd1ef1001",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/evidence/smoke_qwen14_v1.py",
+      "bytes": 12408,
+      "sha256": "232115283d29e2c2bdbf6a9e6e01d963f7d905f7e1c8f8f85b62edef5c174cea",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/README.md",
+      "bytes": 438,
+      "sha256": "88642332dbae2608631893fa5072d378d5bb68675947d705bd4f25e25bdac7e6",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/历史需求与系统设计.html",
+      "bytes": 41876,
+      "sha256": "4031e9952d386ea6716a0f8cc9d386d3de34b3a2c9069a98c86d7a2b53b10178",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/历史需求与设计说明.html",
+      "bytes": 29041,
+      "sha256": "76224e5b0b41f77717f894833e90b7271a5935607ded314b78cfcce09c9f7406",
+      "in_git": true
+    },
+    {
+      "path": "reports/history/实验过程记录.html",
+      "bytes": 31426,
+      "sha256": "f8afb3d66a3d14156fdff149ef488ded7c8450b65784c9f39de908bcdc848ee8",
+      "in_git": true
+    },
+    {
+      "path": "reports/qwen14_case_review.json",
+      "bytes": 45403,
+      "sha256": "020f2ec33e926437a6438d7171e9c2fef47c97c6d521113d37903d3865ecd520",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen14_adapter/metrics.json",
+      "bytes": 2287,
+      "sha256": "9695974b619721ba6ae57b66aea35da3380a18520640b11a884a8807c991d56d",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen14_adapter/predictions.jsonl",
+      "bytes": 205319,
+      "sha256": "ec3e66a1585683e2de9a903e49cc98ffe08af7794eac34ebe4734a2261e7769c",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen14_adapter/run_config.json",
+      "bytes": 5360,
+      "sha256": "bf91bdb682d11568b066c75de98611db3d797c3c3e72e50a9fd6d295debdd4ea",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen14_adapter/training_report.json",
+      "bytes": 4774,
+      "sha256": "7188ea3ce8fab4512c78e7065581b5540737cb550f340f7bdf477347e954d201",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen14_base/metrics.json",
+      "bytes": 2456,
+      "sha256": "ddbfc713582d27e65dd1b357781c07ea22c01f7a8afdf946f678a49d63c1a124",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen14_base/predictions.jsonl",
+      "bytes": 205769,
+      "sha256": "069cbcd3d4b523c5f71d94ce5d5dd33df80755db36e231f27636574c1e89fb5a",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen14_base/run_config.json",
+      "bytes": 4102,
+      "sha256": "67e3c2f5222db140ae2306a6a085515f1eeb30819fc879905f73482296b2a995",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen4_adapter/metrics.json",
+      "bytes": 2288,
+      "sha256": "54b5188214bf7d1ace72418eab6b987b287bb52ab8929678f274b85ab62b7cbb",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen4_adapter/predictions.jsonl",
+      "bytes": 204725,
+      "sha256": "33ba6392db9b1a4c7f648f946382a5520ba162a19a3067ac74f3cc33b4e0d50f",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen4_base/metrics.json",
+      "bytes": 2635,
+      "sha256": "4c5aaf00e524d85c5f4d65809cb88c2952c38d06081a9e7012a2f8e82f4ca1c3",
+      "in_git": true
+    },
+    {
+      "path": "reports/runs/qwen4_base/predictions.jsonl",
+      "bytes": 205205,
+      "sha256": "a18212069b9a7f4eac0adadb44a6b2bce6ee7cefd43d834231844feebed4e611",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-25/adapter_config.json",
+      "bytes": 909,
+      "sha256": "80d619812e5437e27edce40509a1aed2f8dd8be77e3cef600b0bd0d993a52750",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-25/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-25/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-25/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-25/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-25/tokenizer_config.json",
+      "bytes": 5405,
+      "sha256": "4b5f2f80f84faefe8420e1616671adb1dd3d7e632038d34b1f0e3a1363a51059",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-25/trainer_state.json",
+      "bytes": 7948,
+      "sha256": "a27a41c45208ab6302b913f56e40f6330cbc95e6f2f386de290c4fa1f76d6b2e",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-25/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-50/adapter_config.json",
+      "bytes": 909,
+      "sha256": "80d619812e5437e27edce40509a1aed2f8dd8be77e3cef600b0bd0d993a52750",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-50/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-50/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-50/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-50/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-50/tokenizer_config.json",
+      "bytes": 5405,
+      "sha256": "4b5f2f80f84faefe8420e1616671adb1dd3d7e632038d34b1f0e3a1363a51059",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-50/trainer_state.json",
+      "bytes": 15197,
+      "sha256": "2fd0cbee2545432697d31c34a0a4c7783161d485e855de73446714d811553105",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/checkpoint-50/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/logs/events.out.tfevents.1795398130.autodl-container-cssb80gafz-8db2c367.4262.0",
+      "bytes": 26840,
+      "sha256": "3ff0a00f4f7cbfd0d1fa3f6f294d8b901bd953b1ee2d0c7d92acf53434212d36",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154/trainer_state.json",
+      "bytes": 15444,
+      "sha256": "e2a47070dcc8f77f324a31911e8470a2fe7e79356f62581bdd818acfeaa171d7",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/pilot_20261123_094154.log",
+      "bytes": 28375,
+      "sha256": "b286fe8cb590ca5d729c1c70c32d6e860c0e024d5617f0d1157826ee4dfd643f",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_after_20261123_115048/metrics.json",
+      "bytes": 2191,
+      "sha256": "c030252a7ce9af7722a4ef51439cc8beee7699ace3fc67370f75dd0180b7ab5d",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_after_20261123_115048/predictions.jsonl",
+      "bytes": 205319,
+      "sha256": "ec3e66a1585683e2de9a903e49cc98ffe08af7794eac34ebe4734a2261e7769c",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_after_20261123_115048/run_config.json",
+      "bytes": 5360,
+      "sha256": "bf91bdb682d11568b066c75de98611db3d797c3c3e72e50a9fd6d295debdd4ea",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_after_20261123_115048.log",
+      "bytes": 3829,
+      "sha256": "b872f035473c529ae781fb477921925155dda2a961e5e15672a1a1a2c158b0c7",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_baseline_20261123_105619/metrics.json",
+      "bytes": 2355,
+      "sha256": "5841203bee2faf59289936fc986fb14308763410e02976b73a3fd7656256db7b",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_baseline_20261123_105619/predictions.jsonl",
+      "bytes": 205769,
+      "sha256": "069cbcd3d4b523c5f71d94ce5d5dd33df80755db36e231f27636574c1e89fb5a",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_baseline_20261123_105619/run_config.json",
+      "bytes": 4102,
+      "sha256": "67e3c2f5222db140ae2306a6a085515f1eeb30819fc879905f73482296b2a995",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_baseline_20261123_105619.log",
+      "bytes": 3981,
+      "sha256": "9cd340e00dd57081f2064aead1ea3464159ceceab88ad0804c0f8ccc0a8b24b5",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-25/adapter_config.json",
+      "bytes": 896,
+      "sha256": "f6262cfeae5b8a23b3b9baef2d9cb6c58e93b96df61f69583a03247078737162",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-25/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-25/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-25/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-25/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-25/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-25/trainer_state.json",
+      "bytes": 7979,
+      "sha256": "f50305575aa144c651308485d0eac4e3c1c45af943ba28d4ff1eaf7a6d6f3ce6",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-25/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-50/adapter_config.json",
+      "bytes": 896,
+      "sha256": "f6262cfeae5b8a23b3b9baef2d9cb6c58e93b96df61f69583a03247078737162",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-50/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-50/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-50/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-50/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-50/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-50/trainer_state.json",
+      "bytes": 15233,
+      "sha256": "1604b7b7ef0920820c01294767ca12fffacdb8f3896f5015acc8d90f7cfb5c4f",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-50/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/checkpoints/trainer_state.json",
+      "bytes": 15479,
+      "sha256": "8d92692685a8fa994007b4cc8f043c3ca9cf6cdb187370da52d6f4b20d50656e",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/effective_training_args.json",
+      "bytes": 4645,
+      "sha256": "6f7eb63a377abbf0702461e7cda1882ff0a0603dfd05baa3f62efabee5505692",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/environment.txt",
+      "bytes": 5253,
+      "sha256": "dbe3ccacc4786c6ebcfcb692fb73f61a39219d5f6bcbabee91a942f6ef10dafe",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/input_hashes.json",
+      "bytes": 390,
+      "sha256": "3de31c222d4b51d58582e0ef284a97b8aaee1237a5c6f47dd625a0714ec4448b",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/logs/events.out.tfevents.1795404679.autodl-container-cssb80gafz-8db2c367.7843.0",
+      "bytes": 26956,
+      "sha256": "8719932b9d556018c7e9835613587e20de08a201660d56a1748bb7cd63f27739",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/loss_mask_check.json",
+      "bytes": 38443,
+      "sha256": "61facfb4cf7de31e3b355fba24fc8b090c5725a65e5e3c5b1c5914f2933a656c",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/model_verification.json",
+      "bytes": 2665,
+      "sha256": "f84ff17de3c2ba910ae070872de61032d52f5ab51dd9bdc0101d9a43e8461b76",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/sample_selection.json",
+      "bytes": 13802,
+      "sha256": "8cdf0b269bc824f74511605ac623e2d7f2ebaac8c509accc9f6b7f76c23c278e",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/template_config.json",
+      "bytes": 16668,
+      "sha256": "c778bc329ddf43c59ce9bd91c05edbfab986e9e1cfec6a585a89f59da1d8238b",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/training_checks.json",
+      "bytes": 4550,
+      "sha256": "ca10952e536af6b0f7e8859652fbfe7dd1637fc8718b14ea4c7826d44aacbae5",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039/training_report.json",
+      "bytes": 4774,
+      "sha256": "7188ea3ce8fab4512c78e7065581b5540737cb550f340f7bdf477347e954d201",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_pilot_20261123_113039.log",
+      "bytes": 35196,
+      "sha256": "5ad27c4e90354ae305d1747ca13b29f0f44cd205c030ecacdff64998b42d482e",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-1/adapter_config.json",
+      "bytes": 896,
+      "sha256": "13576168ce75345dd916c03e591fdfc19852af8339eb6d9998c5d5b64abbb769",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-1/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-1/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-1/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-1/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-1/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-1/trainer_state.json",
+      "bytes": 1417,
+      "sha256": "841bba66071f80c77f5ebfa5ef3e21fa2c823ca994a791d8eed1cd4ef9710c80",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-1/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2/adapter_config.json",
+      "bytes": 896,
+      "sha256": "13576168ce75345dd916c03e591fdfc19852af8339eb6d9998c5d5b64abbb769",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2/added_tokens.json",
+      "bytes": 707,
+      "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2/merges.txt",
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2/special_tokens_map.json",
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2/tokenizer.json",
+      "bytes": 11422654,
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2/tokenizer_config.json",
+      "bytes": 5404,
+      "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2/trainer_state.json",
+      "bytes": 1996,
+      "sha256": "cdbca63eab5948a18d3f6343c655b10c4f6546cda2f706a4545901284c857413",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2/vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/checkpoints/trainer_state.json",
+      "bytes": 2237,
+      "sha256": "b993d3579c79ccf0d9e94265d310aacf9451c2a3aa9b08acc3492f67eb620987",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/effective_training_args.json",
+      "bytes": 4646,
+      "sha256": "918e622766060beeca3300db6f714057b84fe026b7cbbd90fbbbc26c065c12bf",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/environment.txt",
+      "bytes": 5253,
+      "sha256": "dbe3ccacc4786c6ebcfcb692fb73f61a39219d5f6bcbabee91a942f6ef10dafe",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/input_hashes.json",
+      "bytes": 390,
+      "sha256": "eebf99cb0ec01a4e7725262ae49db4d2158d04fcc28391d7d894dd6455d7e2ed",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/logs/events.out.tfevents.1795404345.autodl-container-cssb80gafz-8db2c367.7605.0",
+      "bytes": 8957,
+      "sha256": "6888890ef196f36a9307f19e837d3ac5ce32924057b2d3152288ebc6b0cf86a0",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/loss_mask_check.json",
+      "bytes": 1430,
+      "sha256": "95beafc0ca027b6c2956986d0d61e32781cff80e61cbcc0cde3fa76bcf3040ec",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/model_verification.json",
+      "bytes": 2665,
+      "sha256": "f84ff17de3c2ba910ae070872de61032d52f5ab51dd9bdc0101d9a43e8461b76",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/sample_selection.json",
+      "bytes": 563,
+      "sha256": "43e84e153233dc7a94a2b2422247c24963a4f46f0520c3705e2fa4d4820c09cb",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/smoke_report.json",
+      "bytes": 1308,
+      "sha256": "c63adb2b87f247d43ada461654425a2c445cad85fd8db60355a74f4ec82b943b",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/template_config.json",
+      "bytes": 17483,
+      "sha256": "471581797343aff0d520360dbbf74f3ac097f777c69f5eb37cc50f7ce941272d",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509/training_checks.json",
+      "bytes": 1084,
+      "sha256": "5024d0cd1db5a1f3192b4e21efbe0f12441e4f9005db3af5f3d25ba811b91434",
+      "in_git": true
+    },
+    {
+      "path": "reports/server_logs/qwen14_smoke_v2_20261123_112509.log",
+      "bytes": 7237,
+      "sha256": "d1b96fd76b95417799160587bcd6d469403edaa8a112d2a9ce49aaf60f358af1",
+      "in_git": true
+    },
+    {
+      "path": "reports/source_manifest.json",
+      "bytes": 1918,
+      "sha256": "30ceb6fed83e8432ebcb24f65744c2d1a25bf314f4f60f19e26460ba06282fef",
+      "in_git": true
+    },
+    {
+      "path": "reports/交付验证结果.json",
+      "bytes": 17045,
+      "sha256": "bb6ff63930b545b93b03b40e7eeef3d385c0f328ed81164f41179b3552fea5a1",
+      "in_git": true
+    },
+    {
+      "path": "reports/实验结果报告.md",
+      "bytes": 4697,
+      "sha256": "a8088dd9c6bd017a0dd918654714c0efa75d15cff1e1667a9ad6443925809f4f",
+      "in_git": true
+    },
+    {
+      "path": "reports/缺陷清单.md",
+      "bytes": 1155,
+      "sha256": "fc4022e4e5b15ca37b3ccccb9a9bf8da36d651267d37a2773a412c521e2eba02",
+      "in_git": true
+    },
+    {
+      "path": "scripts/evaluate_qwen14.py",
+      "bytes": 6014,
+      "sha256": "ec45e72418785c2ed26c4ab4af2ee9481525e2c009d9257fbf15bd17c4089b5a",
+      "in_git": true
+    },
+    {
+      "path": "scripts/evaluate_qwen14_adapter.py",
+      "bytes": 6652,
+      "sha256": "ffb03f1059a6e518248f5ef8d4384179f25f35d128f5af8ba72885f9f191dfcb",
+      "in_git": true
+    },
+    {
+      "path": "scripts/model_download/configs/model_file_identity.json",
+      "bytes": 4646,
+      "sha256": "de9c335837688fbbd10f5bee054ebbac4ad93028b399b42f41e8d0e6a2a3dc1e",
+      "in_git": true
+    },
+    {
+      "path": "scripts/model_download/download_modelscope.py",
+      "bytes": 2395,
+      "sha256": "0db239963e6d5bf1a986b77471b0405958a5f2fd15578fd518a28fece5c812a0",
+      "in_git": true
+    },
+    {
+      "path": "scripts/model_download/verify_model_files.py",
+      "bytes": 2103,
+      "sha256": "a8c5a07586b0e0ef0856aaaed90b3883cd98bc6745c74d861b507d54fabd566b",
+      "in_git": true
+    },
+    {
+      "path": "scripts/predict.py",
+      "bytes": 1790,
+      "sha256": "d5dbd86bd151b428a2515342d45c8087d2270200c1d9eadd321197a281f2c15d",
+      "in_git": true
+    },
+    {
+      "path": "scripts/README.md",
+      "bytes": 630,
+      "sha256": "fb01671844d2390d2c17a4e70fc620d7927785c7266d5a1b85211c6fd34054ff",
+      "in_git": true
+    },
+    {
+      "path": "scripts/score.py",
+      "bytes": 961,
+      "sha256": "e65c226503f7d9c3d927d930e79a3ff5959d4804d19a30c1e9c92b6e0fed2c30",
+      "in_git": true
+    },
+    {
+      "path": "scripts/smoke_qwen14.py",
+      "bytes": 12800,
+      "sha256": "8f0575169bcf49a11ac16e31fd314044413d678d8b021c9b1f1765c7633a0868",
+      "in_git": true
+    },
+    {
+      "path": "scripts/smoke_training_check.py",
+      "bytes": 10139,
+      "sha256": "7a912d436ee4c0c738f02d81482cb1b0ba3bbd0ab2985e01b5582237caf4611c",
+      "in_git": true
+    },
+    {
+      "path": "scripts/train_qwen14.py",
+      "bytes": 13539,
+      "sha256": "dc002e612d29034c27592a392dc9f89301b0791b9e4a2b56d5fdeca0f8d873ca",
+      "in_git": true
+    },
+    {
+      "path": "src/trading_support_ft/__init__.py",
+      "bytes": 2,
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "in_git": true
+    },
+    {
+      "path": "src/trading_support_ft/data.py",
+      "bytes": 2045,
+      "sha256": "13735cae594bc4127834e071bea8c993f7b15b6a48db35b9a41558d6fe5d6f91",
+      "in_git": true
+    },
+    {
+      "path": "src/trading_support_ft/evaluate.py",
+      "bytes": 8154,
+      "sha256": "208ddf681e5750c197f2a2e8ef8b7f097c0a9157da1d88a4185f2e401d979119",
+      "in_git": true
+    },
+    {
+      "path": "src/trading_support_ft/train.py",
+      "bytes": 7819,
+      "sha256": "0605b3c15e535ad2fa7e7e1133f7fa93ab9fab7230382d2490255a1c178278f3",
+      "in_git": true
+    },
+    {
+      "path": "src/trading_support_ft/validation.py",
+      "bytes": 1780,
+      "sha256": "c2156f73f0508b25159c3f2c3c937b170ba8cca4b1a62fcdf25d6b78ff31999d",
+      "in_git": true
+    },
+    {
+      "path": "tests/test_validation.py",
+      "bytes": 4270,
+      "sha256": "a467bba8a35bdebdb0a8fe260839d77d1461cea9fee65e6f7525ca5cf514dcb0",
+      "in_git": true
+    }
+  ]
+}

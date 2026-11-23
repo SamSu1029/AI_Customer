@@ -1,0 +1,91 @@
+{
+  "checked_at": "2026-11-23T14:13:43.320582+08:00",
+  "status": "PASSED",
+  "unit_tests": 8,
+  "python_syntax_files": 17,
+  "broken_relative_markdown_links": [],
+  "credential_pattern_matches": 0,
+  "checks": [
+    {
+      "name": "结构评分单元测试",
+      "exit_code": 0,
+      "output": "test_aggregate_and_completeness (test_validation.StructureValidationTests.test_aggregate_and_completeness) ... ok\ntest_existing_targets_and_embedded_schema (test_validation.StructureValidationTests.test_existing_targets_and_embedded_schema) ... ok\ntest_invalid_json_and_duplicate_keys (test_validation.StructureValidationTests.test_invalid_json_and_duplicate_keys) ... ok\ntest_missing_required_field (test_validation.StructureValidationTests.test_missing_required_field) ... ok\ntest_structure_does_not_prove_business_correctness (test_validation.StructureValidationTests.test_structure_does_not_prove_business_correctness) ... ok\ntest_valid_json_wrong_root (test_validation.StructureValidationTests.test_valid_json_wrong_root) ... ok\ntest_valid_reference (test_validation.StructureValidationTests.test_valid_reference) ... ok\ntest_wrong_type_and_extra_field (test_validation.StructureValidationTests.test_wrong_type_and_extra_field) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.146s\n\nOK\n"
+    },
+    {
+      "name": "CLI帮助 evaluate_qwen14.py",
+      "exit_code": 0,
+      "output": "usage: evaluate_qwen14.py [-h] --model-path MODEL_PATH --data-path DATA_PATH\n                          --output-dir OUTPUT_DIR\n\nQwen3-14B non-thinking baseline (no training)\n\noptions:\n  -h, --help            show this help message and exit\n  --model-path MODEL_PATH\n  --data-path DATA_PATH\n  --output-dir OUTPUT_DIR\n"
+    },
+    {
+      "name": "CLI帮助 evaluate_qwen14_adapter.py",
+      "exit_code": 0,
+      "output": "usage: evaluate_qwen14_adapter.py [-h] --model-path MODEL_PATH --data-path\n                                  DATA_PATH --output-dir OUTPUT_DIR\n                                  --adapter-path ADAPTER_PATH\n\nQwen3-14B non-thinking adapter evaluation (no training)\n\noptions:\n  -h, --help            show this help message and exit\n  --model-path MODEL_PATH\n  --data-path DATA_PATH\n  --output-dir OUTPUT_DIR\n  --adapter-path ADAPTER_PATH\n"
+    },
+    {
+      "name": "CLI帮助 predict.py",
+      "exit_code": 0,
+      "output": "usage: predict.py [-h] --model-path MODEL_PATH --adapter-path ADAPTER_PATH\n                  [--data-path DATA_PATH] --sample-id SAMPLE_ID\n\nRun one reception decision with the Qwen3-14B adapter; no business actions.\n\noptions:\n  -h, --help            show this help message and exit\n  --model-path MODEL_PATH\n  --adapter-path ADAPTER_PATH\n  --data-path DATA_PATH\n  --sample-id SAMPLE_ID\n"
+    },
+    {
+      "name": "CLI帮助 score.py",
+      "exit_code": 0,
+      "output": "usage: score.py [-h] --predictions PREDICTIONS [--data-path DATA_PATH]\n                [--output OUTPUT]\n\nRecompute archived metrics without loading a model or using a GPU.\n\noptions:\n  -h, --help            show this help message and exit\n  --predictions PREDICTIONS\n  --data-path DATA_PATH\n  --output OUTPUT\n"
+    },
+    {
+      "name": "CLI帮助 smoke_qwen14.py",
+      "exit_code": 0,
+      "output": "usage: smoke_qwen14.py [-h] --model-path MODEL_PATH --output-dir OUTPUT_DIR\n\nQwen3-14B non-thinking, two optimizer steps; engineering check only.\n\noptions:\n  -h, --help            show this help message and exit\n  --model-path MODEL_PATH\n  --output-dir OUTPUT_DIR\n"
+    },
+    {
+      "name": "CLI帮助 smoke_training_check.py",
+      "exit_code": 0,
+      "output": "usage: smoke_training_check.py [-h] --model-path MODEL_PATH --output-dir\n                               OUTPUT_DIR\n\nTwo optimizer steps only; engineering check, not a quality experiment.\n\noptions:\n  -h, --help            show this help message and exit\n  --model-path MODEL_PATH\n  --output-dir OUTPUT_DIR\n"
+    },
+    {
+      "name": "CLI帮助 train_qwen14.py",
+      "exit_code": 0,
+      "output": "usage: train_qwen14.py [-h] --model-path MODEL_PATH --output-dir OUTPUT_DIR\n\nQwen3-14B non-thinking QLoRA pilot: frozen 200 train / 40 validation, two\nepochs.\n\noptions:\n  -h, --help            show this help message and exit\n  --model-path MODEL_PATH\n  --output-dir OUTPUT_DIR\n"
+    },
+    {
+      "name": "下载CLI帮助",
+      "exit_code": 0,
+      "output": "usage: download_modelscope.py [-h] --destination DESTINATION\n\nDownload official Qwen3-14B files and verify the frozen file identity; no\nmodel loading.\n\noptions:\n  -h, --help            show this help message and exit\n  --destination DESTINATION\n"
+    },
+    {
+      "name": "核心CLI帮助 train",
+      "exit_code": 0,
+      "output": "usage: train.py [-h] --model-path MODEL_PATH --data-dir DATA_DIR --output-dir\n                OUTPUT_DIR\n\n交易客服 QLoRA 训练\n\noptions:\n  -h, --help            show this help message and exit\n  --model-path MODEL_PATH\n                        本地基础模型目录\n  --data-dir DATA_DIR   包含 train.jsonl 和 validation.jsonl 的目录\n  --output-dir OUTPUT_DIR\n                        本次实验的新输出目录\n"
+    },
+    {
+      "name": "核心CLI帮助 evaluate",
+      "exit_code": 0,
+      "output": "usage: evaluate.py [-h] --model-path MODEL_PATH --data-path DATA_PATH\n                   --output-path OUTPUT_PATH [--adapter-path ADAPTER_PATH]\n\n交易客服模型评测\n\noptions:\n  -h, --help            show this help message and exit\n  --model-path MODEL_PATH\n                        本地基础模型目录\n  --data-path DATA_PATH\n                        评测 JSONL 文件\n  --output-path OUTPUT_PATH\n                        保存原始回答的新 JSONL 文件\n  --adapter-path ADAPTER_PATH\n                        可选；提供时评测微调模型，否则评测基础模型\n"
+    },
+    {
+      "name": "离线评分 qwen4_base",
+      "exit_code": 0,
+      "output": "{\n  \"total\": 12,\n  \"json_parse_success_count\": 12,\n  \"schema_valid_count\": 10,\n  \"exact_match_count\": 0,\n  \"json_parse_success_rate\": 1.0,\n  \"schema_valid_rate\": 0.8333333333333334,\n  \"exact_match_rate\": 0.0,\n  \"results\": [\n    {\n      \"id\": \"v4-train-N01-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": false,\n      \"exact_match\": false,\n      \"validation_errors\": [\n        {\n          \"path\": \"$.route.entities\",\n          \"message\": \"Additional properties are not allowed ('account_type' was unexpected)\"\n        }\n      ]\n    },\n    {\n      \"id\": \"v4-train-N01-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N06-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N06-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N09-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N09-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N12-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N12-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N15-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N15-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": false,\n      \"exact_match\": false,\n      \"validation_errors\": [\n        {\n          \"path\": \"$.route.entities\",\n          \"message\": \"Additional properties are not allowed ('account_type', 'trade_mode' were unexpected)\"\n        }\n      ]\n    },\n    {\n      \"id\": \"v4-train-N18-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N18-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    }\n  ]\n}\n"
+    },
+    {
+      "name": "离线评分 qwen4_adapter",
+      "exit_code": 0,
+      "output": "{\n  \"total\": 12,\n  \"json_parse_success_count\": 12,\n  \"schema_valid_count\": 12,\n  \"exact_match_count\": 4,\n  \"json_parse_success_rate\": 1.0,\n  \"schema_valid_rate\": 1.0,\n  \"exact_match_rate\": 0.3333333333333333,\n  \"results\": [\n    {\n      \"id\": \"v4-train-N01-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N01-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N06-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": true,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N06-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N09-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": true,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N09-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N12-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N12-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": true,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N15-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": true,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N15-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N18-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N18-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    }\n  ]\n}\n"
+    },
+    {
+      "name": "离线评分 qwen14_base",
+      "exit_code": 0,
+      "output": "{\n  \"total\": 12,\n  \"json_parse_success_count\": 12,\n  \"schema_valid_count\": 11,\n  \"exact_match_count\": 0,\n  \"json_parse_success_rate\": 1.0,\n  \"schema_valid_rate\": 0.9166666666666666,\n  \"exact_match_rate\": 0.0,\n  \"results\": [\n    {\n      \"id\": \"v4-train-N01-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": false,\n      \"exact_match\": false,\n      \"validation_errors\": [\n        {\n          \"path\": \"$.route.entities\",\n          \"message\": \"Additional properties are not allowed ('account_type' was unexpected)\"\n        }\n      ]\n    },\n    {\n      \"id\": \"v4-train-N01-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N06-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N06-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N09-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N09-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N12-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N12-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N15-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N15-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N18-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N18-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    }\n  ]\n}\n"
+    },
+    {
+      "name": "离线评分 qwen14_adapter",
+      "exit_code": 0,
+      "output": "{\n  \"total\": 12,\n  \"json_parse_success_count\": 12,\n  \"schema_valid_count\": 12,\n  \"exact_match_count\": 5,\n  \"json_parse_success_rate\": 1.0,\n  \"schema_valid_rate\": 1.0,\n  \"exact_match_rate\": 0.4166666666666667,\n  \"results\": [\n    {\n      \"id\": \"v4-train-N01-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": true,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N01-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N06-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": true,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N06-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N09-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N09-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": true,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N12-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N12-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": true,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N15-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": true,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N15-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N18-V1\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    },\n    {\n      \"id\": \"v4-train-N18-V2\",\n      \"json_parse_success\": true,\n      \"schema_valid\": true,\n      \"exact_match\": false,\n      \"validation_errors\": []\n    }\n  ]\n}\n"
+    }
+  ],
+  "limits": [
+    "本次未重新运行GPU训练或推理。",
+    "新增单条推理入口仅验证CLI，不标记GPU验证通过。",
+    "模式扫描不等于完整安全审计。",
+    "12条探针来自训练集，不是独立测试。"
+  ]
+}

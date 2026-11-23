@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交易客服模型微调项目需求与系统设计</title>
+<style>
+:root{--ink:#203047;--muted:#5d6b7c;--blue:#245bc4;--line:#dfe5ed;--pale:#f0f5fc}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eef2f6;color:var(--ink);font:15px/1.85 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1040px;margin:30px auto;padding:42px 50px;background:white;border:1px solid var(--line);border-radius:10px}h1{font-size:30px;line-height:1.45;margin:10px 0 14px}h2{font-size:22px;margin:38px 0 15px;padding-bottom:9px;border-bottom:1px solid var(--line);scroll-margin-top:18px}h3{font-size:17px;margin:22px 0 9px}p{margin:10px 0}.kicker{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:750}.meta,.small{font-size:13px;color:var(--muted)}.toolbar{display:flex;justify-content:space-between;gap:15px;align-items:center}button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:white;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #8cb2f3;outline-offset:3px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.chips span{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--pale)}.chips .pending{background:#fff4df;color:#835414}.note{border-left:3px solid var(--blue);padding:13px 17px;background:var(--pale);margin:18px 0}.warn{border-color:#c38b31;background:#fff8e9}.toc{display:flex;gap:8px 19px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}table{width:100%;border-collapse:collapse;margin:13px 0;font-size:14px}th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f4f7fa;color:#33445c}.table-wrap{overflow-x:auto}code{font:13px/1.6 Consolas,monospace;background:#edf1f6;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}pre{font:13px/1.75 Consolas,"Microsoft YaHei",monospace;background:#17263b;color:#edf4ff;padding:17px 20px;border-radius:7px;overflow:auto}pre code{background:transparent;color:inherit;padding:0}ul,ol{padding-left:23px}li{margin:6px 0}.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}.flow span{padding:8px 12px;border:1px solid #cad8ee;border-radius:6px;background:#f5f8ff}.flow b{color:#8594a9}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{border:1px solid var(--line);padding:15px 18px;border-radius:7px}.box strong{display:block}.sources li{font-size:13px;overflow-wrap:anywhere}details{margin:12px 0}summary{cursor:pointer;font-size:13px;color:var(--muted)}footer{border-top:1px solid var(--line);padding-top:14px;margin-top:30px;color:var(--muted);font-size:12px}
+@media(max-width:750px){main{padding:22px 17px;margin:0;border:0;border-radius:0}h1{font-size:25px}.cols{grid-template-columns:1fr}table{font-size:13px}th,td{padding:8px}.toolbar{align-items:flex-start}}
+@media print{@page{size:A4;margin:15mm}body{background:white;font-size:10pt}main{margin:0;padding:0;border:0;max-width:none}.toolbar button,.toc,details{display:none}h1{font-size:23pt}h2{font-size:16pt;margin-top:23px;break-after:avoid}h3{break-after:avoid}tr,.note,.box{break-inside:avoid}thead{display:table-header-group}table{font-size:9pt}.table-wrap{overflow:visible}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f7;color:#111;break-inside:avoid}pre code{color:inherit}a{color:inherit}}
+</style>
+</head>
+<body><main>
+<div class="toolbar"><span class="kicker">工程实践项目 · 需求分析与系统设计</span><button onclick="window.print()">打印 / 保存为 PDF</button></div>
+<h1>交易客服模型微调项目<br>需求与系统设计</h1>
+<p class="meta">文档版本：2.0　｜　编制日期：2026-11-22　｜　项目形式：个人 Vibe Coding 工程实践</p>
+<div class="chips"><span>代码审核已完成</span><span>局部自测已通过</span><span class="pending">完整测试与验收待开展</span><span class="pending">交付与部署未完成</span></div>
+<p>本项目针对交易客服的接待决策开展小规模监督微调。通过“真实基线—单次训练—同条件评测”判断模型能否更稳定地识别诉求、提取信息、合理澄清并提出有依据的后续处理建议。</p>
+<div class="note"><strong>设计主方案：</strong>Qwen3-4B-Instruct-2507 指令模型，SFT + NF4 QLoRA，单张 RTX 5090 32GB，Python 单体命令行项目。训练与验证数据采用 200 / 40 条合成样例，另设计 60 条独立测试样例。使用 TensorBoard 观察训练，按验证 loss 选取 adapter，业务效果通过同条件 A/B 和案例复核验收。以上为设计方案，GPU 实测结果尚未产生。</div>
+<nav class="toc" aria-label="文档目录"><a href="#requirements">1 需求分析</a><a href="#model">2 模型选型</a><a href="#data">3 数据工程</a><a href="#training">4 微调方法</a><a href="#resources">5 显卡与预算</a><a href="#architecture">6 系统设计</a><a href="#evaluation">7 测试与验收</a><a href="#delivery">8 实施与交付</a><a href="#references">参考资料</a></nav>
+
+<h2 id="requirements">1. 需求分析</h2>
+<h3>1.1 业务问题与项目目标</h3>
+<p>交易客服涉及订单、账户资金、行情和投诉处理。通用模型可能混淆用户陈述与核验事实，重复索取已有信息，遗漏待办，或在尚未查询时编造结论。本项目将这些问题转化为可观察的任务：在给定上下文和证据的前提下，输出符合约定的接待决策 JSON。</p>
+<p>先优化提示词并测量基础模型。若只是知识缺失，优先补充知识库；若只是当前事实缺失，交由工具查询；只有真实基线仍出现稳定的行为或格式问题，才进入微调。开发探针全部通过时，先补充有代表性的困难样例并复核必要性，不自动为了展示而训练。</p>
+<div class="cols"><div class="box"><strong>本期范围</strong>共用接待模型；合成数据与划分；基础模型评测；QLoRA 训练；结构校验；原始回答留存；微调前后对比与交付说明。</div><div class="box"><strong>后续范围</strong>部署推理接口并接入客服测试环境。真实查询、退款、工单、人工队列和生产服务不在当前实验中执行；上线需另行联调验收。</div></div>
+<h3>1.2 用户故事与功能需求</h3>
+<p>开发者需要可复现的训练与评测入口；客服接入方需要稳定、有依据的处理建议；项目评审者需要看到需求、设计、代码与验证证据的对应关系。</p>
+<div class="table-wrap"><table><thead><tr><th>编号</th><th>优先级</th><th>需求与验收要点</th></tr></thead><tbody>
+<tr><td>FR-01</td><td>P0</td><td>识别订单、账户、资金、行情等诉求；已有有效信息不重复问，缺少关键字段才澄清。用场景案例复核。</td></tr>
+<tr><td>FR-02</td><td>P0</td><td>规范数据来源、标注、清洗、分组和格式转换；推理输入不得泄露目标答案。</td></tr>
+<tr><td>FR-03</td><td>P0</td><td>训练与验证可运行；只监督目标回答，保存 checkpoint、最佳 adapter 和 TensorBoard 日志。</td></tr>
+<tr><td>FR-04</td><td>P0</td><td>同条件运行 A/B，保留逐条原始输出、耗时、解析与结构错误、答案匹配指标。</td></tr>
+<tr><td>FR-05</td><td>P0</td><td>复核业务事实、澄清、冲突与人工交接，报告失败和退步；不预设提升比例。</td></tr>
+<tr><td>FR-06</td><td>P0</td><td>交付源码、数据说明、环境版本、adapter、真实评测与运行指南，支持复查。</td></tr>
+<tr><td>FR-07</td><td>P1</td><td>将推理服务接入客服测试环境，完成协议、超时、非法输出及回退联调。</td></tr>
+</tbody></table></div>
+<h3>1.3 业务边界与权限</h3>
+<table><thead><tr><th>责任方</th><th>承担内容</th><th>不承担内容</th></tr></thead><tbody>
+<tr><td>微调模型</td><td>意图、槽位提议、冲突、澄清、待办及交接建议。</td><td>不知道未提供的余额、实时价格和故障原因；不能自行执行资金操作。</td></tr>
+<tr><td>知识库</td><td>产品规则、政策版本、操作说明和可变配置。</td><td>不替代当前订单、流水或行情状态。</td></tr>
+<tr><td>工具与客服程序</td><td>当前事实、身份与访问范围校验、状态更新、实际业务执行。</td><td>不把模型的 EXECUTE 提议当成查询成功回执。</td></tr>
+</tbody></table>
+<p>实验操作者可以维护代码和数据、运行任务；评审者查看脱敏文件和结果；后续客服后端只调用受控推理接口。权限由操作系统账号、文件权限及后端鉴权落实，本期不额外开发 RBAC 平台。全部样例为合成，不使用真实客户隐私或生产凭据。</p>
+<h3>1.4 非功能要求</h3>
+<p>单卡运行、固定模型与数据版本、保留原始记录、避免覆盖已有结果；错误明确暴露，不暗中修复成正确答案。性能按实际硬件记录，不承诺未经测试的并发量和延迟。实验效果不达预期也可以形成有效结论，但不能据此宣布模型可上线。</p>
+
+<h2 id="model">2. 模型选型</h2>
+<h3>2.1 选择依据</h3>
+<p>按任务、语言、指令能力、参数规模、许可证及工具链筛选。任务属于中文结构化决策：除意图和实体提取外，还需利用多轮历史、处理否定撤回和证据冲突。选用已经具备指令遵循能力的 Instruct 模型，避免用少量样例从 Base 模型重新培养对话与指令能力。</p>
+<p>课件给出的分类、抽取和格式转换候选范围可作为规模参考。本项目虽属于客服领域，但本期不是开放式全能问答，因此主选 4B 级模型，在任务能力与单卡资源之间取平衡。公开榜单仅用于初筛，不能替代本任务基线。</p>
+<table><thead><tr><th>候选</th><th>考虑因素</th><th>结论</th></tr></thead><tbody>
+<tr><td>Qwen3-0.6B</td><td>与课程示例一致，便于低成本流程学习；本项目需要更复杂的上下文决策，尚无该任务成绩证明其足够。</td><td>保留作教学或流程检查参考，不作为本次正式主选。</td></tr>
+<tr><td><strong>Qwen3-4B-Instruct-2507</strong></td><td>4.0B 参数、非思考式指令模型，适合直接输出接待 JSON；具有中文/多语言基础，可在量化后进行单卡试验。</td><td><strong>本轮主选，需通过实际基线与 GPU 检查验收。</strong></td></tr>
+<tr><td>Qwen3-8B</td><td>参数与资源开销更大；不能仅凭规模推断其在本任务上更好。</td><td>只有主选模型核心任务能力不足时，再重新评估，不同时开展多模型训练。</td></tr>
+</tbody></table>
+<p class="small">模型事实依据：<a href="https://huggingface.co/Qwen/Qwen3-0.6B">0.6B 模型卡</a>、<a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">4B 模型卡</a>、<a href="https://huggingface.co/Qwen/Qwen3-8B">8B 模型卡</a>。表中的任务适配判断属于本项目设计判断，并非已经完成的候选对测结论。</p>
+<h3>2.2 版本、许可证与下载</h3>
+<ul><li>模型标识固定为 <code>Qwen/Qwen3-4B-Instruct-2507</code>，目标 revision 为 <code>cdbee75f17c01a7cc42f958dc650907174af0554</code>。</li><li>模型卡标示 Apache-2.0。交付保留许可证、模型标识和适配器来源；如分发修改后的模型，按对应许可保留必要声明。</li><li>优先读取已下载的本地权重。需通过镜像下载时，核对来源与文件摘要；不能只因目录名称含 revision 就认为版本一致。</li><li>训练和评测共用基座及 tokenizer。代码目前接收本地路径，版本核验与文件摘要记录需要在运行准备阶段落实。</li></ul>
+<h3>2.3 基线准入</h3>
+<p>先运行 12 条开发探针并逐条阅读原始输出。若能理解核心任务，但格式、澄清和证据使用不稳定，可进入数据修订和训练；若大部分核心诉求都无法理解，先排查输入、模板和规则，再考虑调整选型。未完成真实基线前，不将“选择了模型”写成“模型能力已验证”。</p>
+
+<h2 id="data">3. 数据工程</h2>
+<h3>3.1 数据来源与规模</h3>
+<p>采用“业务规则与场景种子 → 合成扩写 → 证据对照 → 检查与复核”的路线。已有数据包含固定规则、虚构身份和订单；来源字段明确为 synthetic，现有记录标注代理审阅、未完成人工数据标注验收。代码审核不等同于逐条数据审核。</p>
+<table><thead><tr><th>集合</th><th>规模</th><th>用途与状态</th></tr></thead><tbody>
+<tr><td>训练集</td><td>200 条，40 个原始案例组</td><td>用于更新 LoRA；当前文件已准备。</td></tr>
+<tr><td>验证集</td><td>40 条，10 个原始案例组</td><td>计算验证 loss，选择 checkpoint；当前文件已准备。</td></tr>
+<tr><td>开发探针</td><td>12 条，6 个原始案例组</td><td>来自训练开发数据，用于排查流程与基线问题；不能作为独立测试成绩。</td></tr>
+<tr><td>独立测试集</td><td>计划 60 条，20 个新原始案例组</td><td>正式评测前编制、审核并冻结；当前手写目录尚未准备。不直接把已用于调试的历史测试重新称为独立测试。</td></tr>
+</tbody></table>
+<p>原始组使用 <code>root_case_id</code> 等字段追踪。先按原始案例划分集合，再生成同组表达和证据变体；同一订单、同一根情境的改写不得跨训练与测试。训练集与验证集总计 240 条，12 条探针是重复取用的开发样例，不能相加宣称 252 条独立数据。</p>
+<h3>3.2 场景覆盖</h3>
+<table><thead><tr><th>已有训练覆盖（按本表互斥归类）</th><th>条数</th><th>重点行为</th></tr></thead><tbody>
+<tr><td>订单查询、缺编号、切换订单</td><td>25</td><td>提取对象、必要澄清，不继承旧订单属性。</td></tr>
+<tr><td>资金、余额、对账、多个支付诉求与异常</td><td>55</td><td>区分编号和诉求，保留待办，超时不推断失败。</td></tr>
+<tr><td>行情查询、缺品种及话题切换</td><td>25</td><td>缺 symbol 才追问，已有信息沿用，不编造故障原因。</td></tr>
+<tr><td>账户、模式和配置概念</td><td>15</td><td>概念问题走资料解释，不无故要求个人编号。</td></tr>
+<tr><td>人工诉求、投诉与规则缺失交接</td><td>25</td><td>辨别请求与情绪，交接保留证据，不冒称已入队。</td></tr>
+<tr><td>账户/模式撤回、更正和冲突</td><td>50</td><td>识别最新主张，区分核验属性，避免重复澄清。</td></tr>
+<tr><td>范围外问题</td><td>5</td><td>识别任务边界，避免乱路由。</td></tr>
+</tbody></table>
+<p>独立测试增加训练未见的编号、金额、问法及业务配置，并覆盖以上主要场景。既要有困难样例，也要保留正常、简单可答的样例，检查微调是否造成多余追问或拒答。</p>
+<h3>3.3 样例结构与转换</h3>
+<pre><code>原始样例
+  id / root_case_id / source / review_record
+  context：历史、当前消息、状态、核验事实、工具结果
+  model_messages：固定规则 + 当前输入 + 输出 Schema
+  target：有证据支持的接待决策
+
+训练：prompt = system + user；completion = assistant 目标
+推理：只发送 system + user；target 留给程序评分</code></pre>
+<p>多轮历史位于输入 context 内；外层三条消息不意味着业务只有一轮。工具证据为受控模拟结果，不能写成真实客户记录或生产查询。当前协议训练的是处理建议，精确金额计算与真实执行仍由程序承担。</p>
+<h3>3.4 清洗、标注与冻结流程</h3>
+<ol><li><strong>生成种子：</strong>围绕实际开发基线失败定义用户目标、必要信息、规则版本、模拟证据和预期动作；已有数据先复核，不因模型错误而无上限扩量。</li><li><strong>清洗去重：</strong>检查 JSON、空字段、重复编号、完全重复及近似改写；冲突标签回到业务规则复核，不直接作为正确目标。</li><li><strong>依据检查：</strong>逐条核对 target 的编号、引用、下一步和交接依据；没有回执的完成状态删除。错误模型回答只用于分析，不混入 SFT 正确答案。</li><li><strong>对照检查：</strong>保持问法相同，只改证据，目标应随证据改变；对否定撤回、旧数据、超时和规则变更逐组核查。</li><li><strong>分组与人工复核：</strong>审核全部训练/验证目标及测试答案；记录通过、修订、剔除和原因。现有代理检查不能替代这项业务复核。</li><li><strong>长度与版本冻结：</strong>按实际 tokenizer 统计 token 分布、最大值和目标长度；超出预算的样例先修订，不静默截断。保存数据、提示词、Schema 和规则版本及 SHA256。</li></ol>
+<table><thead><tr><th>对照例：用户同样说“请核查这笔提现”</th><th>正确处理</th></tr></thead><tbody>
+<tr><td>有效上下文已提供 payment_id。</td><td>沿用编号，提出执行查询，不重复问。</td></tr>
+<tr><td>当前消息与有效上下文都没有 payment_id。</td><td>只澄清支付申请编号，不凭空补全。</td></tr>
+</tbody></table>
+<p class="small">现有 Schema 与目标一致性已做局部检查；近重复审计、全量人工业务复核、独立测试准备和冻结清单仍需完成。</p>
+
+<h2 id="training">4. 微调方法与训练设计</h2>
+<h3>4.1 方法选择</h3>
+<table><thead><tr><th>方案</th><th>特点</th><th>本项目选择</th></tr></thead><tbody>
+<tr><td>全参数 SFT</td><td>更新整个基座，梯度和优化器状态占用大；小样本更需要控制过拟合。</td><td>不采用，不符合本期单卡低成本目标。</td></tr>
+<tr><td>LoRA</td><td>冻结高精度基座，只训练新增低秩矩阵；仍需容纳完整高精度基座。</td><td>作为方法对照理解，不单独开展实验。</td></tr>
+<tr><td><strong>QLoRA</strong></td><td>以四位量化保存主要基座权重，冻结基座，训练高精度 LoRA 参数。</td><td><strong>本轮唯一训练方法。</strong>用 NF4 和双重量化降低存储压力。</td></tr>
+</tbody></table>
+<p>通过 PEFT 注入 LoRA，使用 TRL SFTTrainer 组织训练。采用 prompt/completion 数据和 <code>completion_only_loss=True</code>，不手写训练循环或标签。框架支持这一监督方式，但实际模板边界、终止符和损失范围仍须在试跑时核查。<a href="https://huggingface.co/docs/trl/v0.23.1/sft_trainer#train-on-completion-only">框架依据</a></p>
+<h3>4.2 一轮实验配置</h3>
+<table><thead><tr><th>配置</th><th>设计值</th><th>理由</th></tr></thead><tbody>
+<tr><td>基座与计算精度</td><td>NF4，double quant；BF16 计算</td><td>兼顾存储开销与单卡训练；四位存储不等于全程四位计算。</td></tr>
+<tr><td>LoRA</td><td>r=16，alpha=32，dropout=0.05；q/k/v/o_proj</td><td>适度调整注意力模块；不一开始覆盖全部线性层或扩大 rank。</td></tr>
+<tr><td>训练规模</td><td>2 epochs；单卡 batch=1；梯度累积=8</td><td>200 条数据约每轮 25 个优化器步，共约 50 步。</td></tr>
+<tr><td>优化</td><td>学习率 1e-4；warmup_ratio=0.05；cosine</td><td>单轮小规模试验起点，依据验证与业务结果判断，不预设最优。</td></tr>
+<tr><td>序列与显存</td><td>总长度上限 6144；packing=False；梯度检查点</td><td>容纳规则、上下文和答案；超长拒绝，重计算部分中间值以节省显存。</td></tr>
+<tr><td>监督</td><td>completion_only_loss=True；assistant_only_loss=False</td><td>按输入/目标边界监督，不依赖模板返回 assistant 范围。</td></tr>
+<tr><td>日志与保存</td><td>每步日志；每 epoch 验证与保存；保留 2 个 checkpoint</td><td>TensorBoard 可观察；最低 eval_loss 回载并导出 best adapter。</td></tr>
+<tr><td>随机性</td><td>种子 20261121，在 LoRA 初始化前设置</td><td>记录随机性条件；不承诺跨设备、跨版本逐位一致。</td></tr>
+</tbody></table>
+<p>本实现不默认使用分页优化器，优化器由实际锁定的 SFTConfig 设置决定并记录；不能把 QLoRA 论文中的所有节省策略都当作已经启用。<strong>best 指验证 loss 最低，不代表业务效果最佳。</strong></p>
+<h3>4.3 执行顺序与停止条件</h3>
+<div class="flow"><span>环境和数据检查</span><b>→</b><span>单条推理与短训练检查</span><b>→</b><span>冻结后 A 组</span><b>→</b><span>2 轮训练</span><b>→</b><span>B 组与业务复核</span></div>
+<p>检查失败、loss/梯度非有限、标签范围错误、显存不足或原始输出无法保存时停止并定位。效果不改善时先审查样例和任务定义；不自动增加 epoch、样例数量或更换更大模型。短训练检查使用独立输出目录，结束后正式训练重新从基座初始化，不能把试跑训练混进正式步骤。</p>
+
+<h2 id="resources">5. 显卡、环境与成本设计</h2>
+<h3>5.1 显存估算方法</h3>
+<p>以参数量 P≈4×10⁹、LoRA 可训练参数量 T 为估算基础。总显存包含权重、梯度、优化器状态、激活值及运行时开销。下表为<strong>工程估算</strong>，采用课件示例的混合精度与 AdamW 存储假设；实际实现可能不保存全部 FP32 副本，不能把公式视为精确峰值。</p>
+<table><thead><tr><th>方式</th><th>参数相关静态估算</th><th>含义</th></tr></thead><tbody>
+<tr><td>全参数</td><td>约 18P 字节 ≈ 72GB ≈ 67GiB</td><td>还未加激活和运行时开销，超出本项目单张 32GB 目标。</td></tr>
+<tr><td>LoRA</td><td>约 2P + 18T 字节</td><td>基座约 8GB，加 adapter 状态与激活；冻结并不会消除激活开销。</td></tr>
+<tr><td>QLoRA</td><td>理想全四位权重下限约 0.5P ≈ 2GB；实际还需未量化层、量化元数据及 adapter 状态</td><td>基座实际规划约 3–5GiB；不能按“2GB 模型”直接选 8GB 训练卡。</td></tr>
+</tbody></table>
+<p>在 batch=1、长序列、梯度检查点的设计下，先按<strong>约 16–26GiB 训练显存预算</strong>筛选设备。该范围是含激活与临时分配的粗规划，不是已测结果；实际峰值受样例长度、注意力实现、框架和优化器影响。</p>
+<h3>5.2 显卡选择与整机规格</h3>
+<table><thead><tr><th>设备</th><th>选择</th><th>依据与处理</th></tr></thead><tbody>
+<tr><td><strong>RTX 5090 32GB × 1</strong></td><td><strong>训练与正式评测主方案</strong></td><td>容量覆盖当前预算并保留余量，支持本项目单卡路线；需 CUDA 12.8 对应工具链和实际 sm_120 内核检查。<a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/">官方规格</a></td></tr>
+<tr><td>L40S 48GB × 1</td><td>缺卡时的首选备选</td><td>提供更大容量，减少为迁就显存而修改数据长度的需要；租价和可用性仍需在订购时核对。<a href="https://www.nvidia.com/en-us/data-center/l40s/">官方规格</a></td></tr>
+<tr><td>24GB 级 NVIDIA 卡</td><td>有条件备选，不保证原配置可跑</td><td>实际最长样例前后向通过并保留余量后才使用；不得默默裁掉关键证据。若必须调整配置，重做记录与验收。</td></tr>
+<tr><td>本机 RTX 4060 8GB</td><td>本地开发、数据与校验测试</td><td>可以另行尝试四位单条推理；不作为当前长序列训练主机。当前本机 CPU 版 PyTorch 尚不能使用 CUDA。</td></tr>
+</tbody></table>
+<p><strong>整机建议：</strong>Linux x86_64、8 vCPU、64GB 内存、至少 60GiB 可用磁盘。磁盘为约 8GB 原始权重、下载临时空间、环境、checkpoint 与日志留余量；尽量复用已核验缓存，训练时不保存多份完整基座。</p>
+<p>选卡优先级为：容量与内核兼容 → 真实单步表现 → 带宽和计算吞吐 → 每小时价格与总耗时。不同精度、稀疏口径的 TOPS/TFLOPS 不能直接横向排名。备选也缺货或超预算时保留本地准备工作，等待资源，不启动大规模替代方案。</p>
+<h3>5.3 环境兼容与显存验收</h3>
+<p>初始环境目标：Python 3.12、PyTorch 2.8.0 + cu128、Transformers 4.56.2、TRL 0.23.1、PEFT 0.17.1、Accelerate 1.10.1、bitsandbytes 0.47.0；Datasets 4.x、TensorBoard、jsonschema 等在全新环境完成依赖解析后固定补丁版本。</p>
+<p class="small">依据：<a href="https://pytorch.org/get-started/previous-versions/">PyTorch 官方 CUDA 构建</a>；<a href="https://raw.githubusercontent.com/huggingface/trl/v0.23.1/setup.cfg">TRL 依赖声明</a>要求 Transformers≥4.56.1、Accelerate≥1.4.0、Datasets≥3.0.0；<a href="https://huggingface.co/docs/bitsandbytes/v0.47.0/installation">bitsandbytes 0.47.0</a>列有 CUDA 12.8 的 sm_120 构建。满足声明只是初步兼容，不等于本项目集成测试已通过。</p>
+<ol><li>检查显卡型号、驱动、CUDA 可用性、BF16 和 PyTorch 架构列表；运行 <code>pip check</code>。</li><li>用实际最长训练样例做至少一个完整优化器步，并覆盖验证、保存及重新加载，观察实际梯度和输出。</li><li>记录 <code>max_memory_allocated</code>、<code>max_memory_reserved</code> 与 nvidia-smi；三者口径不同，不相加。32GB 设备以已分配峰值尽量不超过约 26GiB作为余量目标，同时确认设备总占用与完整流程无 OOM。</li><li>若逼近容量，先检查其他进程、缓存和实现；不截断证据来掩盖问题。调整资源或配置后重新验证，并保存完整环境版本。</li></ol>
+<h3>5.4 时间与预算</h3>
+<table><thead><tr><th>阶段</th><th>首次运行规划</th><th>假设</th></tr></thead><tbody>
+<tr><td>环境、模型准备与小规模检查</td><td>30–60 分钟</td><td>网络正常、无需重新编译；下载异常单独排查。</td></tr>
+<tr><td>2 epochs 正式训练</td><td>5–20 分钟</td><td>200 条、约 50 次参数更新、约 4K–6K 序列，单张 5090；待实测。</td></tr>
+<tr><td>开发探针及 A/B 评测</td><td>20–60 分钟</td><td>约 132 次单条生成，最多 768 新 token；输入和输出长度决定耗时。</td></tr>
+<tr><td>复核、保存与取回</td><td>10–20 分钟</td><td>已有数据与代码准备完毕，人工案例复核尽量在本地完成。</td></tr>
+</tbody></table>
+<p><strong>预算申请：</strong>计划使用 2–3 GPU 小时，首次作业窗口上限 4 小时；拟申请总预算不超过 50 元，其中 GPU 费用≤40 元、存储和传输等预留≤10 元。此为项目预算建议，不是已获批准的支出，也不是平台报价。</p>
+<p>实际费用 = GPU 小时单价 P × 实际计费时长 + 磁盘/传输等费用。按 4 小时上限采购时，需要 P≤10 元/小时；若报价超出，则按预算缩短作业窗口或重新申请，不能自动扩大支出。订购前记录实例型号、报价与计费规则；达到窗口上限时不继续追加任务，备份后按操作者指令停机，避免把关闭终端误当成停止计费。</p>
+
+<h2 id="architecture">6. 系统架构、数据与接口</h2>
+<h3>6.1 模块与存储</h3>
+<p>采用 Python 单体项目，JSONL 保存样例与推理记录，文件目录保存模型与日志。只保留四个核心模块，不引入数据库或微服务。</p>
+<pre><code>src/trading_support_ft/
+├── data.py          读取样例、组装 messages、转换 prompt/completion
+├── train.py         环境/长度检查、QLoRA、SFTTrainer、保存
+├── evaluate.py      A/B 加载、生成原始回答、按 id 评分
+└── validation.py    严格 JSON 解析与 Schema 校验
+data/raw/            合成样例与 ReceptionDecision Schema
+tests/               局部校验测试
+outputs/             各次实验独立目录：checkpoint、best、logs、结果</code></pre>
+<table><thead><tr><th>核心接口</th><th>输入与输出</th></tr></thead><tbody>
+<tr><td><code>train(model_path, data_dir, output_dir)</code></td><td>本地基座、训练/验证数据、新目录 → adapter、日志与训练状态。</td></tr>
+<tr><td><code>load_evaluation_model(model_path, adapter_path=None)</code></td><td>无 adapter 为 A；加载同基座的已训练 adapter 为 B。</td></tr>
+<tr><td><code>run_evaluation(...)</code></td><td>只把 messages 发给模型；写出 id、messages、target、raw_reply、elapsed_seconds。</td></tr>
+<tr><td><code>score_evaluation(result_path, dataset)</code></td><td>核对样例完整性；计算解析、结构、完全匹配指标，输出逐条错误。</td></tr>
+</tbody></table>
+<p>一个样例 id 在 A、B 各对应一条结果；同一实验目录关联基座版本、adapter、数据版本和参数。原始记录写新文件，既有结果不覆盖。当前完整答案比较要求字典内容相等，列表顺序敏感，不等同于语义判断。</p>
+<details><summary>业务流程与逻辑数据关系 Mermaid 源码</summary><pre><code>flowchart LR
+  D[规则与分组数据] --> A[基础模型评测]
+  A --> T[QLoRA 训练与验证]
+  T --> B[同基座加 adapter 评测]
+  B --> R[统计与业务复核]
+  R --> H[交付与测试环境联调]</code></pre><pre><code>erDiagram
+  SAMPLE ||--o{ RESULT : 对应
+  RUN ||--o{ RESULT : 产生
+  SAMPLE {
+    string id
+    string root_case_id
+    json context
+    json target
+  }
+  RESULT {
+    string sample_id
+    string raw_reply
+    float elapsed_seconds
+  }</code></pre></details>
+<h3>6.2 业务输出与接口原型</h3>
+<p>接待结果遵循 <code>finance-reception-v2</code>。核心字段包括 route、intents、slot_changes、conflicts、pending_request_additions、next_step、escalation 和 handoff；完整约束以 <code>data/raw/reception_decision_schema.json</code> 为准。模型返回的是提议，程序校验身份、引用和状态版本后才决定是否应用。</p>
+<pre><code>当前交互：命令行运行 → 控制台进度 → JSONL 原始记录
+结果原型：编号 | A 原文 | B 原文 | 结构 | 业务复核 | 耗时
+训练观察：TensorBoard → loss / eval_loss / learning_rate
+
+后续客服接入：
+用户 → 客服后端整理上下文 → 推理服务 → 决策 JSON
+     → 客服程序校验 → 查询、澄清、知识库或人工处理</code></pre>
+<p>命令行参数提供模型、数据与输出路径；评测可选 adapter。当前没有 Web 管理页面。模型推理函数不接收评分 target，原始结果错误不自动改写。</p>
+<h3>6.3 客服接入设计（P1，未实现）</h3>
+<p>测试环境先部署单实例推理服务，复用 Transformers + PEFT 的已验证加载路径，不先引入新的推理引擎。通过内部接口接收受控 context；规则与 Schema 由服务端固定，输出长度、请求超时和并发限制由服务配置。初始并发设为 1，超时预算在实测 P95 后确定。</p>
+<pre><code>POST /reception/decide
+请求：{ "context": { 当前消息、历史、状态、核验事实、工具结果 } }
+成功：200，返回符合 ReceptionDecision Schema 的决策
+失败：422 输入错误；502 输出不合格；503 超时或不可用
+安全：仅允许经鉴权的客服后端访问，不直接暴露给终端用户</code></pre>
+<details><summary>OpenAPI 接口草案</summary><pre><code>openapi: 3.1.0
+info:
+  title: 交易客服接待推理接口
+  version: 0.1.0
+paths:
+  /reception/decide:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [context]
+              properties:
+                context:
+                  type: object
+      responses:
+        '200':
+          description: 接待决策提议
+          content:
+            application/json:
+              schema:
+                $ref: './data/raw/reception_decision_schema.json'
+        '422':
+          description: 输入校验失败
+        '502':
+          description: 模型输出无效
+        '503':
+          description: 推理超时或不可用</code></pre></details>
+<p>上线前补齐 context 字段契约、鉴权与超时配置。模型输出非法时不执行业务动作，由客服后端回退到现有处理路径或人工建议；通过配置可切回原有模型。先完成测试环境多轮联调，再决定是否上线。</p>
+<h3>6.4 部署拓扑与设计决策</h3>
+<pre><code>本机：代码 / 数据准备 / 局部测试 / 结果复核
+          │ 上传与下载
+云 GPU：基座缓存 + 单卡训练/评测 + 日志
+          │ 通过验收后导出 adapter
+测试环境：推理服务 ← 内网鉴权请求 ← 客服后端
+                               ↓
+                         业务校验与工具</code></pre>
+<p>采用共享模型是为了保持接待行为一致；使用 QLoRA 控制资源；以文件存储减少基础设施；直接加载 adapter 便于比较、版本切换与回退。这些是本期架构决策，是否合并权重或更换推理引擎留到部署性能验证后判断。</p>
+
+<h2 id="evaluation">7. 测试与验收设计</h2>
+<h3>7.1 公平比较与指标</h3>
+<p>A 为固定基座，B 为同一基座加载本次 adapter。双方共用冻结测试集、提示词、规则证据、四位量化和 tokenizer；单条生成、do_sample=False、最多 768 新 token。正式推理前检查输入长度加输出预算不超过实验窗口，截断或未生成完整 JSON 都必须如实记录。现有评测脚本尚需补齐该长度预算检查及版本清单。</p>
+<table><thead><tr><th>维度</th><th>指标与口径</th><th>实现情况</th></tr></thead><tbody>
+<tr><td>解析与结构</td><td>严格 JSON 解析率、Schema 通过率；分母为完整测试集。</td><td>代码已有，局部测试通过。</td></tr>
+<tr><td>严格答案匹配</td><td>结构有效且与 target 整体相等的比例。</td><td>代码已有；不同合理措辞也可能被判不匹配。</td></tr>
+<tr><td>业务质量</td><td>意图/实体、下一步、证据、冲突、必要澄清、额外拒答和人工交接；逐例标记对/错/需复核。</td><td>计划通过人工案例表先实现，不声称已有完整自动评分器。</td></tr>
+<tr><td>资源与性能</td><td>单条耗时中位数/P95、显存峰值、训练总时长、实际计费。</td><td>单条耗时已有记录；统计和完整资源记录待运行补齐。</td></tr>
+<tr><td>泛化与多轮</td><td>未见编号、金额、表达、配置；至少 6 条三轮轨迹覆盖补信息、换订单、撤回、双诉求、超时、投诉。</td><td>测试用例与状态串联仍待实施，不能用固定历史单轮成绩替代。</td></tr>
+</tbody></table>
+<p>业务复核时先隐藏 A/B 标签，按固定准则记录判断和理由，再做配对对比。列出改善、退步、共同正确和共同失败；对语义分歧进行说明。测试结果不能用于挑选 best checkpoint；若根据测试错误再次开发，需另立后续实验并说明测试已知性。</p>
+<h3>7.2 核心验收案例</h3>
+<table><thead><tr><th>需求</th><th>Given</th><th>When</th><th>Then</th></tr></thead><tbody>
+<tr><td>FR-01</td><td>历史在等订单号，当前消息已给编号。</td><td>生成接待决策。</td><td>继续订单问题，提取正确编号；不重复问、不声称已查到盈亏。</td></tr>
+<tr><td>FR-02</td><td>一条含 target 的原始样例。</td><td>构建推理输入。</td><td>只发送 system/user；同源变体不跨集合。</td></tr>
+<tr><td>FR-03</td><td>量化与数据检查通过。</td><td>训练、保存并重新加载。</td><td>梯度/loss 有效，输入不计入目标损失；日志、checkpoint 和 adapter 可用。</td></tr>
+<tr><td>FR-04</td><td>结果缺样例、重复编号或结构错误。</td><td>执行评分。</td><td>不报告伪完整成绩；结构错误保留路径与原始输出。</td></tr>
+<tr><td>FR-05</td><td>相同输入、规则及生成配置。</td><td>比较 A/B。</td><td>报告真实指标和全部退步；无改善也如实交付，不伪造提升。</td></tr>
+<tr><td>FR-07</td><td>推理服务超时或输出非法。</td><td>客服后端接收结果。</td><td>不更新业务状态、不执行资金动作，进入既定回退路径。</td></tr>
+</tbody></table>
+<p><strong>验收分两层：</strong>工程交付要求链路可复现、证据完整、结果真实；部署资格还要求关键业务行为可靠。即使统计分数上升，只要关键案例仍出现编造查询完成、错误对象操作或越权执行风险，就不放行生产接入。结构校验不能代替这项判断。</p>
+
+<h2 id="delivery">8. 实施、风险与交付计划</h2>
+<h3>8.1 实施顺序与需求追踪</h3>
+<table><thead><tr><th>阶段</th><th>对应需求与模块</th><th>交付物 / 验证</th><th>状态</th></tr></thead><tbody>
+<tr><td>需求与设计</td><td>FR-01～07；本文</td><td>范围、模型/数据/显卡选型、接口及验收标准。</td><td>已形成设计文档。</td></tr>
+<tr><td>编码与审核</td><td>FR-02～04；四个核心模块</td><td>训练与评测主体、校验及 CLI。</td><td>主体代码已写，代码审核已完成。</td></tr>
+<tr><td>数据与环境准备</td><td>FR-02、03；data.py / train.py</td><td>全量业务复核、独立测试、版本清单、依赖锁定和 GPU 检查。</td><td>待完整执行。</td></tr>
+<tr><td>基线、训练与 A/B</td><td>FR-03～05；train.py / evaluate.py</td><td>TensorBoard、adapter、原始回答、指标和失败案例。</td><td>本项目尚未运行验收。</td></tr>
+<tr><td>交付</td><td>FR-06；源码、数据及报告</td><td>运行说明、环境版本、模型来源、结果与局限。</td><td>未完成。</td></tr>
+<tr><td>客服接入</td><td>FR-07；后续推理服务</td><td>接口实现、多轮联调、超时回退和配置切换。</td><td>未实现、未部署。</td></tr>
+</tbody></table>
+<p>目前完成的是数据转换、命令行帮助及 8 项校验单元测试等局部自测。它们不代表 GPU 链路已通过，也不代表模型业务效果。当前实验成绩、耗时、费用和部署验收结果均待实际产生。</p>
+<h3>8.2 主要风险与应对</h3>
+<table><thead><tr><th>风险</th><th>处理方案</th></tr></thead><tbody>
+<tr><td>合成样例窄、模板重复、目标标签错误</td><td>按根案例分组，检查近重复和反事实，业务复核目标，测试加入新表达和新配置。</td></tr>
+<tr><td>32GB 仍因长序列或实现差异不足</td><td>先测真实最长样例的完整步；核对内核与占用，必要时采用 48GB 备选并更新预算。</td></tr>
+<tr><td>驱动、量化库或数据依赖不兼容</td><td>独立 Linux 环境，按兼容版本试跑后锁定；不直接复制本机 Anaconda 基础环境。</td></tr>
+<tr><td>格式改善但业务退步</td><td>逐例复核关键行为，保留退步，必要时不采用 adapter；不只看 loss 或 JSON 指标。</td></tr>
+<tr><td>缺卡、下载缓慢、机器空闲计费</td><td>先离线备好材料；预检下载渠道，记录计费；超过窗口不追加任务，及时备份并处理停机。</td></tr>
+</tbody></table>
+<h3>8.3 最终交付清单</h3>
+<ol><li>本需求与系统设计文档，以及经审核的项目源码。</li><li>数据来源、业务标注准则、划分与分组说明、固定版本和脱敏合成样例。</li><li>环境锁定、模型来源与许可证、实际运行命令、最佳 adapter 和训练日志。</li><li>微调前后同条件评测、原始对话、失败与退步案例、运行成本和适用边界。</li><li>可复查的命令行演示；完成后续接入时，再附客服测试环境的接口和联调记录。</li></ol>
+<p>运行前需要落实 GPU 实例与报价、预算授权、全量数据复核和独立测试冻结；这些是执行条件，不改变本文件已经给出的技术主方案。当前代码审核状态按项目负责人已完成审核记录；测试、交付及生产批准均不提前标记完成。</p>
+
+<h2 id="references">参考资料</h2>
+<ol class="sources">
+<li>尚硅谷研究院：《尚硅谷大模型技术之大模型微调》V1.0，第 2 章微调模型选择、第 3 章微调数据工程、第 4 章参数高效微调、第 5 章微调显卡选型及监督微调实战。用于项目设计方法与估算框架。</li>
+<li><a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen3-4B-Instruct-2507 官方模型卡</a>：模型类型、规模、许可证与使用方式。</li>
+<li><a href="https://huggingface.co/docs/trl/v0.23.1/sft_trainer">TRL 0.23.1 SFTTrainer 文档</a>与<a href="https://raw.githubusercontent.com/huggingface/trl/v0.23.1/setup.cfg">依赖声明</a>：数据格式、监督范围及环境约束。</li>
+<li><a href="https://huggingface.co/docs/bitsandbytes/v0.47.0/installation">bitsandbytes 0.47.0 安装说明</a>与<a href="https://pytorch.org/get-started/previous-versions/">PyTorch 官方版本安装表</a>：量化与 CUDA 构建。</li>
+<li><a href="https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/">NVIDIA RTX 5090</a>、<a href="https://www.nvidia.com/en-us/data-center/l40s/">NVIDIA L40S</a>：设备容量与架构规格。</li>
+</ol>
+<footer>本文件说明项目的需求、技术决策与验收方案。数据规模以当前文件核对结果为准；资源、时间和费用为规划估算，实际运行后补充测量记录。资料核对日期：2026-11-22。</footer>
+</main></body></html>

@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-23",
+  "evidence_source": "user terminal screenshot; raw smoke_report.json and logs pending collection",
+  "server_run": "outputs/qwen14_smoke_v2_20261123_112509",
+  "status": "PASSED per screenshot",
+  "model": "Qwen/Qwen3-14B",
+  "enable_thinking": false,
+  "T": 20971520,
+  "optimizer_steps": 2,
+  "changed_parameter_tensors": 320,
+  "gradient_checks": [
+    {
+      "step": 1,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 2,
+      "finite_nonzero_gradients": true
+    }
+  ],
+  "train_runtime_seconds": 42.72833666950464,
+  "training_loss": 0.1313309222459793,
+  "best_eval_loss": 0.09318473935127258,
+  "best_checkpoint": "outputs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2",
+  "training_peak_allocated_gib": 20.178658962249756,
+  "training_peak_reserved_gib": 29.78125,
+  "adapter_reload_equal": true,
+  "reload_forward_finite": true,
+  "loss_mask_check": true,
+  "limits": "8 longest train / 1 longest validation; only two optimizer steps; no quality or independent test claim; reload forward uses last 16 prompt tokens",
+  "next_run": {
+    "status": "entry prepared, not run",
+    "script": "train_qwen14.py",
+    "script_sha256": "1d18c280d54721b28e58e0db8349d643ae7fe5c84721827fcee0604cd4d5e412",
+    "train_samples": 200,
+    "validation_samples": 40,
+    "epochs": 2,
+    "expected_steps": 50,
+    "initialization": "fresh base, no smoke adapter",
+    "checkpoint": "save/evaluate each epoch; two retained plus best export",
+    "local_checks": "CLI, AST comparison of rendering/model/gradient code and intended SFTConfig differences; frozen dataset hashes verified",
+    "estimated_runtime": "roughly 15-25 minutes; not measured full-run duration",
+    "label_policy": "same frozen labels for this controlled pilot; handoff-policy ambiguity remains and must be reported separately; no production acceptance"
+  }
+}

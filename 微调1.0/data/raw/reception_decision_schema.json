@@ -1,0 +1,395 @@
+{
+  "$defs": {
+    "Entities": {
+      "additionalProperties": false,
+      "properties": {
+        "order_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_.:-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Order Id"
+        },
+        "account_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_.:-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Account Id"
+        },
+        "payment_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_.:-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Payment Id"
+        },
+        "symbol": {
+          "anyOf": [
+            {
+              "enum": [
+                "EURUSD",
+                "BTCUSD",
+                "ETHUSD",
+                "SOLUSD"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Symbol"
+        }
+      },
+      "title": "Entities",
+      "type": "object"
+    },
+    "Escalation": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "default": "NONE",
+          "enum": [
+            "NONE",
+            "RECOMMEND",
+            "REQUEST"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "reason": {
+          "default": "NONE",
+          "enum": [
+            "NONE",
+            "EXPLICIT_REQUEST",
+            "EMOTION_ESCALATED",
+            "RULE_UNSUPPORTED",
+            "INFORMATION_CONFLICT",
+            "FLOW_BLOCKED"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "quote": {
+          "default": "",
+          "maxLength": 400,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "title": "Escalation",
+      "type": "object"
+    },
+    "HandoffProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "user_request": {
+          "default": "",
+          "maxLength": 600,
+          "title": "User Request",
+          "type": "string"
+        },
+        "verified_fact_refs": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Verified Fact Refs",
+          "type": "array"
+        },
+        "unresolved": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Unresolved",
+          "type": "array"
+        }
+      },
+      "title": "HandoffProposal",
+      "type": "object"
+    },
+    "RequestAddition": {
+      "additionalProperties": false,
+      "properties": {
+        "intent": {
+          "enum": [
+            "ACCOUNT",
+            "TRADE",
+            "FUNDS",
+            "MARKET",
+            "ORDER_FUNDS_CHECK",
+            "OUT_OF_SCOPE"
+          ],
+          "title": "Intent",
+          "type": "string"
+        },
+        "source_seq": {
+          "minimum": 1,
+          "title": "Source Seq",
+          "type": "integer"
+        },
+        "quote": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "intent",
+        "source_seq",
+        "quote"
+      ],
+      "title": "RequestAddition",
+      "type": "object"
+    },
+    "RouteDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "intent": {
+          "enum": [
+            "ACCOUNT",
+            "TRADE",
+            "FUNDS",
+            "MARKET",
+            "ORDER_FUNDS_CHECK",
+            "OUT_OF_SCOPE"
+          ],
+          "title": "Intent",
+          "type": "string"
+        },
+        "entities": {
+          "$ref": "#/$defs/Entities"
+        },
+        "needs_clarification": {
+          "title": "Needs Clarification",
+          "type": "boolean"
+        },
+        "missing_fields": {
+          "items": {
+            "enum": [
+              "order_id",
+              "account_id",
+              "payment_id",
+              "symbol",
+              "account_type",
+              "trade_mode"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Missing Fields",
+          "type": "array"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "handoff_requested": {
+          "default": false,
+          "title": "Handoff Requested",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "intent",
+        "entities",
+        "needs_clarification",
+        "missing_fields"
+      ],
+      "title": "RouteDecision",
+      "type": "object"
+    },
+    "SlotChange": {
+      "additionalProperties": false,
+      "properties": {
+        "slot": {
+          "enum": [
+            "order_id",
+            "account_id",
+            "payment_id",
+            "symbol",
+            "account_type",
+            "trade_mode"
+          ],
+          "title": "Slot",
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "SET",
+            "CLEAR"
+          ],
+          "title": "Operation",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "source_seq": {
+          "title": "Source Seq",
+          "type": "integer"
+        },
+        "quote": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slot",
+        "operation",
+        "source_seq",
+        "quote"
+      ],
+      "title": "SlotChange",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "protocol": {
+      "const": "finance-reception-v2",
+      "default": "finance-reception-v2",
+      "title": "Protocol",
+      "type": "string"
+    },
+    "base_revision": {
+      "minimum": 0,
+      "title": "Base Revision",
+      "type": "integer"
+    },
+    "route": {
+      "$ref": "#/$defs/RouteDecision"
+    },
+    "intents": {
+      "items": {
+        "enum": [
+          "ACCOUNT",
+          "TRADE",
+          "FUNDS",
+          "MARKET",
+          "ORDER_FUNDS_CHECK",
+          "OUT_OF_SCOPE"
+        ],
+        "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Intents",
+      "type": "array"
+    },
+    "topic_action": {
+      "default": "CONTINUE",
+      "enum": [
+        "CONTINUE",
+        "CORRECT",
+        "SWITCH"
+      ],
+      "title": "Topic Action",
+      "type": "string"
+    },
+    "slot_changes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SlotChange"
+      },
+      "maxItems": 6,
+      "title": "Slot Changes",
+      "type": "array"
+    },
+    "conflicts": {
+      "default": [],
+      "items": {
+        "enum": [
+          "order_id",
+          "account_id",
+          "payment_id",
+          "symbol",
+          "account_type",
+          "trade_mode"
+        ],
+        "type": "string"
+      },
+      "maxItems": 6,
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "pending_request_additions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/RequestAddition"
+      },
+      "maxItems": 6,
+      "title": "Pending Request Additions",
+      "type": "array"
+    },
+    "next_step": {
+      "enum": [
+        "EXECUTE",
+        "CLARIFY",
+        "RECOMMEND_HANDOFF",
+        "REQUEST_HANDOFF"
+      ],
+      "title": "Next Step",
+      "type": "string"
+    },
+    "escalation": {
+      "$ref": "#/$defs/Escalation"
+    },
+    "handoff": {
+      "$ref": "#/$defs/HandoffProposal"
+    }
+  },
+  "required": [
+    "base_revision",
+    "route",
+    "intents",
+    "next_step"
+  ],
+  "title": "ReceptionDecision",
+  "type": "object"
+}

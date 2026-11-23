@@ -1,0 +1,95 @@
+{
+  "total": 12,
+  "json_parse_success_count": 12,
+  "schema_valid_count": 12,
+  "exact_match_count": 5,
+  "json_parse_success_rate": 1.0,
+  "schema_valid_rate": 1.0,
+  "exact_match_rate": 0.4166666666666667,
+  "results": [
+    {
+      "id": "v4-train-N01-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": true,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N01-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N06-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": true,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N06-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N09-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N09-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": true,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N12-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N12-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": true,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N15-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": true,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N15-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N18-V1",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    },
+    {
+      "id": "v4-train-N18-V2",
+      "json_parse_success": true,
+      "schema_valid": true,
+      "exact_match": false,
+      "validation_errors": []
+    }
+  ]
+}

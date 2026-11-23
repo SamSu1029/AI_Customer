@@ -1,0 +1,12 @@
+# Install CUDA PyTorch separately; keep the tested 2.8.0+cu128 build.
+transformers==4.56.2
+trl==0.23.1
+peft==0.17.1
+accelerate==1.10.1
+bitsandbytes==0.47.0
+datasets==4.1.1
+numpy==1.26.4
+pyarrow==21.0.0
+tensorboard==2.20.0
+jsonschema==4.23.0
+modelscope==1.31.0

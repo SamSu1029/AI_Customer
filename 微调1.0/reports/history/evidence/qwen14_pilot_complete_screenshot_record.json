@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-23",
+  "source": "user terminal screenshot; full report and logs not yet collected",
+  "server_run": "outputs/qwen14_pilot_20261123_113039",
+  "status": "PASSED per screenshot",
+  "train_runtime_seconds": 992.8533109119162,
+  "training_loss": 0.06985650373855606,
+  "best_eval_loss": 0.058930374681949615,
+  "best_checkpoint": "outputs/qwen14_pilot_20261123_113039/checkpoints/checkpoint-50",
+  "best_adapter": "outputs/qwen14_pilot_20261123_113039/best",
+  "training_peak_allocated_gib": 20.17860174179077,
+  "training_peak_reserved_gib": 30.732421875,
+  "adapter_reload_equal": true,
+  "reload_forward_finite": true,
+  "loss_mask_check": true,
+  "reload_limit": "last 16 prompt tokens only; full length forward/backward during training",
+  "next": "Evaluate best adapter on same 12 development probes with same baseline input/generation/scoring; not independent test",
+  "evaluation_entry_sha256": "ed2c752c824b5048ea599792bd3eba0d4d9714afedb9419de379eb49c97e2483"
+}

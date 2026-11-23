@@ -1,0 +1,62 @@
+Map:   0%|          | 0/200 [00:00<?, ? examples/s]Map: 100%|██████████| 200/200 [00:00<00:00, 2490.24 examples/s]
+Map:   0%|          | 0/40 [00:00<?, ? examples/s]Map: 100%|██████████| 40/40 [00:00<00:00, 2531.34 examples/s]
+train longest: 4282 tokens
+validation longest: 4273 tokens
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:02<00:18,  2.64s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:06<00:20,  3.42s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:10<00:18,  3.62s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:14<00:15,  3.77s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:18<00:11,  3.83s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:22<00:07,  3.87s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:26<00:03,  3.88s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:26<00:00,  2.88s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:26<00:00,  3.37s/it]
+trainable params: 20,971,520 || all params: 14,789,278,720 || trainable%: 0.1418
+T = 20,971,520 trainable LoRA parameters
+Adding EOS to train dataset:   0%|          | 0/8 [00:00<?, ? examples/s]Adding EOS to train dataset: 100%|██████████| 8/8 [00:00<00:00, 1880.75 examples/s]
+Tokenizing train dataset:   0%|          | 0/8 [00:00<?, ? examples/s]Tokenizing train dataset: 100%|██████████| 8/8 [00:00<00:00, 75.01 examples/s]Tokenizing train dataset: 100%|██████████| 8/8 [00:00<00:00, 74.03 examples/s]
+Truncating train dataset:   0%|          | 0/8 [00:00<?, ? examples/s]Truncating train dataset: 100%|██████████| 8/8 [00:00<00:00, 2471.96 examples/s]
+Adding EOS to eval dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Adding EOS to eval dataset: 100%|██████████| 1/1 [00:00<00:00, 485.62 examples/s]
+Tokenizing eval dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Tokenizing eval dataset: 100%|██████████| 1/1 [00:00<00:00, 69.06 examples/s]
+Truncating eval dataset:   0%|          | 0/1 [00:00<?, ? examples/s]Truncating eval dataset: 100%|██████████| 1/1 [00:00<00:00, 424.78 examples/s]
+LOSS_MASK_CHECK_PASSED: prompt ignored, completion supervised
+The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:20<00:20, 20.14s/it]                                             {'loss': 0.1487, 'grad_norm': 0.45884522795677185, 'learning_rate': 0.0001, 'entropy': 1.1990103274583817, 'num_tokens': 33939.0, 'mean_token_accuracy': 0.9765489548444748, 'epoch': 1.0}
+ 50%|█████     | 1/2 [00:20<00:20, 20.14s/it]
+  0%|          | 0/1 [00:00<?, ?it/s][A                                             
+                                     [A{'eval_loss': 0.11821599304676056, 'eval_runtime': 0.8265, 'eval_samples_per_second': 1.21, 'eval_steps_per_second': 1.21, 'eval_entropy': 1.1932525634765625, 'eval_num_tokens': 33939.0, 'eval_mean_token_accuracy': 0.9785522818565369, 'epoch': 1.0}
+ 50%|█████     | 1/2 [00:20<00:20, 20.14s/it]
+100%|██████████| 1/1 [00:00<00:00, 914.39it/s][A
+                                              [A100%|██████████| 2/2 [00:41<00:00, 20.68s/it]                                             {'loss': 0.114, 'grad_norm': 0.4526284635066986, 'learning_rate': 5e-05, 'entropy': 1.2017057836055756, 'num_tokens': 67878.0, 'mean_token_accuracy': 0.980216808617115, 'epoch': 2.0}
+100%|██████████| 2/2 [00:41<00:00, 20.68s/it]
+  0%|          | 0/1 [00:00<?, ?it/s][A                                             
+                                     [A{'eval_loss': 0.09318473935127258, 'eval_runtime': 0.8304, 'eval_samples_per_second': 1.204, 'eval_steps_per_second': 1.204, 'eval_entropy': 1.1945123672485352, 'eval_num_tokens': 67878.0, 'eval_mean_token_accuracy': 0.9785522818565369, 'epoch': 2.0}
+100%|██████████| 2/2 [00:42<00:00, 20.68s/it]
+100%|██████████| 1/1 [00:00<00:00, 652.51it/s][A
+                                              [A                                             {'train_runtime': 42.5523, 'train_samples_per_second': 0.376, 'train_steps_per_second': 0.047, 'train_loss': 0.1313309222459793, 'epoch': 2.0}
+100%|██████████| 2/2 [00:42<00:00, 20.68s/it]100%|██████████| 2/2 [00:42<00:00, 21.27s/it]
+Loading checkpoint shards:   0%|          | 0/8 [00:00<?, ?it/s]Loading checkpoint shards:  12%|█▎        | 1/8 [00:02<00:17,  2.46s/it]Loading checkpoint shards:  25%|██▌       | 2/8 [00:06<00:19,  3.18s/it]Loading checkpoint shards:  38%|███▊      | 3/8 [00:09<00:17,  3.43s/it]Loading checkpoint shards:  50%|█████     | 4/8 [00:13<00:14,  3.56s/it]Loading checkpoint shards:  62%|██████▎   | 5/8 [00:17<00:10,  3.65s/it]Loading checkpoint shards:  75%|███████▌  | 6/8 [00:21<00:07,  3.69s/it]Loading checkpoint shards:  88%|████████▊ | 7/8 [00:24<00:03,  3.70s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:25<00:00,  2.74s/it]Loading checkpoint shards: 100%|██████████| 8/8 [00:25<00:00,  3.20s/it]
+{
+  "scope": "Two-step engineering smoke only; not formal training or independent quality evaluation",
+  "model": "Qwen/Qwen3-14B",
+  "enable_thinking": false,
+  "T": 20971520,
+  "optimizer_steps": 2,
+  "changed_parameter_tensors": 320,
+  "gradient_checks": [
+    {
+      "step": 1,
+      "finite_nonzero_gradients": true
+    },
+    {
+      "step": 2,
+      "finite_nonzero_gradients": true
+    }
+  ],
+  "train_runtime_seconds": 42.72833666950464,
+  "training_loss": 0.1313309222459793,
+  "best_eval_loss": 0.09318473935127258,
+  "best_checkpoint": "outputs/qwen14_smoke_v2_20261123_112509/checkpoints/checkpoint-2",
+  "training_peak_allocated_gib": 20.178658962249756,
+  "training_peak_reserved_gib": 29.78125,
+  "differences_from_formal": "8 longest training rows, 1 longest validation row; max_steps=2; warmup=0; evaluate/save each step. NF4/BF16, r16 attention LoRA, batch1/accum8/lr1e-4 retained; 14B non-thinking rendered prompt/completion replaces 4B conversational preprocessing. Only JSON answer and end token supervised. This will also be required for full 14B training.",
+  "reload_forward_scope": "last 16 prompt tokens only; full length forward/backward checked during training",
+  "status": "PASSED",
+  "adapter_reload_equal": true,
+  "reload_forward_finite": true,
+  "loss_mask_check": true
+}
+SMOKE_TRAINING_PASSED: outputs/qwen14_smoke_v2_20261123_112509/smoke_report.json
