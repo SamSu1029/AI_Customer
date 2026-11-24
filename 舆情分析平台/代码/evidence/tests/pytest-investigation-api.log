@@ -1,0 +1,170 @@
+Working directory: <local-path>
+Execution: approved outside sandbox for Windows asyncio socketpair. TestClient stays in process. HTTP transports blocked, project model environment cleared, SQLite isolated before app import.
+Python stdin bootstrap:
+import faulthandler
+import os
+import socket
+import sys
+import tempfile
+
+import httpx
+import pytest
+
+def blocked(*args, **kwargs):
+    raise AssertionError("REAL_NETWORK_FORBIDDEN")
+
+socket.create_connection = blocked
+httpx.post = blocked
+httpx.HTTPTransport.handle_request = blocked
+httpx.AsyncHTTPTransport.handle_async_request = blocked
+for key in ("OPINION_LLM_KEY", "OPINION_LLM_BASE_URL", "OPINION_LLM_MODEL", "OPINION_ALLOW_PAID", "OPINION_MODEL_CONFIG"):
+    os.environ.pop(key, None)
+with tempfile.TemporaryDirectory(prefix="opinion-b4-") as runtime:
+    os.environ["OPINION_RUNTIME"] = runtime
+    from app import db
+    try:
+        faulthandler.dump_traceback_later(40, exit=True)
+        result = pytest.main(["-p", "no:cacheprovider", *sys.argv[1:], "-q"])
+    finally:
+        faulthandler.cancel_dump_traceback_later()
+        db.engine.dispose()
+sys.exit(result)
+
+Command: stdin bootstrap | ../.venv/Scripts/python.exe -B -u - tests/test_investigation_api.py
+.F.                                                                      [100%]
+================================== FAILURES ===================================
+______ test_selected_report_freeze_scope_idempotency_and_zero_generation ______
+
+runtime = (<starlette.testclient.TestClient object at 0x000001BA2161B080>, <module 'app.worker' from '<local-path>'>, <module 'app.reporting' from '<local-path>'>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001BA218D7DD0>
+
+    def test_selected_report_freeze_scope_idempotency_and_zero_generation(runtime, monkeypatch):
+        client, worker, db, service, budget, reporting = runtime
+        run_id = setup_run(client, worker)
+        receipt = queued(client.post(INVESTIGATIONS_URL, json=investigation_input(run_id, "check", "b4-check", mode="live")))
+        job_id, inv_id = receipt["job_id"], receipt["investigation_id"]
+        selection = {"kind": "event", "run_id": run_id, "event_id": EVENT,
+                     "investigation_id": inv_id, "request_key": "b4-report"}
+        assert_error(client.post("/api/reports", json=selection), 409, "INVESTIGATION_NOT_READY")
+        assert_error(client.post("/api/reports", json={**selection, "kind": "period"}), 422, "REPORT_KIND")
+        claimed = service.claim(job_id)
+        source = claimed["investigation"]["snapshot"]["evidence"][0]
+        ref = {"source_id": source["id"], "raw_hash": source["raw_hash"], "quote": source["raw_text"]}
+        from app.agent_schemas import CandidateResult
+    
+        candidate = CandidateResult.model_validate({
+            "scenario": "check",
+            "answer_sections": [
+                {"kind": "propagation", "nature": "assessment", "text": "传播测试段"},
+                {"kind": "focus", "nature": "source_statement", "text": "焦点测试段", "evidence_refs": [ref]},
+                {"kind": "assessment", "nature": "assessment", "text": "材料判断测试段",
+                 "metric_refs": [{"metric_ref": "period.raw"}]},
+            ],
+            "unknowns": ["具体原因未核实"], "limitations": ["仅有固定合成样本"],
+            "used_handoff_ids": [], "used_finding_ids": [],
+        })
+        request = budget.reserve_request(
+            job_id, 1, model="synthetic-usage-model", request_bytes=b'{"test":true}', max_tokens=200,
+            prompt_version="p-test", tools_version="t-test", schema_version="s-test",
+        )
+        budget.settle_request(job_id, 1, request["request_id"], input_tokens=83, output_tokens=17)
+        result = service.store_candidate(job_id, 1, candidate)
+        service.complete(job_id, 1, result, availability="limited", stop_code="LIMITED_EVIDENCE")
+        url = f"/api/investigations/{inv_id}"
+        assert client.get(url).json()["metric_values"] == {"period.raw": 14}
+        login(client, "pr")
+        assert_error(client.post("/api/reports", json=selection), 403, "FORBIDDEN")
+        assert_error(client.post(url + "/adopt-draft"), 422, "INVALID_SCENARIO")
+        login(client)
+        assert_error(client.post("/api/reports", json={**selection, "event_id": "E-else"}), 422, "SCOPE_MISMATCH")
+        report_job = queued(client.post("/api/reports", json=selection))
+        assert_error(client.post("/api/reports", json={**selection, "investigation_id": "INV-other"}), 409, "REQUEST_CONFLICT")
+    
+        review = client.post(EVENT_URL + "/actions", json={
+            "type": "risk_review", "run_id": run_id, "level": "B", "reason": "同一运行的人工复核",
+            "evidence_ids": [source["id"]], "request_key": "risk-b4",
+        })
+        assert review.status_code == 200, review.text
+        assert queued(client.post("/api/reports", json=selection)) == report_job
+        assert_error(client.post("/api/reports", json={**selection, "request_key": "after-review"}), 409, "STALE_INVESTIGATION")
+    
+        def unexpected_model(*args, **kwargs):
+            pytest.fail("选中研判的报告构造了ModelClient")
+    
+        monkeypatch.setattr(reporting, "ModelClient", unexpected_model)
+        report_id = finish(client, worker, report_job)
+        assert queued(client.post("/api/reports", json=selection)) == {**report_job, "status": "succeeded"}
+        report_url = f"/api/reports/{report_id}"
+        report = client.get(report_url).json()
+        markdown = report["markdown"]
+        sections = {heading: markdown.split("## " + heading, 1)[1].split("## ", 1)[0] for heading in (
+            "传播态势分析", "舆论焦点与观点矩阵", "风险研判结论", "应对与处置建议",
+        )}
+        assert "传播测试段" in sections["传播态势分析"]
+        assert "焦点测试段" in sections["舆论焦点与观点矩阵"]
+        assert "材料判断测试段" in sections["风险研判结论"] and "period.raw=14" in sections["风险研判结论"]
+        assert "本次研判未形成回应建议" in sections["应对与处置建议"] and "模板建议" in sections["应对与处置建议"]
+        assert "当前有效等级 S" in markdown and "同一运行的人工复核" not in markdown
+        assert all(item in markdown for item in (
+            ref["quote"], ref["raw_hash"], "具体原因未核实", "仅有固定合成样本",
+            "LIMITED_EVIDENCE", "synthetic-usage-model", "输入 83 / 输出 17",
+        ))
+        assert report["frozen_input"]["frozen_at"] and report["frozen_input"]["run_id"] == run_id
+        assert report["body"]["paragraphs"][2]["metric_values"] == {"period.raw": 14}
+        assert report["usage"] == {"calls": 0, "input_tokens": 0, "output_tokens": 0, "known": True}
+        assert report["origin"]["investigation_usage"] == {
+            "calls": 1, "input_tokens": 83, "output_tokens": 17, "known": True,
+            "request_ids": [request["request_id"]],
+        }
+        assert report["origin"]["evidence_snapshot"][0]["raw_text"] == ref["quote"]
+        assert "材料判断测试段" in reporting.to_html(report)
+        assert client.post(report_url + "/review").status_code == 200
+        finish(client, worker, queued(client.post(report_url + "/exports", json={"format": "md", "request_key": "b4-md"})))
+        download = client.get(report_url + "/files/md")
+>       assert download.status_code == 200 and download.content.decode("utf-8") == markdown
+E       AssertionError: assert (200 == 200 and '# 澄星 X1 发布质量...NCE / 已形成研判结果' == '# 澄星 X1 发布质量...NCE / 已形成研判结果'
+E        +  where 200 = <Response [200 OK]>.status_code
+E         
+E         - # 澄星 X1 发布质量争议
+E         + # 澄星 X1 发布质量争议
+E         ?               +
+E         - 
+E         + 
+E         - 模拟数据 · mock / fixture...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+tests\test_investigation_api.py:224: AssertionError
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  <local-path>:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_investigation_api.py::test_selected_report_freeze_scope_idempotency_and_zero_generation
+1 failed, 2 passed, 1 warning in 2.06s
+Exit code: 1
+
+Command: stdin bootstrap | ../.venv/Scripts/python.exe -B -u - tests/test_flow.py
+........                                                                 [100%]
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  <local-path>:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning in 2.89s
+Exit code: 0
+
+Targeted recheck: Markdown download comparison normalizes Windows CRLF. Production export behavior unchanged.
+Command: stdin bootstrap | ../.venv/Scripts/python.exe -B -u - tests/test_investigation_api.py::test_selected_report_freeze_scope_idempotency_and_zero_generation
+.                                                                        [100%]
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  <local-path>:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.82s
+Exit code: 0

@@ -1,0 +1,82 @@
+B15 one targeted offline check
+PASS PowerShell AST: LlmModel default and assignment before worker spawn.
+Command: Python stdin check | ./代码/.venv/Scripts/python.exe -B -
+Python stdin check:
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import json
+import os
+import socket
+import sys
+
+import httpx
+
+def no_network(*args, **kwargs):
+    raise AssertionError("REAL_NETWORK_FORBIDDEN")
+
+socket.create_connection = no_network
+httpx.HTTPTransport.handle_request = no_network
+httpx.AsyncHTTPTransport.handle_async_request = no_network
+sys.path.insert(0, str(Path("代码/backend").resolve()))
+
+class ConfigLoaded(Exception):
+    pass
+
+with TemporaryDirectory(prefix="opinion-b15-") as folder:
+    root = Path(folder)
+    config = root / "synthetic-model.env"
+    contents = 'model_base_url=https://offline.invalid/v1\nmodel_api_key=fake-key-only\nchat_model=obsolete-config-model\n'
+    config.write_text(contents, encoding="utf-8")
+    os.environ["OPINION_RUNTIME"] = str(root / "runtime")
+    os.environ["OPINION_MODEL_CONFIG"] = str(config)
+    os.environ["OPINION_ALLOW_PAID"] = "1"
+    os.environ.pop("OPINION_LLM_MODEL_OVERRIDE", None)
+
+    from app import llm, worker
+    from app.authorized_config import load_model_config
+
+    os.environ["OPINION_LLM_MODEL"] = "stale-environment-model"
+    assert load_model_config(config)["model"] == "qwen3.8-flash"
+    assert os.environ["OPINION_LLM_MODEL"] == "qwen3.8-flash"
+    assert llm.live_settings()["key"] == "fake-key-only"
+
+    def model_from_worker(override):
+        os.environ["OPINION_LLM_MODEL"] = "stale-environment-model"
+        if override is None:
+            os.environ.pop("OPINION_LLM_MODEL_OVERRIDE", None)
+        else:
+            os.environ["OPINION_LLM_MODEL_OVERRIDE"] = override
+        with patch.object(worker.db, "init_db", side_effect=ConfigLoaded):
+            try:
+                worker.main()
+            except ConfigLoaded:
+                return llm.live_settings()
+        raise AssertionError("Worker did not use the controlled pre-start stop")
+
+    new = model_from_worker(None)
+    assert new["model"] == "qwen3.8-flash"
+    old = model_from_worker("qwen-flash")
+    assert old["model"] == "qwen-flash"
+    assert config.read_text(encoding="utf-8") == contents
+    print("PASS default and explicit worker choice override stale config values and inherited model; synthetic config unchanged.")
+
+    messages = [{"role": "user", "content": "Return JSON."}]
+    with patch.object(llm.httpx, "post") as send:
+        payload = llm.chat_payload(new["model"], messages, 321)
+        llm.send_chat_request(new, request_bytes=json.dumps(payload).encode("utf-8"))
+        actual_new = json.loads(send.call_args.kwargs["content"])
+        payload = llm.chat_payload(old["model"], messages, 321)
+        llm.send_chat_request(old, payload=payload)
+        actual_old = send.call_args.kwargs["json"]
+        assert send.call_count == 2
+    assert actual_new["model"] == "qwen3.8-flash" and actual_new["enable_thinking"] is False
+    assert actual_old["model"] == "qwen-flash" and "enable_thinking" not in actual_old
+    assert "enable_thinking" not in llm.chat_payload("qwen3.8-flash-snapshot", messages, 321)
+    for body in (actual_new, actual_old):
+        assert body["response_format"] == {"type": "json_object"} and body["max_tokens"] == 321
+    print("PASS captured HTTP request bodies: exact new model disables thinking; old/other model omits field; JSON and max_tokens preserved.")
+Results:
+PASS default and explicit worker choice override stale config values and inherited model; synthetic config unchanged.
+PASS captured HTTP request bodies: exact new model disables thinking; old/other model omits field; JSON and max_tokens preserved.
+Exit code: 0

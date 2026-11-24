@@ -1,0 +1,22 @@
+# 本机配置与运行产物
+model.env
+.env
+.env.*
+.venv/
+node_modules/
+runtime/
+dist/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.safetensors
+*.pt
+*.pth
+*.pem
+*.key
+*.zip

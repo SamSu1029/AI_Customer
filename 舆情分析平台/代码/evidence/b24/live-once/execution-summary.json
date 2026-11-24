@@ -1,0 +1,39 @@
+{
+  "plan_hash": "552692aadf7b2f1cc545044b1bf627ced0215f146dc96e03efe65d7e2d5b1226",
+  "status": "succeeded",
+  "max_attempts_this_trial": 1,
+  "automatic_retry": false,
+  "automatic_new_task": false,
+  "job_id": "Jc97e23dcd455",
+  "investigation_id": "INV2a2bac27d7d7",
+  "availability": "limited",
+  "budget_progress": {
+    "used": {
+      "decisions": 4,
+      "tools": 2,
+      "revisions": 0,
+      "requests": 4,
+      "attempts": 1,
+      "input_tokens": 21156,
+      "output_tokens": 2123
+    },
+    "remaining": {
+      "requests": 6,
+      "input_tokens": 58844,
+      "output_tokens": 17877,
+      "decisions": 12,
+      "tools": 8,
+      "revisions": 1,
+      "attempts": 1
+    },
+    "usage_known": true,
+    "stop_reason": null
+  },
+  "code": "LIMITED_EVIDENCE",
+  "action_diagnostics": {
+    "requests_observed": 4,
+    "ledger_failures": 0,
+    "observation_failures": 0,
+    "write_failures": 0
+  }
+}

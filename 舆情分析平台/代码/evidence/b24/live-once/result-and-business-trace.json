@@ -1,0 +1,515 @@
+{
+  "id": "INV2a2bac27d7d7",
+  "job_id": "Jc97e23dcd455",
+  "event_id": "E001",
+  "run_id": "RUN267ed6d5e5b3",
+  "created_by": "pr",
+  "question": "请核对 M01、M05 的发热反馈，区分来源陈述和已证实事实，并据此给出一段回应及下一步核查建议。不要推断产品安全结论。",
+  "scenario": "response",
+  "agent_mode": "live",
+  "base_llm_mode": "mock",
+  "embedding_mode": "fixture",
+  "created_at": "2026-11-24T07:47:43.164867+00:00",
+  "frozen_at": "2026-11-24T07:47:43.164867+00:00",
+  "snapshot_hash": "47a0cc379260c24b717e2ff2009ffda4fbc8679a9172666752e092544cdad626",
+  "status": "succeeded",
+  "adopted_draft_id": null,
+  "agent_model": "qwen3.8-max",
+  "agent_models": [
+    "qwen3.8-max"
+  ],
+  "agent_versions": {
+    "prompt": "agent-prompt-v6",
+    "tools": "agent-tools-v2",
+    "schema": "agent-schema-b1-v1"
+  },
+  "scope": {
+    "start": "2026-11-20T09:00:00+08:00",
+    "end": "2026-11-20T11:00:00+08:00",
+    "as_of": "2026-11-20T03:05:00+00:00"
+  },
+  "availability": "limited",
+  "result": {
+    "scenario": "response",
+    "answer_sections": [
+      {
+        "text": "尊敬的反馈者，您好。我们已收到并关注到您关于澄星X1在运行游戏时出现机身发烫的反馈（来源编号M01、M05）。需要向您说明的是，目前您所反映的情况属于用户个人的主观使用感受与诉求陈述，尚未被确认为已证实的产品过热事实。在本次核对范围内，我们暂未获取到该设备的实际温度测试数据或官方公布的正常工作温度范围，因此当前无法直接确认您所述的发热现象是否超出设计规范，也无法据此对产品的整体散热表现或安全性作出结论。我们充分理解您的关切，您的反馈已被如实记录。",
+        "nature": "source_statement",
+        "evidence_refs": [
+          {
+            "source_id": "M01",
+            "raw_hash": "b206f93a2e32f05791cebea0fbe92cdf9271d39a17596132625cae9f141efbeb",
+            "quote": "澄星 X1 首日玩游戏时机身发烫，我有些失望，希望说明正常温度范围。"
+          },
+          {
+            "source_id": "M05",
+            "raw_hash": "cb40ff66ebe3772438c5510578642d09f831a4d0230e254328cb3cfc0e9c6642",
+            "quote": "澄星 X1 玩游戏十分钟后外壳烫手，我怀疑散热设计有问题，想看公开测试数据。"
+          }
+        ],
+        "metric_refs": [],
+        "kind": "response"
+      },
+      {
+        "text": "内部核查建议（待审核，非已启动或已完成动作）：1. 建议技术团队调取澄星X1在标准及高负载场景下的官方温度测试数据与正常工作温度范围规范，以便后续比对评估；2. 建议尝试联系M01、M05的反馈者，收集其使用的具体游戏名称、运行环境条件及设备固件版本等上下文信息，以辅助复现和定位；3. 建议持续监测其他渠道是否存在类似发热反馈，以评估该现象的普遍性；4. 请注意，本次有限材料不足以证实风险，但不等于已排除安全风险，在完成上述核查前不应得出产品安全的总体结论。",
+        "nature": "suggestion",
+        "evidence_refs": [],
+        "metric_refs": [],
+        "kind": "action"
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "M01",
+        "raw_hash": "b206f93a2e32f05791cebea0fbe92cdf9271d39a17596132625cae9f141efbeb",
+        "quote": "澄星 X1 首日玩游戏时机身发烫，我有些失望，希望说明正常温度范围。"
+      },
+      {
+        "source_id": "M05",
+        "raw_hash": "cb40ff66ebe3772438c5510578642d09f831a4d0230e254328cb3cfc0e9c6642",
+        "quote": "澄星 X1 玩游戏十分钟后外壳烫手，我怀疑散热设计有问题，想看公开测试数据。"
+      }
+    ],
+    "metric_refs": [],
+    "unknowns": [
+      "本次读取材料中未包含澄星X1的实际温度测试数据或官方公布的正常工作温度范围。",
+      "无法从现有材料确认M01、M05所述发热现象是否普遍存在或是否超出设计规范。",
+      "未获取到两位反馈者所使用的具体游戏名称、环境条件及设备固件版本等上下文信息。"
+    ],
+    "limitations": [
+      "M01和M05均标记为synthetic=true的模拟来源，仅能作为示例性用户陈述处理，不能作为真实市场反馈或安全风险证据。",
+      "当前仅核对了M01和M05两条材料，样本量有限，不足以对澄星X1整体散热表现作出任何结论。",
+      "依据规则，有限材料不足以证实风险不等于已排除安全风险，不得据此得出产品安全的总体结论。"
+    ],
+    "used_handoff_ids": [
+      "VH01"
+    ],
+    "used_finding_ids": [
+      "F01",
+      "F02"
+    ],
+    "stop_reason": null
+  },
+  "result_hash": "82fec911b8f7fb04e04a571f69a0484d484429a2c8144d7c6dfce094c4b3a98f",
+  "steps": [
+    {
+      "sequence": 1,
+      "attempt": 1,
+      "role": "verifier",
+      "kind": "started",
+      "summary": "开始受限研判",
+      "created_at": "2026-11-24T07:47:43.360289+00:00",
+      "details": {
+        "agent_mode": "live",
+        "base_llm_mode": "mock",
+        "embedding_mode": "fixture",
+        "model": "qwen3.8-max",
+        "versions": {
+          "prompt": "agent-prompt-v6",
+          "tools": "agent-tools-v2",
+          "schema": "agent-schema-b1-v1"
+        }
+      }
+    },
+    {
+      "sequence": 2,
+      "attempt": 1,
+      "role": "verifier",
+      "kind": "model_call",
+      "summary": "模型请求已结算或保留未知预留",
+      "created_at": "2026-11-24T07:47:45.185354+00:00",
+      "details": {
+        "request_id": "IR3e5d27259b704ea78adbc6af664deda7",
+        "model": "qwen3.8-max",
+        "usage_known": true
+      }
+    },
+    {
+      "sequence": 3,
+      "attempt": 1,
+      "role": "verifier",
+      "kind": "tool",
+      "summary": "已读取冻结业务材料",
+      "created_at": "2026-11-24T07:47:45.197342+00:00",
+      "details": {
+        "name": "read_sources",
+        "args": {
+          "source_ids": [
+            "M01",
+            "M05"
+          ]
+        },
+        "total": 2,
+        "truncated": false,
+        "sources": [
+          {
+            "source_id": "M01",
+            "raw_hash": "b206f93a2e32f05791cebea0fbe92cdf9271d39a17596132625cae9f141efbeb"
+          },
+          {
+            "source_id": "M05",
+            "raw_hash": "cb40ff66ebe3772438c5510578642d09f831a4d0230e254328cb3cfc0e9c6642"
+          }
+        ],
+        "sources_count": 2,
+        "sources_truncated": false,
+        "metric_refs": [],
+        "metric_refs_count": 0,
+        "metric_refs_truncated": false
+      }
+    },
+    {
+      "sequence": 4,
+      "attempt": 1,
+      "role": "verifier",
+      "kind": "model_call",
+      "summary": "模型请求已结算或保留未知预留",
+      "created_at": "2026-11-24T07:48:05.354436+00:00",
+      "details": {
+        "request_id": "IR1c33106fa6f04e3dbca3e7cfafd7bb14",
+        "model": "qwen3.8-max",
+        "usage_known": true
+      }
+    },
+    {
+      "sequence": 5,
+      "attempt": 1,
+      "role": "verifier",
+      "kind": "handoff",
+      "summary": "已交付结构化业务材料",
+      "created_at": "2026-11-24T07:48:05.366160+00:00",
+      "details": {
+        "handoff_id": "VH01",
+        "from": "verifier",
+        "to": "responder",
+        "finding_ids": [
+          "F01",
+          "F02"
+        ],
+        "source_ids": [
+          "M01",
+          "M05"
+        ]
+      }
+    },
+    {
+      "sequence": 6,
+      "attempt": 1,
+      "role": "responder",
+      "kind": "model_call",
+      "summary": "模型请求已结算或保留未知预留",
+      "created_at": "2026-11-24T07:48:24.256084+00:00",
+      "details": {
+        "request_id": "IRd0e35057a2a7461ea2321c11118e44ab",
+        "model": "qwen3.8-max",
+        "usage_known": true
+      }
+    },
+    {
+      "sequence": 7,
+      "attempt": 1,
+      "role": "responder",
+      "kind": "candidate",
+      "summary": "候选已保存，尚不代表可采纳",
+      "created_at": "2026-11-24T07:48:24.266344+00:00",
+      "details": {
+        "candidate_id": "IC0883573f62cb4099a4625b48acb5c88c",
+        "candidate_hash": "82fec911b8f7fb04e04a571f69a0484d484429a2c8144d7c6dfce094c4b3a98f",
+        "used_handoff_ids": [
+          "VH01"
+        ],
+        "used_finding_ids": [
+          "F01",
+          "F02"
+        ]
+      }
+    },
+    {
+      "sequence": 8,
+      "attempt": 1,
+      "role": "responder",
+      "kind": "handoff",
+      "summary": "已交付结构化业务材料",
+      "created_at": "2026-11-24T07:48:24.276020+00:00",
+      "details": {
+        "handoff_id": "H689c76ccaa834bc3b9c160c28c4f350d",
+        "from": "responder",
+        "to": "verifier",
+        "finding_ids": [
+          "F05df6fb561cd4f3685baf608266ee120",
+          "F1abd0006ac6d43f5933627f2720f1ac0"
+        ],
+        "source_ids": [
+          "M01",
+          "M05"
+        ],
+        "candidate_id": "IC0883573f62cb4099a4625b48acb5c88c",
+        "candidate_hash": "82fec911b8f7fb04e04a571f69a0484d484429a2c8144d7c6dfce094c4b3a98f"
+      }
+    },
+    {
+      "sequence": 9,
+      "attempt": 1,
+      "role": "verifier",
+      "kind": "review_sources",
+      "summary": "系统复核前置读取（非模型选择）：IC0883573f62cb4099a4625b48acb5c88c/82fec911b8f7fb04e04a571f69a0484d484429a2c8144d7c6dfce094c4b3a98f",
+      "created_at": "2026-11-24T07:48:24.286391+00:00",
+      "details": {}
+    },
+    {
+      "sequence": 10,
+      "attempt": 1,
+      "role": "verifier",
+      "kind": "model_call",
+      "summary": "模型请求已结算或保留未知预留",
+      "created_at": "2026-11-24T07:48:33.594715+00:00",
+      "details": {
+        "request_id": "IR38de9cfe0f42437990ece2dded49cccc",
+        "model": "qwen3.8-max",
+        "usage_known": true
+      }
+    },
+    {
+      "sequence": 11,
+      "attempt": 1,
+      "role": "verifier",
+      "kind": "review",
+      "summary": "已收到绑定当前候选的材料复核",
+      "created_at": "2026-11-24T07:48:33.600283+00:00",
+      "details": {
+        "candidate_id": "IC0883573f62cb4099a4625b48acb5c88c",
+        "candidate_hash": "82fec911b8f7fb04e04a571f69a0484d484429a2c8144d7c6dfce094c4b3a98f",
+        "verdict": "pass",
+        "issues": [
+          "经独立回读M01、M05原文，候选引用的source_id、raw_hash及quote与系统加载的冻结原文一致。",
+          "候选response段落准确将M01、M05定性为用户主观感受的来源陈述，未将其当作已证实事实，且明确说明当前无法确认是否超出设计规范或得出安全结论，符合证据范围约束。",
+          "候选action段落保持建议性质，未虚构企业已开展的动作或承诺。",
+          "limitations中正确标注M01、M05为synthetic=true模拟来源，并声明有限材料不足以证实风险不等于排除安全风险，未作总体安全保证。",
+          "used_handoff_ids和used_finding_ids沿用作者交接链（VH01、F01、F02），未发现用途错误或超范围结论。"
+        ],
+        "issues_truncated": false,
+        "used_handoff_ids": [
+          "H689c76ccaa834bc3b9c160c28c4f350d"
+        ],
+        "used_finding_ids": [
+          "F05df6fb561cd4f3685baf608266ee120",
+          "F1abd0006ac6d43f5933627f2720f1ac0"
+        ]
+      }
+    }
+  ],
+  "handoffs": [
+    {
+      "attempt": 1,
+      "created_at": "2026-11-24T07:48:05.361651+00:00",
+      "packet": {
+        "handoff_id": "VH01",
+        "from": "verifier",
+        "to": "responder",
+        "snapshot_hash": "47a0cc379260c24b717e2ff2009ffda4fbc8679a9172666752e092544cdad626",
+        "task": "基于已核对的M01、M05发热反馈原文（均为模拟来源陈述，非已证实事实），起草一段面向反馈者的待审核对外回应文本及内部核查建议。不得推断产品安全结论，不得虚构企业已开展的动作或承诺。",
+        "finding_ids": [
+          "F01",
+          "F02"
+        ],
+        "source_ids": [
+          "M01",
+          "M05"
+        ],
+        "metric_refs": []
+      }
+    },
+    {
+      "attempt": 1,
+      "created_at": "2026-11-24T07:48:24.271443+00:00",
+      "candidate_id": "IC0883573f62cb4099a4625b48acb5c88c",
+      "candidate_hash": "82fec911b8f7fb04e04a571f69a0484d484429a2c8144d7c6dfce094c4b3a98f",
+      "packet": {
+        "handoff_id": "H689c76ccaa834bc3b9c160c28c4f350d",
+        "from": "responder",
+        "to": "verifier",
+        "snapshot_hash": "47a0cc379260c24b717e2ff2009ffda4fbc8679a9172666752e092544cdad626",
+        "task": "回读原文，复核全部候选段落与数字/承诺",
+        "finding_ids": [
+          "F05df6fb561cd4f3685baf608266ee120",
+          "F1abd0006ac6d43f5933627f2720f1ac0"
+        ],
+        "source_ids": [
+          "M01",
+          "M05"
+        ],
+        "metric_refs": []
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-11-24T07:47:43.353669+00:00",
+      "finished_at": "2026-11-24T07:48:33.605384+00:00",
+      "stop_reason": {
+        "code": "LIMITED_EVIDENCE",
+        "message": "已完成材料核对；请结合结果限制使用"
+      }
+    }
+  ],
+  "stop_reason": {
+    "code": "LIMITED_EVIDENCE",
+    "message": "已完成材料核对；请结合结果限制使用"
+  },
+  "source_evidence": [
+    {
+      "id": "M01",
+      "source_id": "FORUM",
+      "external_id": "M01",
+      "source_type": "forum",
+      "published_at": "2026-11-20T01:05:00+00:00",
+      "content_type": "text",
+      "extraction_origin": "synthetic",
+      "canonical_id": "M01",
+      "raw_hash": "b206f93a2e32f05791cebea0fbe92cdf9271d39a17596132625cae9f141efbeb",
+      "raw_text": "澄星 X1 首日玩游戏时机身发烫，我有些失望，希望说明正常温度范围。"
+    },
+    {
+      "id": "M05",
+      "source_id": "SOC",
+      "external_id": "M05",
+      "source_type": "social",
+      "published_at": "2026-11-20T02:05:00+00:00",
+      "content_type": "text",
+      "extraction_origin": "synthetic",
+      "canonical_id": "M05",
+      "raw_hash": "cb40ff66ebe3772438c5510578642d09f831a4d0230e254328cb3cfc0e9c6642",
+      "raw_text": "澄星 X1 玩游戏十分钟后外壳烫手，我怀疑散热设计有问题，想看公开测试数据。"
+    }
+  ],
+  "metric_values": {},
+  "budget": {
+    "limits": {
+      "requests": 10,
+      "input_tokens": 80000,
+      "output_tokens": 20000,
+      "decisions": 16,
+      "tools": 10,
+      "revisions": 1,
+      "attempts": 2
+    },
+    "used": {
+      "decisions": 4,
+      "tools": 2,
+      "revisions": 0,
+      "requests": 4,
+      "attempts": 1,
+      "input_tokens": 21156,
+      "output_tokens": 2123
+    },
+    "remaining": {
+      "requests": 6,
+      "input_tokens": 58844,
+      "output_tokens": 17877,
+      "decisions": 12,
+      "tools": 8,
+      "revisions": 1,
+      "attempts": 1
+    },
+    "usage_known": true,
+    "stop_reason": null,
+    "requests": [
+      {
+        "request_id": "IR3e5d27259b704ea78adbc6af664deda7",
+        "attempt": 1,
+        "model": "qwen3.8-max",
+        "status": "settled",
+        "usage_known": true,
+        "reserved_at": "2026-11-24T07:47:43.373844+00:00",
+        "closed_at": "2026-11-24T07:47:44.992712+00:00",
+        "overage": false,
+        "versions": {
+          "prompt": "agent-prompt-v6",
+          "tools": "agent-tools-v2",
+          "schema": "agent-schema-b1-v1"
+        },
+        "reserved": {
+          "input_tokens": 23017,
+          "output_tokens": 2000
+        },
+        "usage": {
+          "input_tokens": 4211,
+          "output_tokens": 24
+        }
+      },
+      {
+        "request_id": "IR1c33106fa6f04e3dbca3e7cfafd7bb14",
+        "attempt": 1,
+        "model": "qwen3.8-max",
+        "status": "settled",
+        "usage_known": true,
+        "reserved_at": "2026-11-24T07:47:45.209662+00:00",
+        "closed_at": "2026-11-24T07:48:05.346408+00:00",
+        "overage": false,
+        "versions": {
+          "prompt": "agent-prompt-v6",
+          "tools": "agent-tools-v2",
+          "schema": "agent-schema-b1-v1"
+        },
+        "reserved": {
+          "input_tokens": 24073,
+          "output_tokens": 2000
+        },
+        "usage": {
+          "input_tokens": 4577,
+          "output_tokens": 840
+        }
+      },
+      {
+        "request_id": "IRd0e35057a2a7461ea2321c11118e44ab",
+        "attempt": 1,
+        "model": "qwen3.8-max",
+        "status": "settled",
+        "usage_known": true,
+        "reserved_at": "2026-11-24T07:48:05.380139+00:00",
+        "closed_at": "2026-11-24T07:48:24.241360+00:00",
+        "overage": false,
+        "versions": {
+          "prompt": "agent-prompt-v6",
+          "tools": "agent-tools-v2",
+          "schema": "agent-schema-b1-v1"
+        },
+        "reserved": {
+          "input_tokens": 25536,
+          "output_tokens": 2000
+        },
+        "usage": {
+          "input_tokens": 4955,
+          "output_tokens": 885
+        }
+      },
+      {
+        "request_id": "IR38de9cfe0f42437990ece2dded49cccc",
+        "attempt": 1,
+        "model": "qwen3.8-max",
+        "status": "settled",
+        "usage_known": true,
+        "reserved_at": "2026-11-24T07:48:24.298845+00:00",
+        "closed_at": "2026-11-24T07:48:33.579498+00:00",
+        "overage": false,
+        "versions": {
+          "prompt": "agent-prompt-v6",
+          "tools": "agent-tools-v2",
+          "schema": "agent-schema-b1-v1"
+        },
+        "reserved": {
+          "input_tokens": 33478,
+          "output_tokens": 2000
+        },
+        "usage": {
+          "input_tokens": 7413,
+          "output_tokens": 374
+        }
+      }
+    ]
+  },
+  "can_retry": false,
+  "can_adopt_draft": true,
+  "can_use_in_report": false
+}

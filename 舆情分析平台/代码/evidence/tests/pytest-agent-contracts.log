@@ -1,0 +1,5 @@
+Working directory: <local-path>
+Command: ../.venv/Scripts/python.exe -B -m pytest -p no:cacheprovider tests/test_agent_contracts.py -q
+................                                                         [100%]
+16 passed in 0.17s
+Exit code: 0

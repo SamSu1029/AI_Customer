@@ -1,0 +1,517 @@
+{
+  "M01": {
+    "content_id": "M01",
+    "sentiment": "negative",
+    "negative_emotions": [
+      "disappointment"
+    ],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 首日玩游戏时机身发烫，我有些失望，希望说明正常温度范围。",
+    "intent": "请求核实并说明处理",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 首日玩游戏时机身发烫，我有些失望，希望说明正常温度范围。",
+        "evidence_ids": [
+          "M01"
+        ],
+        "span": "澄星 X1 首日玩游戏时机身发烫，我有些失望，希望说明正常温度范围。"
+      }
+    ],
+    "fixture_group": "G1",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M02": {
+    "content_id": "M02",
+    "sentiment": "neutral",
+    "negative_emotions": [],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 今日发布，公开介绍了屏幕尺寸与新配色，本文仅记录发布信息。",
+    "intent": "分享体验或信息",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 今日发布，公开介绍了屏幕尺寸与新配色，本文仅记录发布信息。",
+        "evidence_ids": [
+          "M02"
+        ],
+        "span": "澄星 X1 今日发布，公开介绍了屏幕尺寸与新配色，本文仅记录发布信息。"
+      }
+    ],
+    "fixture_group": "G6",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M03": {
+    "content_id": "M03",
+    "sentiment": "positive",
+    "negative_emotions": [],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 的屏幕观感让我满意，文字显示清晰，这是我个人试用的感受。",
+    "intent": "分享体验或信息",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 的屏幕观感让我满意，文字显示清晰，这是我个人试用的感受。",
+        "evidence_ids": [
+          "M03"
+        ],
+        "span": "澄星 X1 的屏幕观感让我满意，文字显示清晰，这是我个人试用的感受。"
+      }
+    ],
+    "fixture_group": "G5",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M04": {
+    "content_id": "M04",
+    "sentiment": "neutral",
+    "negative_emotions": [],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 体验交流会将在今晚举行，主办方征集用户使用问题，尚未公布测试结果。",
+    "intent": "分享体验或信息",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 体验交流会将在今晚举行，主办方征集用户使用问题，尚未公布测试结果。",
+        "evidence_ids": [
+          "M04"
+        ],
+        "span": "澄星 X1 体验交流会将在今晚举行，主办方征集用户使用问题，尚未公布测试结果。"
+      }
+    ],
+    "fixture_group": "G6",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M05": {
+    "content_id": "M05",
+    "sentiment": "negative",
+    "negative_emotions": [
+      "doubt"
+    ],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 玩游戏十分钟后外壳烫手，我怀疑散热设计有问题，想看公开测试数据。",
+    "intent": "请求核实并说明处理",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 玩游戏十分钟后外壳烫手，我怀疑散热设计有问题，想看公开测试数据。",
+        "evidence_ids": [
+          "M05"
+        ],
+        "span": "澄星 X1 玩游戏十分钟后外壳烫手，我怀疑散热设计有问题，想看公开测试数据。"
+      }
+    ],
+    "fixture_group": "G1",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M06": {
+    "content_id": "M06",
+    "sentiment": "negative",
+    "negative_emotions": [
+      "doubt"
+    ],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "引用 M05：澄星 X1 游戏时温度偏高的反馈值得核实，作为测评账号，我质疑现有散热说明是否充分。",
+    "intent": "请求核实并说明处理",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "引用 M05：澄星 X1 游戏时温度偏高的反馈值得核实，作为测评账号，我质疑现有散热说明是否充分。",
+        "evidence_ids": [
+          "M06"
+        ],
+        "span": "引用 M05：澄星 X1 游戏时温度偏高的反馈值得核实，作为测评账号，我质疑现有散热说明是否充分。"
+      }
+    ],
+    "fixture_group": "G1",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M07": {
+    "content_id": "M07",
+    "sentiment": "negative",
+    "negative_emotions": [
+      "disappointment"
+    ],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 从早上满电到中午只剩一半，我对续航失望，希望解释测试条件。",
+    "intent": "请求核实并说明处理",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 从早上满电到中午只剩一半，我对续航失望，希望解释测试条件。",
+        "evidence_ids": [
+          "M07"
+        ],
+        "span": "澄星 X1 从早上满电到中午只剩一半，我对续航失望，希望解释测试条件。"
+      }
+    ],
+    "fixture_group": "G2",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M08": {
+    "content_id": "M08",
+    "sentiment": "negative",
+    "negative_emotions": [
+      "disappointment"
+    ],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 出门半天就要找充电器，这次续航体验令我失望，希望检查耗电原因。",
+    "intent": "请求核实并说明处理",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 出门半天就要找充电器，这次续航体验令我失望，希望检查耗电原因。",
+        "evidence_ids": [
+          "M08"
+        ],
+        "span": "澄星 X1 出门半天就要找充电器，这次续航体验令我失望，希望检查耗电原因。"
+      }
+    ],
+    "fixture_group": "G2",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M09": {
+    "content_id": "M09",
+    "sentiment": "negative",
+    "negative_emotions": [
+      "fear"
+    ],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 的发热讨论让我担心会起火，尚无事故证据，请先核实安全情况。",
+    "intent": "请求核实并说明处理",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 的发热讨论让我担心会起火，尚无事故证据，请先核实安全情况。",
+        "evidence_ids": [
+          "M09"
+        ],
+        "span": "澄星 X1 的发热讨论让我担心会起火，尚无事故证据，请先核实安全情况。"
+      }
+    ],
+    "fixture_group": "G3",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M10": {
+    "content_id": "M10",
+    "sentiment": "negative",
+    "negative_emotions": [
+      "anger"
+    ],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 售后对退换条件的解释前后不一致，我很生气，希望统一答复并说明处理流程。",
+    "intent": "请求核实并说明处理",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 售后对退换条件的解释前后不一致，我很生气，希望统一答复并说明处理流程。",
+        "evidence_ids": [
+          "M10"
+        ],
+        "span": "澄星 X1 售后对退换条件的解释前后不一致，我很生气，希望统一答复并说明处理流程。"
+      }
+    ],
+    "fixture_group": "G4",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M11": {
+    "content_id": "M11",
+    "sentiment": "positive",
+    "negative_emotions": [],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 在我的轻度使用中表现正常，屏幕很好看，我愿意继续体验并等待测试说明。",
+    "intent": "分享体验或信息",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 在我的轻度使用中表现正常，屏幕很好看，我愿意继续体验并等待测试说明。",
+        "evidence_ids": [
+          "M11"
+        ],
+        "span": "澄星 X1 在我的轻度使用中表现正常，屏幕很好看，我愿意继续体验并等待测试说明。"
+      }
+    ],
+    "fixture_group": "G5",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M12": {
+    "content_id": "M12",
+    "sentiment": "neutral",
+    "negative_emotions": [],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 品牌模拟公告：正在收集发热与续航反馈，尚未确认原因，将在核实后提供说明。",
+    "intent": "分享体验或信息",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 品牌模拟公告：正在收集发热与续航反馈，尚未确认原因，将在核实后提供说明。",
+        "evidence_ids": [
+          "M12"
+        ],
+        "span": "澄星 X1 品牌模拟公告：正在收集发热与续航反馈，尚未确认原因，将在核实后提供说明。"
+      }
+    ],
+    "fixture_group": "G6",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M13": {
+    "content_id": "M13",
+    "sentiment": "negative",
+    "negative_emotions": [
+      "doubt"
+    ],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 玩游戏十分钟后外壳烫手，我怀疑散热设计有问题，想看公开测试数据。",
+    "intent": "请求核实并说明处理",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 玩游戏十分钟后外壳烫手，我怀疑散热设计有问题，想看公开测试数据。",
+        "evidence_ids": [
+          "M13"
+        ],
+        "span": "澄星 X1 玩游戏十分钟后外壳烫手，我怀疑散热设计有问题，想看公开测试数据。"
+      }
+    ],
+    "fixture_group": "G1",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M14": {
+    "content_id": "M14",
+    "sentiment": "negative",
+    "negative_emotions": [
+      "doubt"
+    ],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "引用 M05：澄星 X1 游戏时温度偏高的反馈值得核实，作为测评账号，我质疑现有散热说明是否充分。",
+    "intent": "请求核实并说明处理",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "引用 M05：澄星 X1 游戏时温度偏高的反馈值得核实，作为测评账号，我质疑现有散热说明是否充分。",
+        "evidence_ids": [
+          "M14"
+        ],
+        "span": "引用 M05：澄星 X1 游戏时温度偏高的反馈值得核实，作为测评账号，我质疑现有散热说明是否充分。"
+      }
+    ],
+    "fixture_group": "G1",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  },
+  "M15": {
+    "content_id": "M15",
+    "sentiment": "negative",
+    "negative_emotions": [
+      "disappointment"
+    ],
+    "event_summary": "澄星 X1 发布后的质量与使用反馈",
+    "opinion_summary": "澄星 X1 客服承诺当天回复但仍未提供工单进度，我对此失望，请说明后续联络安排。",
+    "intent": "请求核实并说明处理",
+    "entities": [
+      {
+        "name": "澄星",
+        "type": "organization",
+        "span": "澄星"
+      },
+      {
+        "name": "澄星 X1",
+        "type": "product",
+        "span": "澄星 X1"
+      }
+    ],
+    "claims": [
+      {
+        "text": "澄星 X1 客服承诺当天回复但仍未提供工单进度，我对此失望，请说明后续联络安排。",
+        "evidence_ids": [
+          "M15"
+        ],
+        "span": "澄星 X1 客服承诺当天回复但仍未提供工单进度，我对此失望，请说明后续联络安排。"
+      }
+    ],
+    "fixture_group": "G4",
+    "fixture_event": "E001",
+    "review_status": "pending",
+    "label_origin": "design_reference"
+  }
+}

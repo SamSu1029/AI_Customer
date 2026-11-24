@@ -1,0 +1,192 @@
+B3 isolated process evidence
+Working directory: <local-path>
+Bootstrap (each target uses a fresh process and temporary runtime):
+import os, sys, socket, tempfile
+import httpx
+
+def blocked(*args, **kwargs):
+    raise AssertionError('REAL_NETWORK_FORBIDDEN')
+
+socket.create_connection = blocked
+httpx.post = blocked
+httpx.HTTPTransport.handle_request = blocked
+httpx.AsyncHTTPTransport.handle_async_request = blocked
+for key in ('OPINION_LLM_KEY', 'OPINION_LLM_BASE_URL', 'OPINION_LLM_MODEL', 'OPINION_ALLOW_PAID', 'OPINION_MODEL_CONFIG'):
+    os.environ.pop(key, None)
+with tempfile.TemporaryDirectory(prefix='opinion-b3-') as runtime:
+    os.environ['OPINION_RUNTIME'] = runtime
+    from app import db
+    import pytest
+    result = pytest.main(['-p', 'no:cacheprovider', sys.argv[1], '-q'])
+    db.engine.dispose()
+sys.exit(result)
+stdin bootstrap | ../.venv/Scripts/python.exe -B - tests/test_agent_runner.py
+................                                                         [100%]
+16 passed in 4.16s
+Exit code: 0
+
+stdin bootstrap | ../.venv/Scripts/python.exe -B - tests/test_agent_runner.py::test_tools_are_snapshot_only_and_copy_values
+.                                                                        [100%]
+1 passed in 0.30s
+Exit code: 0
+
+stdin bootstrap | ../.venv/Scripts/python.exe -B - tests/test_model_diagnostics.py
+....                                                                     [100%]
+4 passed in 0.22s
+Exit code: 0
+
+stdin bootstrap | ../.venv/Scripts/python.exe -B - tests/test_flow.py
+Interrupted: test_flow.py did not return a result; session 22937 was cancelled. No passing result claimed.
+Follow-up limited to diagnosing this stalled regression and the added tool-failure case.
+
+Diagnostic bootstrap (45-second hang guard; verbose output):
+import os, sys, socket, tempfile, faulthandler
+import httpx
+
+def blocked(*args, **kwargs):
+    raise AssertionError('REAL_NETWORK_FORBIDDEN')
+
+socket.create_connection = blocked
+httpx.post = blocked
+httpx.HTTPTransport.handle_request = blocked
+httpx.AsyncHTTPTransport.handle_async_request = blocked
+for key in ('OPINION_LLM_KEY', 'OPINION_LLM_BASE_URL', 'OPINION_LLM_MODEL', 'OPINION_ALLOW_PAID', 'OPINION_MODEL_CONFIG'):
+    os.environ.pop(key, None)
+with tempfile.TemporaryDirectory(prefix='opinion-b3-') as runtime:
+    os.environ['OPINION_RUNTIME'] = runtime
+    from app import db
+    import pytest
+    faulthandler.dump_traceback_later(45, exit=True)
+    result = pytest.main(['-p', 'no:cacheprovider', sys.argv[1], '-vv', '-s'])
+    faulthandler.cancel_dump_traceback_later()
+    db.engine.dispose()
+sys.exit(result)
+stdin diagnostic bootstrap | ../.venv/Scripts/python.exe -B -u - tests/test_agent_runner.py::test_tool_failure_records_safe_attempt
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0 -- <local-path>
+rootdir: <local-path>
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_agent_runner.py::test_tool_failure_records_safe_attempt PASSED
+
+============================== 1 passed in 0.33s ==============================
+Exit code: 0
+stdin diagnostic bootstrap | ../.venv/Scripts/python.exe -B -u - tests/test_flow.py
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0 -- <local-path>
+rootdir: <local-path>
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+Timeout (0:00:45)!
+Thread 0x000060ac (most recent call first):
+  File "<local-path>", line 295 in accept
+  File "<local-path>", line 627 in _fallback_socketpair
+  File "<local-path>", line 787 in _make_self_pipe
+  File "<local-path>", line 640 in __init__
+  File "<local-path>", line 316 in __init__
+  File "<local-path>", line 720 in new_event_loop
+  File "<local-path>", line 823 in new_event_loop
+  File "<local-path>", line 137 in _lazy_init
+  File "<local-path>", line 58 in __enter__
+  File "<local-path>", line 2620 in run
+  File "<local-path>", line 83 in run
+  File "<local-path>", line 639 in run_blocking_portal
+  File "<local-path>", line 1012 in run
+  File "<local-path>", line 1075 in _bootstrap_inner
+  File "<local-path>", line 1032 in _bootstrap
+
+Thread 0x000075e4 (most recent call first):
+  File "<local-path>", line 355 in wait
+  File "<local-path>", line 451 in result
+  File "<local-path>", line 655 in start_blocking_portal
+  File "<local-path>", line 137 in __enter__
+  File "<local-path>", line 526 in enter_context
+  File "<local-path>", line 559 in __enter__
+  File "<local-path>", line 15 in client
+  File "<local-path>", line 1067 in call_fixture_func
+  File "<local-path>", line 1407 in pytest_fixture_setup
+  File "<local-path>", line 147 in _multicall
+  File "<local-path>", line 183 in _hookexec
+  File "<local-path>", line 197 in __call__
+  File "<local-path>", line 1301 in execute
+  File "<local-path>", line 797 in _get_active_fixturedef
+  File "<local-path>", line 701 in getfixturevalue
+  File "<local-path>", line 877 in _fillfixtures
+  File "<local-path>", line 1801 in setup
+  File "<local-path>", line 536 in setup
+  File "<local-path>", line 170 in pytest_runtest_setup
+  File "<local-path>", line 147 in _multicall
+  File "<local-path>", line 183 in _hookexec
+  File "<local-path>", line 197 in __call__
+  File "<local-path>", line 250 in <lambda>
+  File "<local-path>", line 361 in from_call
+  File "<local-path>", line 249 in call_and_report
+  File "<local-path>", line 132 in runtestprotocol
+  File "<local-path>", line 118 in pytest_runtest_protocol
+  File "<local-path>", line 147 in _multicall
+  File "<local-path>", line 183 in _hookexec
+  File "<local-path>", line 197 in __call__
+  File "<local-path>", line 411 in pytest_runtestloop
+  File "<local-path>", line 147 in _multicall
+  File "<local-path>", line 183 in _hookexec
+  File "<local-path>", line 197 in __call__
+  File "<local-path>", line 387 in _main
+  File "<local-path>", line 333 in wrap_session
+  File "<local-path>", line 380 in pytest_cmdline_main
+  File "<local-path>", line 147 in _multicall
+  File "<local-path>", line 183 in _hookexec
+  File "<local-path>", line 197 in __call__
+  File "<local-path>", line 262 in _main
+  File "<local-path>", line 231 in main
+  File "<stdin>", line 18 in <module>
+tests/test_flow.py::test_normal_dedup_and_late 
+Exit code: 1
+
+test_flow retry outside sandbox: prior traceback blocked in Windows asyncio internal socketpair accept. HTTP transports remain blocked; temporary DB before first app import.
+Bootstrap:
+import os, sys, socket, tempfile, faulthandler
+import httpx
+
+def blocked(*args, **kwargs):
+    raise AssertionError('REAL_NETWORK_FORBIDDEN')
+
+socket.create_connection = blocked
+httpx.post = blocked
+httpx.HTTPTransport.handle_request = blocked
+httpx.AsyncHTTPTransport.handle_async_request = blocked
+for key in ('OPINION_LLM_KEY', 'OPINION_LLM_BASE_URL', 'OPINION_LLM_MODEL', 'OPINION_ALLOW_PAID', 'OPINION_MODEL_CONFIG'):
+    os.environ.pop(key, None)
+with tempfile.TemporaryDirectory(prefix='opinion-b3-') as runtime:
+    os.environ['OPINION_RUNTIME'] = runtime
+    from app import db
+    import pytest
+    faulthandler.dump_traceback_later(45, exit=True)
+    result = pytest.main(['-p', 'no:cacheprovider', 'tests/test_flow.py', '-q'])
+    faulthandler.cancel_dump_traceback_later()
+    db.engine.dispose()
+sys.exit(result)
+Command: stdin bootstrap | ../.venv/Scripts/python.exe -B -u -
+........                                                                 [100%]
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  <local-path>:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 1 warning in 3.11s
+Exit code: 0
+
+Targeted recheck after bounding review trace details (same initial bootstrap):
+stdin bootstrap | ../.venv/Scripts/python.exe -B - tests/test_agent_runner.py::test_response_handoff_isolation_and_one_revision
+.                                                                        [100%]
+1 passed in 0.62s
+Exit code: 0
+
+B3 final evidence summary:
+Initial new runner file: 16 passed. Added safe tool-failure case: 1 passed.
+After scoped changes, tool truncation and long review/handoff cases were each rechecked once and passed.
+Existing model diagnostics: 4 passed in its own process.
+Existing flow: initial sandbox run interrupted; diagnostic run identified asyncio socketpair accept timeout; approved outside-sandbox isolated retry: 8 passed, 1 pre-existing dependency deprecation warning.
+All live-shaped responses were synthetic; HTTP transports blocked; no credentials loaded and no paid calls. B4 integration and real model quality remain unverified.

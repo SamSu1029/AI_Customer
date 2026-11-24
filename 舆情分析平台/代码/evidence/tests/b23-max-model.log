@@ -1,0 +1,43 @@
+B23 model default and payload: one scoped offline check
+Command: PowerShell parameter AST and stdin Python | ./代码/.venv/Scripts/python.exe -B -
+Python stdin:
+import os
+from pathlib import Path
+import socket
+import sys
+from tempfile import TemporaryDirectory
+
+import httpx
+
+def denied(*args, **kwargs):
+    raise AssertionError("Network disabled for this check")
+
+socket.create_connection = denied
+httpx.post = denied
+httpx.HTTPTransport.handle_request = denied
+httpx.AsyncHTTPTransport.handle_async_request = denied
+sys.path.insert(0, str(Path("代码/backend").resolve()))
+
+with TemporaryDirectory(prefix="opinion-b23-") as temp:
+    path = Path(temp)
+    os.environ["OPINION_RUNTIME"] = str(path / "runtime")
+    os.environ["OPINION_LLM_MODEL"] = "obsolete-inherited-model"
+    config = path / "synthetic.env"
+    config.write_text("model_base_url=https://offline.invalid/v1\nmodel_api_key=synthetic-only\nchat_model=qwen-flash\n", encoding="utf-8")
+    from app.authorized_config import load_model_config
+    from app.llm import chat_payload
+
+    default = load_model_config(config)
+    assert default["model"] == os.environ["OPINION_LLM_MODEL"] == "qwen3.8-max"
+    for model in ("qwen3.8-max", "qwen3.8-flash", "qwen-flash", "qwen3.8-max-snapshot"):
+        body = chat_payload(model, [{"role": "user", "content": "JSON"}], 321)
+        assert body["model"] == model and body["max_tokens"] == 321
+        assert body["response_format"] == {"type": "json_object"}
+        if model in ("qwen3.8-max", "qwen3.8-flash"):
+            assert body["enable_thinking"] is False
+        else:
+            assert "enable_thinking" not in body
+print("PASS loader and PowerShell defaults: qwen3.8-max. Exact Max and Flash payloads disable thinking; JSON and max_tokens preserved.")
+Result:
+PASS loader and PowerShell defaults: qwen3.8-max. Exact Max and Flash payloads disable thinking; JSON and max_tokens preserved.
+Exit code: 0
