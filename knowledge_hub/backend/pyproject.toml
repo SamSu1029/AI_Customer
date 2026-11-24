@@ -1,0 +1,40 @@
+[project]
+name = "knowledge-hub"
+version = "0.2.0"
+description = "Knowledge Hub identity and authorization foundation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn>=0.30,<1", "sqlalchemy>=2.0,<2.1",
+  "psycopg[binary]>=3.2,<4", "alembic>=1.13,<2", "pydantic-settings>=2.5,<3",
+  "PyJWT>=2.9,<3", "argon2-cffi>=23.1,<26", "cryptography==50.0.2",
+  "httpx>=0.27,<1", "python-multipart>=0.0.32,<1",
+  "celery[redis]==5.6.3", "redis==6.4.0",
+  "langgraph==1.2.12", "langchain-text-splitters==1.1.3",
+  "langchain==1.4.3", "langchain-openai==1.6.7", "openai==3.26.1", "dashscope==2.0.2",
+  "mammoth==1.13.0", "markdownify==1.2.3", "minio==7.2.20",
+  "pymilvus[model]==3.0.2", "flagembedding==1.4.2", "torch==2.11.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1", "fakeredis>=2.34,<3", "markdown-it-py==4.3.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv]
+# 沿用KB2.0已锁定的Celery依赖组合，不在迁移时顺带升级。
+constraint-dependencies = [
+  "kombu==5.6.2", "billiard==4.3.0", "amqp==5.4.0",
+  "python-dateutil==2.9.0.post0", "vine==5.1.0",
+  "transformers==5.19.0", "sentence-transformers==6.1.0",
+  "huggingface-hub==1.33.0", "tokenizers==0.23.3", "numpy==2.5.3", "scipy==1.18.1",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

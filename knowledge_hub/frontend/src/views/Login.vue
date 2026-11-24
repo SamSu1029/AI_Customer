@@ -1,0 +1,9 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { Collection, Lock, User } from '@element-plus/icons-vue'
+import { useAuth } from '../stores/auth'
+const username=ref(''),password=ref(''),error=ref(''),busy=ref(false),auth=useAuth(),router=useRouter()
+async function submit(){if(busy.value)return;error.value='';busy.value=true;try{await auth.login(username.value,password.value);password.value='';await router.push('/access')}catch(e){error.value=(e as Error).message}finally{busy.value=false}}
+</script>
+<template><div class="login-page"><section class="login-story"><div class="login-brand"><el-icon><Collection /></el-icon> Knowledge Hub</div><div class="story-body"><span class="eyebrow">团队知识 · 有序共享</span><h1>让经验成为<br>可以传递的知识。</h1><p>统一维护知识，让每一次查阅<br>都发生在清晰、可靠的授权范围内。</p><div class="story-graphic" aria-hidden="true"><div class="graphic-card"><span>KNOWLEDGE</span><i></i><i></i><i></i></div><div class="graphic-chip"><el-icon><Lock /></el-icon> 访问有界 · 共享有序</div></div></div><small>企业知识管理平台</small></section><section class="login-form"><div class="login-box"><span class="eyebrow">欢迎回来</span><h2>登录你的工作空间</h2><p class="muted">使用已分配的账号访问知识管理平台。</p><el-form @submit.prevent="submit" label-position="top"><el-form-item label="账号"><el-input v-model="username" :prefix-icon="User" size="large" autocomplete="username" placeholder="请输入账号" /></el-form-item><el-form-item label="密码"><el-input v-model="password" :prefix-icon="Lock" type="password" show-password size="large" autocomplete="current-password" placeholder="请输入密码" /></el-form-item><el-alert v-if="error" :title="error" type="error" :closable="false" show-icon /><el-button class="login-submit" size="large" type="primary" native-type="submit" :loading="busy" :disabled="!username||!password">登录</el-button></el-form><div class="login-note"><el-icon><Lock /></el-icon><span>账号、部门和角色由管理员统一维护。</span></div></div></section></div></template>
