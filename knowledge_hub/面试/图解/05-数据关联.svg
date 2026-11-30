@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">同一份知识，为什么需要三种存储</title>
+<desc id="diagram-description">同一份知识，为什么需要三种存储。示意ID仅帮助理解；实际使用UUID或哈希。PostgreSQL是权限和业务状态的事实来源</desc>
+<defs>
+<marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
+<marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="#ffffff"/>
+<g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
+<rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
+<text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">同一份知识，为什么需要三种存储</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">示意ID仅帮助理解；实际使用UUID或哈希。PostgreSQL是权限和业务状态的事实来源。</tspan></text>
+<polyline points="290,205 365,205" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="615,205 720,205" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="490,255 490,365" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="925,255 925,365" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="925,255 925,300 175,300 175,365" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<path d="M40.0 167.0 C40.0 151.0 290.0 151.0 290.0 167.0 L290.0 243.0 C290.0 259.0 40.0 259.0 40.0 243.0 Z" fill="#eef4ff" stroke="#93aed8" stroke-width="1.6"/><path d="M40.0 167.0 C40.0 182.6 290.0 182.6 290.0 167.0" fill="none" stroke="#93aed8" stroke-width="1.4"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="165" y="186.76">知识单元 U-01</tspan><tspan x="165" y="210.44">标题：报销制度</tspan><tspan x="165" y="234.12">active_revision → R-02</tspan></text>
+<path d="M365.0 167.0 C365.0 151.0 615.0 151.0 615.0 167.0 L615.0 243.0 C615.0 259.0 365.0 259.0 365.0 243.0 Z" fill="#eef4ff" stroke="#93aed8" stroke-width="1.6"/><path d="M365.0 167.0 C365.0 182.6 615.0 182.6 615.0 167.0" fill="none" stroke="#93aed8" stroke-width="1.4"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="490" y="186.76">修订 R-02</tspan><tspan x="490" y="210.44">文件hash / 处理状态</tspan><tspan x="490" y="234.12">原件与Markdown对象键</tspan></text>
+<path d="M720.0 167.0 C720.0 151.0 1130.0 151.0 1130.0 167.0 L1130.0 243.0 C1130.0 259.0 720.0 259.0 720.0 243.0 Z" fill="#eef4ff" stroke="#93aed8" stroke-width="1.6"/><path d="M720.0 167.0 C720.0 182.6 1130.0 182.6 1130.0 167.0" fill="none" stroke="#93aed8" stroke-width="1.4"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="925" y="186.76">切片 C-03</tspan><tspan x="925" y="210.44">revision_id = R-02</tspan><tspan x="925" y="234.12">章节 / 正文 / content_hash</tspan></text>
+<rect x="365" y="365" width="250" height="100" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="490" y="396.76">MinIO 对象</tspan><tspan x="490" y="420.44">原文件、Markdown、图片</tspan><tspan x="490" y="444.12">按知识与修订隔离路径</tspan></text>
+<rect x="720" y="365" width="410" height="100" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="925" y="396.76">Milvus 记录</tspan><tspan x="925" y="420.44">C-03 / R-02 / hash</tspan><tspan x="925" y="444.12">dense + sparse / 正文副本</tspan></text>
+<rect x="40" y="365" width="270" height="100" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="175" y="396.76">问答轮次 / TurnEvidence</tspan><tspan x="175" y="420.44">生成依据关联 C-03</tspan><tspan x="175" y="444.12">显示引用 [1] 并核验权限</tspan></text>
+<rect x="264.5" y="124" width="126" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="327.5" y="140">一个知识多个修订</tspan></text>
+<rect x="604.5" y="124" width="126" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="667.5" y="140">一个修订多个切片</tspan></text>
+<rect x="448" y="286" width="84" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="490" y="302">对象键关联</tspan></text>
+<rect x="859.9" y="286" width="130.2" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="925" y="302">稳定ID + 哈希核验</tspan></text>
+<rect x="115" y="296" width="210" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="220" y="312">依据与引用都能追溯到实际修订</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="535">检索只取候选标识、hash和分数，再从PG复核并读取正文。生产恢复时先保证业务元数据与文件可对应，再核验或重建向量索引；三种存储没有统一事务。</tspan></text>
+</g></svg>

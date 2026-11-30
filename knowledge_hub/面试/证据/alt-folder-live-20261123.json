@@ -1,0 +1,30 @@
+{
+  "delivery_note": "脱敏摘录：来自原始45图实际导入记录，保留结果、计时、检查项和计数；省略本机路径、完整进度与图片描述，不代表完整原始记录。",
+  "source_record": "evidence/stage4/alt-folder-live-20261123.json",
+  "test_copy": true,
+  "original_modified": false,
+  "input_sha256": "2658fe296c9bb6a9a9489243555150d4afb1fe9e703c64422178ec44a91a8a1a",
+  "import_elapsed_seconds": 29.36,
+  "checks": {
+    "same_image_paths": true,
+    "no_external_description_marker": true,
+    "original_unchanged": true,
+    "all_45_described": true,
+    "no_warnings": true,
+    "all_alts_changed": true
+  },
+  "task": {
+    "task_id": "1bb7310a-c473-4e44-aaa1-9f64f11c5c2b",
+    "attempt_id": "3c0fff25-424f-4853-b4d6-d0ee593bed6d",
+    "kind": "knowledge_import",
+    "status": "completed",
+    "error_code": null,
+    "phase": "ready",
+    "revision_id": "d4acb5da-9ae1-4d7b-828a-84eccd1377c5"
+  },
+  "result": {
+    "image_count": 45,
+    "chunk_count": 47,
+    "warnings": []
+  }
+}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">从一份制度，到一次可信回答，再到知识补充</title>
+<desc id="diagram-description">从一份制度，到一次可信回答，再到知识补充。贯穿案例：报销制度。横向是业务推进顺序，纵向是责任分工</desc>
+<defs>
+<marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
+<marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="#ffffff"/>
+<g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
+<rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
+<text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">从一份制度，到一次可信回答，再到知识补充</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">贯穿案例：报销制度。横向是业务推进顺序，纵向是责任分工。</tspan></text>
+<rect x="20" y="110" width="1160" height="125" rx="15" fill="#f7f9fc" stroke="#dde5ed"/>
+<text font-size="15" fill="#60748a" font-weight="600" text-anchor="start"><tspan x="37" y="136">员工 / 提问者</tspan></text>
+<rect x="20" y="245" width="1160" height="125" rx="15" fill="#f7f9fc" stroke="#dde5ed"/>
+<text font-size="15" fill="#60748a" font-weight="600" text-anchor="start"><tspan x="37" y="271">知识管理员 / 财务内容负责人</tspan></text>
+<rect x="20" y="380" width="1160" height="125" rx="15" fill="#f7f9fc" stroke="#dde5ed"/>
+<text font-size="15" fill="#60748a" font-weight="600" text-anchor="start"><tspan x="37" y="406">知识平台 / 受控模型能力</tspan></text>
+<rect x="20" y="515" width="1160" height="125" rx="15" fill="#f7f9fc" stroke="#dde5ed"/>
+<text font-size="15" fill="#60748a" font-weight="600" text-anchor="start"><tspan x="37" y="541">知识运营</tspan></text>
+<polyline points="210,320 222.5,320 222.5,455 235,455" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="400,455 412.5,455 412.5,320 425,320" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="590,320 602.5,320 602.5,185 615,185" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="780,185 790,185 790,455 805,455" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="887.5,425 887.5,215" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="970,455 982.5,455 982.5,590 995,590" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="45" y="290" width="165" height="60" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="127.5" y="313.6">① 上传报销制度</tspan><tspan x="127.5" y="337.28">核对资料来源</tspan></text>
+<rect x="235" y="425" width="165" height="60" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="317.5" y="448.6">② 解析与索引</tspan><tspan x="317.5" y="472.28">返回处理结果</tspan></text>
+<rect x="425" y="290" width="165" height="60" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="507.5" y="313.6">③ 检查并发布</tspan><tspan x="507.5" y="337.28">配置阅读授权</tspan></text>
+<rect x="615" y="155" width="165" height="60" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="697.5" y="178.6">④ 提问</tspan><tspan x="697.5" y="202.28">住宿上限是多少？</tspan></text>
+<rect x="805" y="425" width="165" height="60" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="887.5" y="448.6">⑤ 按权限检索</tspan><tspan x="887.5" y="472.28">回答并提供引用</tspan></text>
+<rect x="805" y="155" width="165" height="60" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="887.5" y="178.6">查看回答与来源</tspan><tspan x="887.5" y="202.28">核实适用条件</tspan></text>
+<rect x="995" y="560" width="165" height="60" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="1077.5" y="583.6">⑥ 高频 → FAQ</tspan><tspan x="1077.5" y="607.28">不足 → 补充任务</tspan></text>
+
+
+
+
+<rect x="838.5" y="296" width="98" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="887.5" y="312">有依据的答案</tspan></text>
+
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="665">补充任务回到资料维护：新内容索引、发布、授权后，按原提问账号当前权限复测。企业内容负责人是业务责任划分，不代表首版已实现独立审批引擎。</tspan></text>
+</g></svg>

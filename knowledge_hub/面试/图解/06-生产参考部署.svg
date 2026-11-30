@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">企业生产参考方案：先明确边界，再按负载扩展</title>
+<desc id="diagram-description">企业生产参考方案：先明确边界，再按负载扩展。橙色虚线表示部署 / 演进设计，尚未整体落地；蓝绿色为已有业务能力</desc>
+<defs>
+<marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
+<marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="#ffffff"/>
+<g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
+<rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
+<text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">企业生产参考方案：先明确边界，再按负载扩展</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">橙色虚线表示部署 / 演进设计，尚未整体落地；蓝绿色为已有业务能力。</tspan></text>
+<rect x="20" y="110" width="1160" height="150" rx="15" fill="#fff7e9" stroke="#dba451" stroke-dasharray="7 5"/>
+<text font-size="15" fill="#704c1b" font-weight="600" text-anchor="start"><tspan x="37" y="136">访问入口</tspan></text>
+<rect x="20" y="285" width="1160" height="260" rx="15" fill="#fff7e9" stroke="#dba451" stroke-dasharray="7 5"/>
+<text font-size="15" fill="#704c1b" font-weight="600" text-anchor="start"><tspan x="37" y="311">企业私有网络：应用和任务计算</tspan></text>
+<rect x="20" y="570" width="1160" height="180" rx="15" fill="#fff7e9" stroke="#dba451" stroke-dasharray="7 5"/>
+<text font-size="15" fill="#704c1b" font-weight="600" text-anchor="start"><tspan x="37" y="596">受限的数据与模型区域</tspan></text>
+<polyline points="280,192.5 405,192.5" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="880,192.5 710,192.5" fill="none" stroke="#c98529" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow-planned)"/>
+<polyline points="557.5,225 557,275 185,275 185,345" fill="none" stroke="#c98529" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow-planned)"/>
+<polyline points="320,382.5 400,382.5" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="670,382.5 850,382.5" fill="none" stroke="#c98529" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow-planned)"/>
+<rect x="50" y="160" width="230" height="65" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="165" y="186.1">企业用户</tspan><tspan x="165" y="209.78">浏览器访问</tspan></text>
+<rect x="405" y="160" width="305" height="65" rx="12" fill="#fff7e9" stroke="#dba451" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text font-size="16" fill="#704c1b" font-weight="500" text-anchor="middle"><tspan x="557.5" y="186.1">HTTPS / 反向代理</tspan><tspan x="557.5" y="209.78">访问控制 / 请求限制</tspan></text>
+<rect x="880" y="160" width="270" height="65" rx="12" fill="#fff7e9" stroke="#dba451" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text font-size="16" fill="#704c1b" font-weight="500" text-anchor="middle"><tspan x="1015" y="186.1">企业身份对接</tspan><tspan x="1015" y="209.78">按需求接入SSO</tspan></text>
+<rect x="50" y="345" width="270" height="75" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="185" y="376.1">API + 前端服务</tspan><tspan x="185" y="399.78">会话和业务数据外置</tspan></text>
+<rect x="400" y="345" width="270" height="75" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="535" y="376.1">队列与调度</tspan><tspan x="535" y="399.78">在线 / 批处理隔离</tspan></text>
+<rect x="850" y="345" width="300" height="75" rx="12" fill="#fff7e9" stroke="#dba451" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text font-size="16" fill="#704c1b" font-weight="500" text-anchor="middle"><tspan x="1000" y="376.1">Worker 容量管理</tspan><tspan x="1000" y="399.78">背压 / 公平调度 / 租约</tspan></text>
+<rect x="50" y="455" width="1100" height="55" rx="12" fill="#fff7e9" stroke="#dba451" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text font-size="16" fill="#704c1b" font-weight="500" text-anchor="middle"><tspan x="600" y="487.94">贯穿各层：链路观测、告警、配置版本、发布回滚与审计</tspan></text>
+<rect x="50" y="625" width="360" height="85" rx="12" fill="#fff7e9" stroke="#dba451" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text font-size="16" fill="#704c1b" font-weight="500" text-anchor="middle"><tspan x="230" y="661.1">PG / Redis / MinIO / Milvus</tspan><tspan x="230" y="684.78">私网访问、备份与恢复演练</tspan></text>
+<rect x="450" y="625" width="300" height="85" rx="12" fill="#fff7e9" stroke="#dba451" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text font-size="16" fill="#704c1b" font-weight="500" text-anchor="middle"><tspan x="600" y="661.1">向量化服务边界</tspan><tspan x="600" y="684.78">按负载拆出；统一GPU额度</tspan></text>
+<rect x="790" y="625" width="360" height="85" rx="12" fill="#fff7e9" stroke="#dba451" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text font-size="16" fill="#704c1b" font-weight="500" text-anchor="middle"><tspan x="970" y="661.1">受控模型出口</tspan><tspan x="970" y="684.78">数据分级、供应商预算与超时</tspan></text>
+
+
+
+
+
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="795">按业务负载与可用性目标决定实例数和是否高可用。单企业内部平台不必默认多租户、微服务或Kubernetes；多实例前须补跨进程限流、执行租约和恢复策略。</tspan></text>
+</g></svg>

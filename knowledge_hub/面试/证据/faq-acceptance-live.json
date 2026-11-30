@@ -1,0 +1,250 @@
+{
+  "synthetic": true,
+  "checked_at": "2026-11-23T12:09:04.276665+00:00",
+  "checks": {
+    "synthetic_faq_enabled": true,
+    "expected_source": true,
+    "inline_exact_1": true,
+    "inline_exact_2": true,
+    "inline_exact_3": true,
+    "inline_exact_4": true,
+    "inline_exact_5": true,
+    "inline_exact_6": true,
+    "inline_exact_7": true,
+    "inline_exact_8": true,
+    "inline_exact_9": true,
+    "inline_exact_10": true,
+    "inline_exact_11": true,
+    "inline_exact_12": true,
+    "inline_exact_13": true,
+    "inline_exact_14": true,
+    "inline_exact_15": true,
+    "inline_exact_16": true,
+    "inline_exact_17": true,
+    "inline_exact_18": true,
+    "inline_exact_19": true,
+    "inline_exact_20": true,
+    "inline_exact_21": true,
+    "inline_exact_22": true,
+    "inline_exact_23": true,
+    "inline_exact_24": true,
+    "inline_exact_25": true,
+    "inline_exact_26": true,
+    "inline_exact_27": true,
+    "inline_exact_28": true,
+    "inline_exact_29": true,
+    "inline_exact_30": true,
+    "all_exact_no_generation_usage": true,
+    "http_p95_within_500ms": true,
+    "source_initially_readable": true,
+    "suggestions_initially_visible": true,
+    "source_revoked_snapshot": true,
+    "source_revoked_history": true,
+    "source_revoked_source": true,
+    "source_revoked_suggestions": true,
+    "source_restored_readable": true,
+    "faq_disabled_snapshot": true,
+    "faq_disabled_history": true,
+    "faq_disabled_source": true,
+    "faq_disabled_suggestions": true,
+    "faq_restored_readable": true
+  },
+  "conversation_id": "114b31cc-bcb8-4bfe-9d87-64696ea3ee97",
+  "samples": [
+    {
+      "task_id": "df46854b-0ef3-47d3-83dd-ffb41b4d3045",
+      "turn_id": "8030d054-9a47-4673-885e-65d5f2c6ec13",
+      "client_ms": 120.38,
+      "handler_ms": 47
+    },
+    {
+      "task_id": "1885e35d-aa2c-4ffa-b3c5-0ad925f5690f",
+      "turn_id": "355a6c3e-26df-4561-88d7-b9d17599cfa3",
+      "client_ms": 184.94,
+      "handler_ms": 47
+    },
+    {
+      "task_id": "fccb408b-90a5-4dba-9942-30b8277198a3",
+      "turn_id": "809d5da9-4c02-4fd0-9164-0f45c43e437d",
+      "client_ms": 266.84,
+      "handler_ms": 31
+    },
+    {
+      "task_id": "cb5c9ac6-327a-4bbd-8f41-13e8a2f34ba6",
+      "turn_id": "ceb4aa34-59ee-48a2-97ba-d6b88baa1499",
+      "client_ms": 327.02,
+      "handler_ms": 109
+    },
+    {
+      "task_id": "938c3240-be0b-4c2b-a1df-979fdde0b886",
+      "turn_id": "60dda6d1-42d1-4660-b640-ffa72d4d6a7a",
+      "client_ms": 274.84,
+      "handler_ms": 109
+    },
+    {
+      "task_id": "8a893c55-6d5c-4a53-9673-9e0b8657d992",
+      "turn_id": "62c93ea5-8264-438c-96f0-4f39a609f822",
+      "client_ms": 216.6,
+      "handler_ms": 78
+    },
+    {
+      "task_id": "17b20113-299d-45aa-b37a-f217d53454a2",
+      "turn_id": "74d8bda3-a059-4fc6-b06a-41477a6ba2e8",
+      "client_ms": 163.02,
+      "handler_ms": 47
+    },
+    {
+      "task_id": "fa91951a-c1a2-475e-bed3-55f134cc9b85",
+      "turn_id": "9b1903de-65ba-4bf8-83ee-0176e15ee4dd",
+      "client_ms": 152.3,
+      "handler_ms": 31
+    },
+    {
+      "task_id": "129c0a14-9a6d-45ea-a500-a77d1a42b5e3",
+      "turn_id": "ebf275e2-fd36-4eaf-bd15-8416a511be70",
+      "client_ms": 185.76,
+      "handler_ms": 46
+    },
+    {
+      "task_id": "f8100f10-5ebd-434c-bf58-85e6cb364ddc",
+      "turn_id": "4249f362-cb40-4697-ab9a-479e25216230",
+      "client_ms": 175.87,
+      "handler_ms": 78
+    },
+    {
+      "task_id": "3e4c2843-bdad-4645-af91-98c5c8946f40",
+      "turn_id": "b4af2375-bbc1-43ad-83d5-7dfd057c49fa",
+      "client_ms": 164.53,
+      "handler_ms": 78
+    },
+    {
+      "task_id": "feb7bf9a-f798-4409-a2b7-b096b360a8e8",
+      "turn_id": "bac57a19-3fef-4f0e-9e86-08709d4cf5e3",
+      "client_ms": 181.06,
+      "handler_ms": 47
+    },
+    {
+      "task_id": "532044e0-5a63-41b7-91f2-2442718fe5a6",
+      "turn_id": "5f9c2612-936b-4dd3-9190-5c047e0b084c",
+      "client_ms": 109.7,
+      "handler_ms": 32
+    },
+    {
+      "task_id": "6dee88be-b733-4025-9f08-33f8ff9d5a09",
+      "turn_id": "30ad550d-9fb9-44ad-bfe6-0270901fb32d",
+      "client_ms": 119.11,
+      "handler_ms": 47
+    },
+    {
+      "task_id": "fba9cf98-af36-4818-ae2e-164b37e70684",
+      "turn_id": "368d4a11-a12a-4448-98fa-af0231e7891b",
+      "client_ms": 118.79,
+      "handler_ms": 31
+    },
+    {
+      "task_id": "2ed779d6-ecd6-441a-94e6-63aacfa1202d",
+      "turn_id": "6f04a23c-ba17-421f-950f-32d931ab8cc4",
+      "client_ms": 219.88,
+      "handler_ms": 31
+    },
+    {
+      "task_id": "ed835735-258f-47a7-9042-44e6b35b0ee0",
+      "turn_id": "bcc98fcf-cb7d-4f05-8d24-de3e19b7da55",
+      "client_ms": 224.43,
+      "handler_ms": 63
+    },
+    {
+      "task_id": "e2c5327c-71cb-44c9-a8d2-34d1d8a095fe",
+      "turn_id": "5e3ab7f4-2673-4ab3-89f3-a44e56c7b52d",
+      "client_ms": 249.71,
+      "handler_ms": 78
+    },
+    {
+      "task_id": "ccdc229d-6d0e-492f-b49d-fd75ae2ade6c",
+      "turn_id": "fc05e02f-ee7e-494b-98d8-ebad23a504fd",
+      "client_ms": 138.5,
+      "handler_ms": 16
+    },
+    {
+      "task_id": "3d902415-5b5e-430a-8398-219f31fe5c17",
+      "turn_id": "a9732abd-7005-4b16-a0b8-465307716c98",
+      "client_ms": 108.14,
+      "handler_ms": 31
+    },
+    {
+      "task_id": "79bb8d57-398b-4b92-8eba-b071878c83fa",
+      "turn_id": "070dbc99-97e2-48bc-ba47-d93d6d8bd811",
+      "client_ms": 167.62,
+      "handler_ms": 78
+    },
+    {
+      "task_id": "4d7b776f-0cbf-4a73-b608-67056a23bf95",
+      "turn_id": "9bbc0fba-8db3-457a-aeaa-12f22c5c5bae",
+      "client_ms": 298.19,
+      "handler_ms": 94
+    },
+    {
+      "task_id": "e3cf00bf-b4af-4443-bf19-f81d0345eefd",
+      "turn_id": "4b95a0b3-1b28-466e-a7af-497f7f990f0e",
+      "client_ms": 117.08,
+      "handler_ms": 31
+    },
+    {
+      "task_id": "7ffa657b-8eec-44ba-964e-0e39add97032",
+      "turn_id": "19e61144-8cce-497c-a153-1b252eadab21",
+      "client_ms": 124.69,
+      "handler_ms": 32
+    },
+    {
+      "task_id": "60a59252-1ce2-46bb-a032-8b00a07eceff",
+      "turn_id": "d455f0b0-cc55-4a48-a3cd-b4126ae6c360",
+      "client_ms": 92.99,
+      "handler_ms": 32
+    },
+    {
+      "task_id": "60f171ca-2898-4e51-98fe-55c229a9e310",
+      "turn_id": "cceb41d5-cdd2-4f21-adf8-24e4a40c025e",
+      "client_ms": 249.84,
+      "handler_ms": 78
+    },
+    {
+      "task_id": "c9b6c347-049d-4c65-865d-322fe44bfa75",
+      "turn_id": "73b7fda2-ebc5-4bc5-9b0c-b887e6bf419a",
+      "client_ms": 94.79,
+      "handler_ms": 31
+    },
+    {
+      "task_id": "a75087e6-f331-490b-8a26-d227ce04eb84",
+      "turn_id": "53c6d373-e86a-471c-82ba-2a7dc87bdca3",
+      "client_ms": 109.94,
+      "handler_ms": 15
+    },
+    {
+      "task_id": "1dd7cc05-0cb3-43c3-94ad-25fc094b98c3",
+      "turn_id": "38741fcb-96e5-4045-9fee-e8d060033b73",
+      "client_ms": 82.74,
+      "handler_ms": 31
+    },
+    {
+      "task_id": "2f269bd4-758a-44f9-b356-cadc40aa84ab",
+      "turn_id": "dd30fc00-23ad-4ff0-9756-d787dabd231b",
+      "client_ms": 160.8,
+      "handler_ms": 78
+    }
+  ],
+  "timing": {
+    "count": 30,
+    "client_p95_ms": 298.19,
+    "handler_p95_ms": 109,
+    "client_mean_ms": 173.34,
+    "note": "Loopback HTTP duration includes authorization and response; handler duration starts after dependency resolution. No external model inference."
+  },
+  "original_grants": [
+    {
+      "kind": "global",
+      "subject_id": null
+    }
+  ],
+  "source_grants_restored": true,
+  "faq_enabled_restored": true
+}

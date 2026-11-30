@@ -1,0 +1,200 @@
+{
+  "diagrams": [
+    {
+      "filename": "01-业务泳道.svg",
+      "title": "从一份制度，到一次可信回答，再到知识补充",
+      "subtitle": "贯穿案例：报销制度。横向是业务推进顺序，纵向是责任分工。",
+      "width": 1200,
+      "height": 740,
+      "groups": [
+        {"label": "员工 / 提问者", "x": 20, "y": 110, "w": 1160, "h": 125, "kind": "lane"},
+        {"label": "知识管理员 / 财务内容负责人", "x": 20, "y": 245, "w": 1160, "h": 125, "kind": "lane"},
+        {"label": "知识平台 / 受控模型能力", "x": 20, "y": 380, "w": 1160, "h": 125, "kind": "lane"},
+        {"label": "知识运营", "x": 20, "y": 515, "w": 1160, "h": 125, "kind": "lane"}
+      ],
+      "nodes": [
+        {"id": "upload", "label": "① 上传报销制度\n核对资料来源", "x": 45, "y": 290, "w": 165, "h": 60, "kind": "current"},
+        {"id": "index", "label": "② 解析与索引\n返回处理结果", "x": 235, "y": 425, "w": 165, "h": 60, "kind": "current"},
+        {"id": "publish", "label": "③ 检查并发布\n配置阅读授权", "x": 425, "y": 290, "w": 165, "h": 60, "kind": "current"},
+        {"id": "ask", "label": "④ 提问\n住宿上限是多少？", "x": 615, "y": 155, "w": 165, "h": 60, "kind": "current"},
+        {"id": "answer", "label": "⑤ 按权限检索\n回答并提供引用", "x": 805, "y": 425, "w": 165, "h": 60, "kind": "current"},
+        {"id": "use", "label": "查看回答与来源\n核实适用条件", "x": 805, "y": 155, "w": 165, "h": 60, "kind": "neutral"},
+        {"id": "operate", "label": "⑥ 高频 → FAQ\n不足 → 补充任务", "x": 995, "y": 560, "w": 165, "h": 60, "kind": "current"}
+      ],
+      "edges": [
+        {"from": "upload", "to": "index", "from_side": "right", "to_side": "left"},
+        {"from": "index", "to": "publish", "from_side": "right", "to_side": "left"},
+        {"from": "publish", "to": "ask", "from_side": "right", "to_side": "left"},
+        {"from": "ask", "to": "answer", "from_side": "right", "to_side": "left", "points": [[790,185],[790,455]]},
+        {"from": "answer", "to": "use", "from_side": "top", "to_side": "bottom", "label": "有依据的答案"},
+        {"from": "answer", "to": "operate", "from_side": "right", "to_side": "left"}
+      ],
+      "notes": [
+        {"text": "补充任务回到资料维护：新内容索引、发布、授权后，按原提问账号当前权限复测。企业内容负责人是业务责任划分，不代表首版已实现独立审批引擎。", "x": 40, "y": 665, "w": 1120}
+      ]
+    },
+    {
+      "filename": "02-当前架构.svg",
+      "title": "当前实现：业务状态、任务执行与模型调用分开",
+      "subtitle": "逻辑架构；每个方框不代表一台机器。运营任务与导入共用 hub_ingestion 队列。",
+      "width": 1200,
+      "height": 880,
+      "groups": [
+        {"label": "应用与异步执行", "x": 20, "y": 110, "w": 1160, "h": 445, "kind": "current"},
+        {"label": "业务数据与文件", "x": 20, "y": 580, "w": 565, "h": 195, "kind": "current"},
+        {"label": "检索与模型能力", "x": 610, "y": 580, "w": 570, "h": 195, "kind": "current"}
+      ],
+      "nodes": [
+        {"id": "web", "label": "Vue 3 前端\n维护 / 问答 / 运营", "x": 55, "y": 165, "w": 225, "h": 70, "kind": "current"},
+        {"id": "api", "label": "FastAPI\n鉴权 / 接口 / SSE", "x": 380, "y": 165, "w": 240, "h": 70, "kind": "current"},
+        {"id": "redis", "label": "Redis\nCelery 消息 / 进度事件", "x": 860, "y": 165, "w": 265, "h": 70, "kind": "current"},
+        {"id": "beat", "label": "Celery Beat\n待投递补发 / 定时分析", "x": 860, "y": 285, "w": 265, "h": 65, "kind": "neutral"},
+        {"id": "ingest", "label": "导入 / 运营 Worker\n文档 LangGraph + 运营流程", "x": 55, "y": 405, "w": 310, "h": 95, "kind": "current"},
+        {"id": "query", "label": "问答 Worker\nFAQ / Agent / 检索 LangGraph", "x": 690, "y": 405, "w": 435, "h": 95, "kind": "current"},
+        {"id": "pg", "label": "PostgreSQL\n权限 / 修订 / 正文 / 历史", "x": 45, "y": 640, "w": 255, "h": 90, "kind": "storage"},
+        {"id": "minio", "label": "MinIO\n原件 / Markdown / 图片", "x": 320, "y": 640, "w": 240, "h": 90, "kind": "storage"},
+        {"id": "vector", "label": "BGE-M3 → Milvus\ndense / sparse 与索引", "x": 635, "y": 640, "w": 245, "h": 90, "kind": "storage"},
+        {"id": "models", "label": "外部服务\nMinerU / 视觉 / 聊天 / 重排", "x": 900, "y": 640, "w": 255, "h": 90, "kind": "neutral"}
+      ],
+      "edges": [
+        {"from": "web", "to": "api", "label": "HTTP / SSE", "from_side": "right", "to_side": "left"},
+        {"from": "api", "to": "redis", "label": "投递 / 订阅", "from_side": "right", "to_side": "left"},
+        {"from": "beat", "to": "redis", "from_side": "top", "to_side": "bottom"},
+        {"from": "redis", "to": "query", "from_side": "left", "to_side": "top", "points": [[800,200],[800,375],[907,375]]},
+        {"from": "redis", "to": "ingest", "from_side": "left", "to_side": "top", "points": [[750,200],[750,325],[210,325]]},
+        {"from": "api", "to": "pg", "from_side": "bottom", "to_side": "top", "points": [[500,365],[400,365],[400,565],[172,565]]},
+        {"from": "ingest", "to": "pg", "from_side": "bottom", "to_side": "top"},
+        {"from": "ingest", "to": "minio", "from_side": "right", "to_side": "top", "points": [[440,452]]},
+        {"from": "query", "to": "vector", "from_side": "bottom", "to_side": "top", "points": [[907,560],[757,560]]},
+        {"from": "query", "to": "models", "from_side": "right", "to_side": "top", "points": [[1165,452],[1165,560],[1027,560]]}
+      ],
+      "notes": [
+        {"text": "图中展示主路径。导入也使用向量与外部服务；问答也读取PG并受控访问附件。所有工作进程以PG权限和业务状态为准，模型不能自行扩大工具权限。", "x": 40, "y": 810, "w": 1120}
+      ]
+    },
+    {
+      "filename": "03-问答时序.svg",
+      "title": "一次未命中 FAQ 的问题，如何变成可追溯答案",
+      "subtitle": "简化时序：展示正常路径与补查回路。实际还有取消、超时和权限变化分支。",
+      "mode": "sequence",
+      "width": 1200,
+      "participants": [
+        {"id": "user", "label": "浏览器"},
+        {"id": "api", "label": "API / 事件"},
+        {"id": "worker", "label": "问答 Worker"},
+        {"id": "pg", "label": "PG / 权限"},
+        {"id": "retrieval", "label": "检索工具"},
+        {"id": "model", "label": "模型服务"}
+      ],
+      "messages": [
+        {"from": "user", "to": "api", "label": "① 提交问题与会话标识"},
+        {"from": "api", "to": "pg", "label": "鉴权、归属检查；创建轮次与任务"},
+        {"from": "api", "to": "user", "label": "返回任务；建立SSE订阅"},
+        {"from": "api", "to": "worker", "label": "② 经队列执行本次尝试"},
+        {"from": "worker", "to": "model", "label": "路由：简单问题 / 分点补查 / 澄清"},
+        {"from": "worker", "to": "pg", "label": "③ 读取当前可读已发布修订范围"},
+        {"from": "worker", "to": "retrieval", "label": "直接 + HyDE 召回，RRF融合"},
+        {"from": "retrieval", "to": "pg", "label": "复核切片、版本与hash，读取真实正文"},
+        {"from": "retrieval", "to": "model", "label": "④ 重排筛选；工具返回授权依据"},
+        {"from": "worker", "to": "retrieval", "label": "必要时补查 / 同修订上下文；受预算限制"},
+        {"from": "worker", "to": "pg", "label": "⑤ 冻结已使用依据，生成前再次核验"},
+        {"from": "worker", "to": "model", "label": "基于编号资料生成流式答案"},
+        {"from": "worker", "to": "api", "label": "⑥ 检查授权后发送增量事件"},
+        {"from": "api", "to": "user", "label": "复核授权后展示正文；前端平滑绘制"},
+        {"from": "worker", "to": "pg", "label": "⑦ 保存答案、引用、状态与实际用量"},
+        {"from": "api", "to": "user", "label": "最终快照；后续历史与引用仍重新鉴权"}
+      ]
+    },
+    {
+      "filename": "04-修订与发布.svg",
+      "title": "处理状态与发布指针：两条线共同控制知识可见性",
+      "subtitle": "简化业务状态图；节点文字是讲解名称，不等同所有数据库枚举。",
+      "width": 1200,
+      "height": 680,
+      "groups": [
+        {"label": "新修订处理：失败不会自动替换旧版", "x": 20, "y": 110, "w": 1160, "h": 280, "kind": "current"},
+        {"label": "正式服务：以 active_revision_id 为准", "x": 20, "y": 420, "w": 1160, "h": 160, "kind": "lane"}
+      ],
+      "nodes": [
+        {"id": "pending", "label": "创建新修订\n任务等待执行", "x": 50, "y": 180, "w": 200, "h": 65, "kind": "current"},
+        {"id": "running", "label": "解析 / 切片\n向量化 / 索引核验", "x": 345, "y": 180, "w": 225, "h": 65, "kind": "current"},
+        {"id": "ready", "label": "核验成功 ready\n等待人工发布", "x": 680, "y": 180, "w": 220, "h": 65, "kind": "current"},
+        {"id": "failed", "label": "失败 / 中断 / 取消\n符合条件后显式重试", "x": 345, "y": 295, "w": 225, "h": 65, "kind": "neutral"},
+        {"id": "old", "label": "旧修订 V1\n继续提供问答", "x": 50, "y": 470, "w": 220, "h": 70, "kind": "storage"},
+        {"id": "gate", "label": "发布检查\nready + 期望版本号", "x": 680, "y": 470, "w": 220, "h": 70, "kind": "decision"},
+        {"id": "new", "label": "切换到 V2\n后续读取复核版本", "x": 950, "y": 470, "w": 210, "h": 70, "kind": "storage"}
+      ],
+      "edges": [
+        {"from": "pending", "to": "running", "from_side": "right", "to_side": "left"},
+        {"from": "running", "to": "ready", "from_side": "right", "to_side": "left", "label": "校验通过"},
+        {"from": "running", "to": "failed", "from_side": "bottom", "to_side": "top"},
+        {"from": "failed", "to": "pending", "from_side": "left", "to_side": "bottom", "label": "新 attempt", "points": [[150,328]]},
+        {"from": "ready", "to": "gate", "from_side": "bottom", "to_side": "top", "label": "点击发布"},
+        {"from": "old", "to": "gate", "from_side": "right", "to_side": "left", "label": "发布前仍指向 V1"},
+        {"from": "gate", "to": "new", "from_side": "right", "to_side": "left"}
+      ],
+      "notes": [
+        {"text": "已实现：新修订与有效发布版本分离、发布时检查并发版本。生产设计仍需明确应用回滚、索引模型换代、备份恢复与保留政策，不能只靠一个发布指针解决。", "x": 40, "y": 620, "w": 1120}
+      ]
+    },
+    {
+      "filename": "05-数据关联.svg",
+      "title": "同一份知识，为什么需要三种存储",
+      "subtitle": "示意ID仅帮助理解；实际使用UUID或哈希。PostgreSQL是权限和业务状态的事实来源。",
+      "width": 1200,
+      "height": 650,
+      "nodes": [
+        {"id": "unit", "label": "知识单元 U-01\n标题：报销制度\nactive_revision → R-02", "x": 40, "y": 155, "w": 250, "h": 100, "kind": "storage"},
+        {"id": "revision", "label": "修订 R-02\n文件hash / 处理状态\n原件与Markdown对象键", "x": 365, "y": 155, "w": 250, "h": 100, "kind": "storage"},
+        {"id": "chunk", "label": "切片 C-03\nrevision_id = R-02\n章节 / 正文 / content_hash", "x": 720, "y": 155, "w": 410, "h": 100, "kind": "storage"},
+        {"id": "object", "label": "MinIO 对象\n原文件、Markdown、图片\n按知识与修订隔离路径", "x": 365, "y": 365, "w": 250, "h": 100, "kind": "neutral"},
+        {"id": "vector", "label": "Milvus 记录\nC-03 / R-02 / hash\ndense + sparse / 正文副本", "x": 720, "y": 365, "w": 410, "h": 100, "kind": "neutral"},
+        {"id": "answer", "label": "问答轮次 / TurnEvidence\n生成依据关联 C-03\n显示引用 [1] 并核验权限", "x": 40, "y": 365, "w": 270, "h": 100, "kind": "current"}
+      ],
+      "edges": [
+        {"from": "unit", "to": "revision", "from_side": "right", "to_side": "left", "label": "一个知识多个修订", "label_y": 140, "label_width": 180},
+        {"from": "revision", "to": "chunk", "from_side": "right", "to_side": "left", "label": "一个修订多个切片", "label_y": 140, "label_width": 180},
+        {"from": "revision", "to": "object", "from_side": "bottom", "to_side": "top", "label": "对象键关联"},
+        {"from": "chunk", "to": "vector", "from_side": "bottom", "to_side": "top", "label": "稳定ID + 哈希核验", "label_width": 180},
+        {"from": "chunk", "to": "answer", "from_side": "bottom", "to_side": "top", "points": [[925,300],[175,300]], "label": "依据与引用都能追溯到实际修订", "label_x": 220, "label_y": 312, "label_width": 280}
+      ],
+      "notes": [
+        {"text": "检索只取候选标识、hash和分数，再从PG复核并读取正文。生产恢复时先保证业务元数据与文件可对应，再核验或重建向量索引；三种存储没有统一事务。", "x": 40, "y": 535, "w": 1120}
+      ]
+    },
+    {
+      "filename": "06-生产参考部署.svg",
+      "title": "企业生产参考方案：先明确边界，再按负载扩展",
+      "subtitle": "橙色虚线表示部署 / 演进设计，尚未整体落地；蓝绿色为已有业务能力。",
+      "width": 1200,
+      "height": 880,
+      "groups": [
+        {"label": "访问入口", "x": 20, "y": 110, "w": 1160, "h": 150, "kind": "planned"},
+        {"label": "企业私有网络：应用和任务计算", "x": 20, "y": 285, "w": 1160, "h": 260, "kind": "planned"},
+        {"label": "受限的数据与模型区域", "x": 20, "y": 570, "w": 1160, "h": 180, "kind": "planned"}
+      ],
+      "nodes": [
+        {"id": "user", "label": "企业用户\n浏览器访问", "x": 50, "y": 160, "w": 230, "h": 65, "kind": "neutral"},
+        {"id": "gateway", "label": "HTTPS / 反向代理\n访问控制 / 请求限制", "x": 405, "y": 160, "w": 305, "h": 65, "kind": "planned"},
+        {"id": "identity", "label": "企业身份对接\n按需求接入SSO", "x": 880, "y": 160, "w": 270, "h": 65, "kind": "planned"},
+        {"id": "api", "label": "API + 前端服务\n会话和业务数据外置", "x": 50, "y": 345, "w": 270, "h": 75, "kind": "current"},
+        {"id": "queue", "label": "队列与调度\n在线 / 批处理隔离", "x": 400, "y": 345, "w": 270, "h": 75, "kind": "current"},
+        {"id": "workers", "label": "Worker 容量管理\n背压 / 公平调度 / 租约", "x": 850, "y": 345, "w": 300, "h": 75, "kind": "planned"},
+        {"id": "monitor", "label": "贯穿各层：链路观测、告警、配置版本、发布回滚与审计", "x": 50, "y": 455, "w": 1100, "h": 55, "kind": "planned"},
+        {"id": "data", "label": "PG / Redis / MinIO / Milvus\n私网访问、备份与恢复演练", "x": 50, "y": 625, "w": 360, "h": 85, "kind": "planned"},
+        {"id": "gpu", "label": "向量化服务边界\n按负载拆出；统一GPU额度", "x": 450, "y": 625, "w": 300, "h": 85, "kind": "planned"},
+        {"id": "egress", "label": "受控模型出口\n数据分级、供应商预算与超时", "x": 790, "y": 625, "w": 360, "h": 85, "kind": "planned"}
+      ],
+      "edges": [
+        {"from": "user", "to": "gateway", "from_side": "right", "to_side": "left"},
+        {"from": "identity", "to": "gateway", "from_side": "left", "to_side": "right", "kind": "planned"},
+        {"from": "gateway", "to": "api", "from_side": "bottom", "to_side": "top", "points": [[557,275],[185,275]], "kind": "planned"},
+        {"from": "api", "to": "queue", "from_side": "right", "to_side": "left"},
+        {"from": "queue", "to": "workers", "from_side": "right", "to_side": "left", "kind": "planned"}
+      ],
+      "notes": [
+        {"text": "按业务负载与可用性目标决定实例数和是否高可用。单企业内部平台不必默认多租户、微服务或Kubernetes；多实例前须补跨进程限流、执行租约和恢复策略。", "x": 40, "y": 795, "w": 1120}
+      ]
+    }
+  ]
+}

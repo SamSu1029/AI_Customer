@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1451" viewBox="0 0 1200 1451" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">一次未命中 FAQ 的问题，如何变成可追溯答案</title>
+<desc id="diagram-description">一次未命中 FAQ 的问题，如何变成可追溯答案。简化时序：展示正常路径与补查回路。实际还有取消、超时和权限变化分支</desc>
+<defs>
+<marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
+<marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="#ffffff"/>
+<g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
+<rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
+<text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">一次未命中 FAQ 的问题，如何变成可追溯答案</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">简化时序：展示正常路径与补查回路。实际还有取消、超时和权限变化分支。</tspan></text>
+<line x1="100" x2="100" y1="177" y2="1406" stroke="#cfdae5" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="18.3333" y="113" width="163.333" height="65" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="600" text-anchor="middle"><tspan x="100" y="150.44">浏览器</tspan></text>
+<line x1="300" x2="300" y1="177" y2="1406" stroke="#cfdae5" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="218.333" y="113" width="163.333" height="65" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="600" text-anchor="middle"><tspan x="300" y="150.44">API / 事件</tspan></text>
+<line x1="500" x2="500" y1="177" y2="1406" stroke="#cfdae5" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="418.333" y="113" width="163.333" height="65" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="600" text-anchor="middle"><tspan x="500" y="150.44">问答 Worker</tspan></text>
+<line x1="700" x2="700" y1="177" y2="1406" stroke="#cfdae5" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="618.333" y="113" width="163.333" height="65" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="600" text-anchor="middle"><tspan x="700" y="150.44">PG / 权限</tspan></text>
+<line x1="900" x2="900" y1="177" y2="1406" stroke="#cfdae5" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="818.333" y="113" width="163.333" height="65" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="600" text-anchor="middle"><tspan x="900" y="150.44">检索工具</tspan></text>
+<line x1="1100" x2="1100" y1="177" y2="1406" stroke="#cfdae5" stroke-width="1.4" stroke-dasharray="5 6"/>
+<rect x="1018.33" y="113" width="163.333" height="65" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="600" text-anchor="middle"><tspan x="1100" y="150.44">模型服务</tspan></text>
+<polyline points="100,247 300,247" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="102" y="217" width="196" height="23" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="200" y="234">① 提交问题与会话标识</tspan></text>
+<polyline points="300,317 700,317" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="302" y="287" width="396" height="23" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="500" y="304">鉴权、归属检查；创建轮次与任务</tspan></text>
+<polyline points="300,387 100,387" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="102" y="357" width="196" height="23" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="200" y="374">返回任务；建立SSE订阅</tspan></text>
+<polyline points="300,457 500,457" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="302" y="427" width="196" height="23" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="400" y="444">② 经队列执行本次尝试</tspan></text>
+<polyline points="500,527 1100,527" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="502" y="497" width="596" height="23" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="800" y="514">路由：简单问题 / 分点补查 / 澄清</tspan></text>
+<polyline points="500,620 700,620" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="502" y="567" width="196" height="46" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="600" y="584">③ 读取当前可读已发布修订</tspan><tspan x="600" y="607">范围</tspan></text>
+<polyline points="500,673 900,673" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="502" y="643" width="396" height="23" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="700" y="660">直接 + HyDE 召回，RRF融合</tspan></text>
+<polyline points="900,766 700,766" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="702" y="713" width="196" height="46" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="800" y="730">复核切片、版本与hash，</tspan><tspan x="800" y="753">读取真实正文</tspan></text>
+<polyline points="900,842 1100,842" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="902" y="789" width="196" height="46" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="1000" y="806">④ 重排筛选；工具返回授权</tspan><tspan x="1000" y="829">依据</tspan></text>
+<polyline points="500,895 900,895" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="502" y="865" width="396" height="23" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="700" y="882">必要时补查 / 同修订上下文；受预算限制</tspan></text>
+<polyline points="500,988 700,988" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="502" y="935" width="196" height="46" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="600" y="952">⑤ 冻结已使用依据，生成前</tspan><tspan x="600" y="975">再次核验</tspan></text>
+<polyline points="500,1041 1100,1041" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="502" y="1011" width="596" height="23" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="800" y="1028">基于编号资料生成流式答案</tspan></text>
+<polyline points="500,1111 300,1111" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="302" y="1081" width="196" height="23" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="400" y="1098">⑥ 检查授权后发送增量事件</tspan></text>
+<polyline points="300,1204 100,1204" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="102" y="1151" width="196" height="46" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="200" y="1168">复核授权后展示正文；前端</tspan><tspan x="200" y="1191">平滑绘制</tspan></text>
+<polyline points="500,1280 700,1280" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="502" y="1227" width="196" height="46" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="600" y="1244">⑦ 保存答案、引用、状态与</tspan><tspan x="600" y="1267">实际用量</tspan></text>
+<polyline points="300,1356 100,1356" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="102" y="1303" width="196" height="46" rx="4" fill="#ffffff"/>
+<text font-size="15" fill="#17324d" font-weight="400" text-anchor="middle"><tspan x="200" y="1320">最终快照；后续历史与引用</tspan><tspan x="200" y="1343">仍重新鉴权</tspan></text>
+</g></svg>

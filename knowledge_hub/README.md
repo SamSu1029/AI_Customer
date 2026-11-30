@@ -15,6 +15,7 @@ Knowledge Hub 供团队导入、维护和发布知识资料。管理员按全局
 | [backend/tests/](backend/tests/) | 后端测试 |
 | [reports/](reports/) | 验收结果与已知问题 |
 | [documents/](documents/) | 需求、设计、实现、测试和交付文档 |
+| [面试/](面试/README.md) | 企业项目讲解、图文阅读版、面试口述与简历描述 |
 
 ## 本地运行
 
