@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1110" viewBox="0 0 1200 1110" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">权限检查贯穿一次回答及其后续访问</title>
+<desc id="diagram-description">权限检查贯穿一次回答及其后续访问。登录给出身份；每次服务端使用当前账号、角色、部门、发布版本和知识状态</desc>
+<defs>
+<marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
+<marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="#ffffff"/>
+<g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
+<rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
+<text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">权限检查贯穿一次回答及其后续访问</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">登录给出身份；每次服务端使用当前账号、角色、部门、发布版本和知识状态。</tspan></text>
+<polyline points="600,205 600,255" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,365 600,400 295,400 295,435" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="535,485 665,485" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="905,535 905,575 600,575 600,620" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,720 600,770 295,770 295,815" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,720 600,770 905,770 905,815" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="310" y="120" width="580" height="85" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="156.1">JWT 校验 → 数据库当前身份</tspan><tspan x="600" y="179.78">有效账号 / token_version / 功能权限</tspan></text>
+<rect x="310" y="255" width="580" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="291.76">计算可读已发布修订</tspan><tspan x="600" y="315.44">全局 OR 直属部门 OR 角色 OR 个人</tspan><tspan x="600" y="339.12">且 enabled、未删除、ready、当前发布</tspan></text>
+<rect x="55" y="435" width="480" height="100" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="295" y="466.76">检索范围</tspan><tspan x="295" y="490.44">Milvus revision 过滤</tspan><tspan x="295" y="514.12">对外 scope 还要取交集</tspan></text>
+<rect x="665" y="435" width="480" height="100" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="905" y="466.76">读取真实正文</tspan><tspan x="905" y="490.44">PG 验证 ID / hash / 修订 / ACL</tspan><tspan x="905" y="514.12">不直接信任向量中的正文副本</tspan></text>
+<rect x="310" y="620" width="580" height="100" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="651.76">生成和 SSE 发送</tspan><tspan x="600" y="675.44">完整生成依据继续有效才输出</tspan><tspan x="600" y="699.12">权限变化时停止提供内容</tspan></text>
+<rect x="55" y="815" width="480" height="100" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="295" y="846.76">重新打开历史</tspan><tspan x="295" y="870.44">检查 TurnEvidence</tspan><tspan x="295" y="894.12">范围比可见引用更完整</tspan></text>
+<rect x="665" y="815" width="480" height="100" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="905" y="846.76">引用 / 图片 / FAQ</tspan><tspan x="905" y="870.44">每次访问复核来源有效性</tspan><tspan x="905" y="894.12">附件不靠公开对象链接授权</tspan></text>
+
+
+
+
+
+
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="990">撤权、停用或发布版本切换会影响后续访问；已发送到用户端、被截图或复制的内容无法收回。金融账号仍能读到既有全员样例，指定 scope 是单次调用限制。</tspan></text>
+</g></svg>

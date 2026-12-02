@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1100" viewBox="0 0 1200 1100" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">检索 Graph：两条并行分支，一次等待汇合</title>
+<desc id="diagram-description">检索 Graph：两条并行分支，一次等待汇合。默认 Agent 工具先提供查询与可读修订；basic 模式才额外进入 LoadContextAndRewrite</desc>
+<defs>
+<marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
+<marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="#ffffff"/>
+<g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
+<rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
+<text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">检索 Graph：两条并行分支，一次等待汇合</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">默认 Agent 工具先提供查询与可读修订；basic 模式才额外进入 LoadContextAndRewrite。</tspan></text>
+<polyline points="600,200 600,255" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,335 600,390 295,390 295,440" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,335 600,390 905,390 905,440" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="365,160 230,160 230,365 295,365 295,440" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="835,160 970,160 970,365 905,365 905,440" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="295,555 295,610 600,610 600,660" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="905,555 905,610 600,610 600,660" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,770 600,825" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="365" y="120" width="470" height="80" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="153.6">入口 State</tspan><tspan x="600" y="177.28">问题 · 当前可读修订 · task / attempt</tspan></text>
+<rect x="365" y="255" width="470" height="80" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="288.6">basic 可选：LoadContextAndRewrite</tspan><tspan x="600" y="312.28">安全历史 · 有历史时改写查询</tspan></text>
+<rect x="55" y="440" width="480" height="115" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="295" y="479.26">SearchMilvus</tspan><tspan x="295" y="502.94">原查询 → BGE-M3</tspan><tspan x="295" y="526.62">Milvus dense / sparse 加权</tspan></text>
+<rect x="665" y="440" width="480" height="115" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="905" y="479.26">SearchHyde</tspan><tspan x="905" y="502.94">LLM 生成假设文本（不是依据）</tspan><tspan x="905" y="526.62">扩展查询 → BGE-M3 → hybrid</tspan></text>
+<rect x="365" y="660" width="470" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="696.76">FuseRRF</tspan><tspan x="600" y="720.44">等待两分支结束 · 按 chunk_id 合并</tspan><tspan x="600" y="744.12">1 / (60 + rank) · 保留候选</tspan></text>
+<rect x="365" y="825" width="470" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="861.76">Rerank</tspan><tspan x="600" y="885.44">PG 原文 / ID / hash / 当前授权复核</tspan><tspan x="600" y="909.12">重排模型 → 阈值筛选 → 再复核</tspan></text>
+<rect x="638.12" y="214" width="53.76" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="665" y="230">basic</tspan></text>
+
+
+<rect x="130.27" y="274" width="159.46" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="210" y="290">Agent 查询直接入分支</tspan></text>
+
+
+
+
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="995">每个 hybrid 分支内部先融合 dense/sparse；RRF 再融合直接/HyDE 两份排名。HyDE 可降级为空分支。最终回答生成位于 Graph 外；纯检索接口不走 HyDE。</tspan></text>
+</g></svg>

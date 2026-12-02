@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1130" viewBox="0 0 1200 1130" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">导入 Graph：七个节点，格式分支后进入公共链</title>
+<desc id="diagram-description">导入 Graph：七个节点，格式分支后进入公共链。图内 State 传递路径、正文与切片；任务、进度、持久化和发布由外层服务衔接</desc>
+<defs>
+<marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
+<marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="#ffffff"/>
+<g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
+<rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
+<text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">导入 Graph：七个节点，格式分支后进入公共链</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">图内 State 传递路径、正文与切片；任务、进度、持久化和发布由外层服务衔接。</tspan></text>
+<polyline points="600,195 600,245" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,320 600,350 870,350 870,380" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="365,282.5 210,282 210,577 365,577.5" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="870,470 870,503 600,503 600,535" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,620 600,660" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,735 600,775" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,850 600,875 290,875 290,900" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="525,942.5 675,942.5" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="365" y="120" width="470" height="75" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="151.1">图外准备</tspan><tspan x="600" y="174.78">认领 attempt · 获取原件 / 恢复产物</tspan></text>
+<rect x="365" y="245" width="470" height="75" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="276.1">① detect_document_type</tspan><tspan x="600" y="299.78">格式识别 · file_title</tspan></text>
+<rect x="640" y="380" width="460" height="90" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="870" y="418.6">② convert_to_markdown</tspan><tspan x="870" y="442.28">PDF / DOCX / TXT → Markdown</tspan></text>
+<rect x="365" y="535" width="470" height="85" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="571.1">③ process_markdown_images</tspan><tspan x="600" y="594.78">图片描述 · 对象关联 · 更新 alt</tspan></text>
+<rect x="365" y="660" width="470" height="75" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="691.1">④ split_document</tspan><tspan x="600" y="714.78">章节 / 长度 · 保留表格和图片原子</tspan></text>
+<rect x="365" y="775" width="470" height="75" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="806.1">⑤ attach_metadata</tspan><tspan x="600" y="829.78">稳定 ID / hash / 标题路径 · 持久化衔接</tspan></text>
+<rect x="55" y="900" width="470" height="85" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="290" y="936.1">⑥ embed_chunks</tspan><tspan x="290" y="959.78">BGE-M3 · dense + sparse</tspan></text>
+<rect x="675" y="900" width="470" height="85" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="910" y="936.1">⑦ write_milvus</tspan><tspan x="910" y="959.78">稳定 upsert · Strong 读回 ID/hash 核验</tspan></text>
+
+<rect x="822.24" y="327" width="135.52" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="890" y="343">PDF / DOCX / TXT</tspan></text>
+<rect x="162.61" y="409" width="94.78" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="210" y="425">MD 跳过转换</tspan></text>
+
+
+
+
+
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="1040">图外收尾：核验通过 → Revision ready、Task completed → 管理员人工发布 → active_revision_id 切换。任一失败不自动发布；MD 路径实际运行六个节点。</tspan></text>
+</g></svg>

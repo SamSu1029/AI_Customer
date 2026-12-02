@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1130" viewBox="0 0 1200 1130" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">对外纯检索：返回原文，不进入 Hub 问答生成</title>
+<desc id="diagram-description">对外纯检索：返回原文，不进入 Hub 问答生成。POST /api/v1/retrieval/search；JWT + chat.ask；调用方必填 unit_id / revision_id scope</desc>
+<defs>
+<marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
+<marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="#ffffff"/>
+<g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
+<rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
+<text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">对外纯检索：返回原文，不进入 Hub 问答生成</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">POST /api/v1/retrieval/search；JWT + chat.ask；调用方必填 unit_id / revision_id scope。</tspan></text>
+<polyline points="600,220 600,275" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,375 600,430" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,530 600,575 295,575 295,625" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="535,680 665,680" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="905,735 905,790 600,790 600,850" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="335" y="120" width="530" height="100" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="151.76">金融等业务系统</tspan><tspan x="600" y="175.44">query + top_k（1–5）</tspan><tspan x="600" y="199.12">scope（1–20 个不重复单元）</tspan></text>
+<rect x="335" y="275" width="530" height="100" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="306.76">API 当前身份与 scope 核验</tspan><tspan x="600" y="330.44">全部版本均需有效且可读</tspan><tspan x="600" y="354.12">任一不符：409 SCOPE_INVALID</tspan></text>
+<rect x="335" y="430" width="530" height="100" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="461.76">hub_query 轻量检索任务</tspan><tspan x="600" y="485.44">Redis 请求 / 临时结果</tspan><tspan x="600" y="509.12">队列交换 60 秒截止，包含排队</tspan></text>
+<rect x="55" y="625" width="480" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="295" y="661.76">原查询 hybrid + 重排</tspan><tspan x="295" y="685.44">BGE-M3 dense / sparse</tspan><tspan x="295" y="709.12">无 HyDE / FAQ / 生成 / 会话</tspan></text>
+<rect x="665" y="625" width="480" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="905" y="661.76">再次读取 PG</tspan><tspan x="905" y="685.44">当前 ACL / 发布版本 / hash</tspan><tspan x="905" y="709.12">取得真实切片正文</tspan></text>
+<rect x="335" y="850" width="530" height="115" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="889.26">OK / EMPTY + request_id / duration_ms</tspan><tspan x="600" y="912.94">原文 · chunk/unit/revision · SHA256</tspan><tspan x="600" y="936.62">标题路径 · locator · 分数 · synthetic</tspan></text>
+
+
+
+
+
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="1030">金融端另核对批准的 4 份修订 / 5 个 chunk/hash；这属于业务使用范围控制。金融客户端总预算 20 秒且不自动重发，超时不等于后台已立即取消。</tspan></text>
+</g></svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1030" viewBox="0 0 1200 1030" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">上传进度：业务快照持久化，事件推动界面更新</title>
+<desc id="diagram-description">上传进度：业务快照持久化，事件推动界面更新。Task / attempt / phase / stages 解释执行；知识修订状态与正式发布另行管理</desc>
+<defs>
+<marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
+<marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="#ffffff"/>
+<g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
+<rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
+<text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">上传进度：业务快照持久化，事件推动界面更新</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">Task / attempt / phase / stages 解释执行；知识修订状态与正式发布另行管理。</tspan></text>
+<polyline points="365,180 445,180" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="755,180 835,180" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="990,235 990,375" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="835,437.5 755,437.5" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="445,437.5 365,437.5" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="210,500 210,575 285,575 285,655" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="990,500 990,575 915,575 915,655" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="1145,707.5 1170,707 1170,180 1145,180" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="55" y="125" width="310" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="210" y="161.76">上传 API</tspan><tspan x="210" y="185.44">提交 PG 任务记录</tspan><tspan x="210" y="209.12">尝试投递 task + attempt</tspan></text>
+<rect x="445" y="125" width="310" height="110" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="161.76">Redis / Celery 队列</tspan><tspan x="600" y="185.44">hub_ingestion</tspan><tspan x="600" y="209.12">投递失败可由 Beat 补发</tspan></text>
+<rect x="835" y="125" width="310" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="990" y="161.76">导入 Worker</tspan><tspan x="990" y="185.44">认领当前 attempt</tspan><tspan x="990" y="209.12">准备文件 → 执行 Graph</tspan></text>
+<path d="M835.0 387.0 C835.0 371.0 1145.0 371.0 1145.0 387.0 L1145.0 488.0 C1145.0 504.0 835.0 504.0 835.0 488.0 Z" fill="#eef4ff" stroke="#93aed8" stroke-width="1.6"/><path d="M835.0 387.0 C835.0 402.6 1145.0 402.6 1145.0 387.0" fill="none" stroke="#93aed8" stroke-width="1.4"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="990" y="419.26">PG 持久化阶段</tspan><tspan x="990" y="442.94">running / completed / failed</tspan><tspan x="990" y="466.62">started_at / finished_at / 产物</tspan></text>
+<rect x="445" y="375" width="310" height="125" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="600" y="419.26">Redis Stream</tspan><tspan x="600" y="442.94">短期进度事件</tspan><tspan x="600" y="466.62">通知客户端获取新状态</tspan></text>
+<rect x="55" y="375" width="310" height="125" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="210" y="419.26">Task API / SSE</tspan><tspan x="210" y="442.94">校验任务归属和访问权限</tspan><tspan x="210" y="466.62">读取事件、提供状态快照</tspan></text>
+<rect x="55" y="655" width="460" height="105" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="285" y="689.26">前端任务与详情</tspan><tspan x="285" y="712.94">批次状态 + 节点时间</tspan><tspan x="285" y="736.62">事件更新 / 轮询快照回退</tspan></text>
+<rect x="685" y="655" width="460" height="105" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="915" y="689.26">失败或中断恢复</tspan><tspan x="915" y="712.94">确认旧执行已终止 → 原任务重试</tspan><tspan x="915" y="736.62">新 attempt；已有产物可复用</tspan></text>
+
+
+
+<rect x="760" y="394" width="70" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="795" y="410">发布进度</tspan></text>
+
+
+
+<rect x="1045" y="559" width="70" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="1080" y="575">重新执行</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="845">Redis 事件不是最终事实源。SSE 断开不代表任务失败；重连 / 轮询以 PG 快照恢复。UI 能看节点时间，尚不等于完整分布式追踪与告警。</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="945">只看到 queued 时先检查队列与 Worker；看到 ready 还需发布和授权。不要用重新上传一份文件代替原任务重试。</tspan></text>
+</g></svg>

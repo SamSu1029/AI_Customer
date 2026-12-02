@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1070" viewBox="0 0 1200 1070" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">问答 Agent：模型选择动作，程序约束工具和停止</title>
+<desc id="diagram-description">问答 Agent：模型选择动作，程序约束工具和停止。simple 路由可直接检索；这里展开 agent 补查路径。运营诊断使用独立动作契约</desc>
+<defs>
+<marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
+<marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
+</defs>
+<rect width="100%" height="100%" rx="20" fill="#ffffff"/>
+<g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
+<rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
+<text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">问答 Agent：模型选择动作，程序约束工具和停止</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">simple 路由可直接检索；这里展开 agent 补查路径。运营诊断使用独立动作契约。</tspan></text>
+<polyline points="600,210 600,285" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,385 600,430 212,430 212.5,475" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,385 600,430 599.5,430 599.5,475" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="600,385 600,430 988,430 987.5,475" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="212.5,585 212,640 315,640 315,695" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="599.5,585 599,640 315,640 315,695" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="55,750 25,750 25,335 375,335" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<polyline points="987.5,585 988,640 915,640 915,695" fill="none" stroke="#148778" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-current)"/>
+<rect x="375" y="120" width="450" height="90" rx="12" fill="#fff7e9" stroke="#dba451" stroke-width="1.6"/>
+<text font-size="16" fill="#704c1b" font-weight="500" text-anchor="middle"><tspan x="600" y="146.76">路由</tspan><tspan x="600" y="170.44">simple / agent / clarify</tspan><tspan x="600" y="194.12">最多三个问题点</tspan></text>
+<rect x="375" y="285" width="450" height="100" rx="12" fill="#fff7e9" stroke="#dba451" stroke-width="1.6"/>
+<text font-size="16" fill="#704c1b" font-weight="500" text-anchor="middle"><tspan x="600" y="316.76">Agent 决策</tspan><tspan x="600" y="340.44">读取问题点 + 工具观察</tspan><tspan x="600" y="364.12">输出一个受控动作</tspan></text>
+<rect x="55" y="475" width="315" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="212.5" y="511.76">search_knowledge</tspan><tspan x="212.5" y="535.44">注册的问题点 · 查询</tspan><tspan x="212.5" y="559.12">执行受权检索 Graph</tspan></text>
+<rect x="442" y="475" width="315" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="599.5" y="511.76">read_context</tspan><tspan x="599.5" y="535.44">已返回切片作锚点</tspan><tspan x="599.5" y="559.12">同修订前后各 0–2 片</tspan></text>
+<rect x="830" y="475" width="315" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="987.5" y="511.76">finish / clarify</tspan><tspan x="987.5" y="535.44">选依据结束 / 请求澄清</tspan><tspan x="987.5" y="559.12">不能添加未搜到的知识</tspan></text>
+<rect x="55" y="695" width="520" height="110" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="315" y="731.76">工具观察与预算</tspan><tspan x="315" y="755.44">记录工具次数 / 用量 / 证据</tspan><tspan x="315" y="779.12">依据不足可补查，预算耗尽停止</tspan></text>
+<rect x="685" y="695" width="460" height="110" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="915" y="731.76">循环外收尾</tspan><tspan x="915" y="755.44">有依据 → 流式生成；澄清 → 提问</tspan><tspan x="915" y="779.12">保存状态 / 引用 / 完整依据</tspan></text>
+<rect x="631.65" y="239" width="56.7" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="660" y="255">agent</tspan></text>
+
+
+
+
+
+<rect x="115" y="324" width="70" height="27" rx="4" fill="#ffffff" fill-opacity=".97"/><text font-size="14" fill="#60748a" font-weight="400" text-anchor="middle"><tspan x="150" y="340">仍需补查</tspan></text>
+
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="875">默认问答预算：4 次工具、6 次决策、16 次模型请求、120 秒。限定结构错误最多额外纠正 3 次，也占预算。澄清、无依据与访问受限有各自结果，不强行生成完整答案。</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="980">安全边界：模型不能改 ACL、任意读文件或扩大修订范围；read_context 也不能绕过已返回锚点和当前身份检查。</tspan></text>
+</g></svg>

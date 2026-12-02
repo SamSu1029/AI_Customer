@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" role="img" aria-labelledby="diagram-title diagram-description">
 <title id="diagram-title">当前实现：业务状态、任务执行与模型调用分开</title>
-<desc id="diagram-description">当前实现：业务状态、任务执行与模型调用分开。逻辑架构；每个方框不代表一台机器。运营任务与导入共用 hub_ingestion 队列</desc>
+<desc id="diagram-description">当前实现：业务状态、任务执行与模型调用分开。两类业务 Agent 分别服务问答与运营诊断；Worker 是执行容器，不等于 Agent 数量</desc>
 <defs>
 <marker id="arrow-current" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#148778"/></marker>
 <marker id="arrow-planned" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L9 5 L1 9 Z" fill="#c98529"/></marker>
@@ -9,7 +9,7 @@
 <g font-family="&#x27;Microsoft YaHei&#x27;,&#x27;PingFang SC&#x27;,&#x27;Noto Sans CJK SC&#x27;,Arial,sans-serif">
 <rect x="28" y="29" width="5" height="29" rx="2.5" fill="#148778"/>
 <text font-size="26" fill="#17324d" font-weight="700" text-anchor="start"><tspan x="47" y="53">当前实现：业务状态、任务执行与模型调用分开</tspan></text>
-<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">逻辑架构；每个方框不代表一台机器。运营任务与导入共用 hub_ingestion 队列。</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="47" y="83">两类业务 Agent 分别服务问答与运营诊断；Worker 是执行容器，不等于 Agent 数量。</tspan></text>
 <rect x="20" y="110" width="1160" height="445" rx="15" fill="#ebf8f4" stroke="#7cbdb2"/>
 <text font-size="15" fill="#17324d" font-weight="600" text-anchor="start"><tspan x="37" y="136">应用与异步执行</tspan></text>
 <rect x="20" y="580" width="565" height="195" rx="15" fill="#ebf8f4" stroke="#7cbdb2"/>
@@ -35,9 +35,9 @@
 <rect x="860" y="285" width="265" height="65" rx="12" fill="#f3f6fa" stroke="#bdcbd9" stroke-width="1.6"/>
 <text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="992.5" y="311.1">Celery Beat</tspan><tspan x="992.5" y="334.78">待投递补发 / 定时分析</tspan></text>
 <rect x="55" y="405" width="310" height="95" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
-<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="210" y="446.1">导入 / 运营 Worker</tspan><tspan x="210" y="469.78">文档 LangGraph + 运营流程</tspan></text>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="210" y="434.26">导入 / 运营 Worker</tspan><tspan x="210" y="457.94">导入 Graph · FAQ 分析</tspan><tspan x="210" y="481.62">运营缺口诊断 Agent</tspan></text>
 <rect x="690" y="405" width="435" height="95" rx="12" fill="#ebf8f4" stroke="#7cbdb2" stroke-width="1.6"/>
-<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="907.5" y="446.1">问答 Worker</tspan><tspan x="907.5" y="469.78">FAQ / Agent / 检索 LangGraph</tspan></text>
+<text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="907.5" y="434.26">问答 Worker</tspan><tspan x="907.5" y="457.94">FAQ · 问答 Agent · 检索 Graph</tspan><tspan x="907.5" y="481.62">对外纯检索任务也复用此队列</tspan></text>
 <path d="M45.0 652.0 C45.0 636.0 300.0 636.0 300.0 652.0 L300.0 718.0 C300.0 734.0 45.0 734.0 45.0 718.0 Z" fill="#eef4ff" stroke="#93aed8" stroke-width="1.6"/><path d="M45.0 652.0 C45.0 667.6 300.0 667.6 300.0 652.0" fill="none" stroke="#93aed8" stroke-width="1.4"/>
 <text font-size="16" fill="#17324d" font-weight="500" text-anchor="middle"><tspan x="172.5" y="678.6">PostgreSQL</tspan><tspan x="172.5" y="702.28">权限 / 修订 / 正文 / 历史</tspan></text>
 <path d="M320.0 652.0 C320.0 636.0 560.0 636.0 560.0 652.0 L560.0 718.0 C560.0 734.0 320.0 734.0 320.0 718.0 Z" fill="#eef4ff" stroke="#93aed8" stroke-width="1.6"/><path d="M320.0 652.0 C320.0 667.6 560.0 667.6 560.0 652.0" fill="none" stroke="#93aed8" stroke-width="1.4"/>
@@ -56,5 +56,5 @@
 
 
 
-<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="810">图中展示主路径。导入也使用向量与外部服务；问答也读取PG并受控访问附件。所有工作进程以PG权限和业务状态为准，模型不能自行扩大工具权限。</tspan></text>
+<text font-size="14" fill="#60748a" font-weight="400" text-anchor="start"><tspan x="40" y="810">运营与导入共用 hub_ingestion；问答和纯检索共用 hub_query。图仅展示主连接：导入也使用向量与外部服务，问答也读取 PG。Agent 的工具权限始终由服务端控制。</tspan></text>
 </g></svg>

@@ -18,10 +18,79 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
 OUTPUT = ROOT / "Knowledge-Hub-面试阅读版.html"
 DOCUMENTS = [
-    ("guide", "企业项目讲解", "01-企业项目讲解.md", "01"),
-    ("interview", "口述与追问", "02-面试口述与追问.md", "02"),
-    ("resume", "简历项目描述", "03-简历项目描述.md", "03"),
+    ("guide", "业务与系统地图", "01-企业项目讲解.md", "01"),
+    ("data", "数据模型与权限", "04-数据模型与权限.md", "02"),
+    ("ingestion", "导入 Graph 逐节点", "05-导入Graph逐节点.md", "03"),
+    ("query", "检索 Graph 与问答 Agent", "06-检索Graph与问答Agent.md", "04"),
+    ("operations", "知识运营与对外集成", "07-知识运营与对外集成.md", "05"),
+    ("engineering", "工程运行与生产设计", "08-工程运行与生产设计.md", "06"),
+    ("practice", "源码导读与实战演练", "09-源码导读与实战演练.md", "07"),
+    ("interview", "面试口述与追问", "02-面试口述与追问.md", "08"),
+    ("resume", "简历项目描述", "03-简历项目描述.md", "09"),
 ]
+
+
+def load_flows():
+    source = ROOT / "图解" / "流程讲解.json"
+    if not source.is_file():
+        return {}
+    entries = json.loads(source.read_text(encoding="utf-8")).get("flows", [])
+    flows = {}
+    for flow in entries:
+        flow_id = flow.get("id", "")
+        if not re.fullmatch(r"[a-z][a-z0-9_-]*", flow_id) or flow_id in flows:
+            raise ValueError(f"流程 ID 无效或重复：{flow_id}")
+        if not isinstance(flow.get("steps"), list) or not flow["steps"]:
+            raise ValueError(f"流程没有讲解步骤：{flow_id}")
+        flows[flow_id] = flow
+    return flows
+
+
+def walkthrough_markup(flow, instance):
+    """Render authored examples as static HTML, enhanced by the local reader JS."""
+    escape = lambda value: html.escape(str(value), quote=True)
+    buttons, panels = [], []
+    for index, step in enumerate(flow["steps"]):
+        title = str(step.get("title") or step.get("id") or f"步骤 {index + 1}")
+        tab_id, panel_id = f"{instance}-tab-{index}", f"{instance}-panel-{index}"
+        buttons.append(
+            f'<button type="button" class="walkthrough-step" role="tab" '
+            f'id="{tab_id}" aria-controls="{panel_id}" aria-selected="{str(index == 0).lower()}" '
+            f'tabindex="{0 if index == 0 else -1}" data-step-index="{index}">'
+            f'<span>{index + 1:02d}</span>{escape(title)}</button>'
+        )
+        fields = "".join(
+            f'<div class="walkthrough-field"><dt>{label}</dt><dd>{escape(step.get(field, "未提供"))}</dd></div>'
+            for field, label in (("input", "输入"), ("action", "处理"), ("output", "输出"), ("failure", "失败与边界"))
+        )
+        code = str(step.get("code", "")).strip()
+        code_link = ""
+        if code:
+            path = (WORKSPACE / code).resolve()
+            if not path.is_relative_to(WORKSPACE) or not path.is_file():
+                raise ValueError(f"流程源码必须是工作区中存在的文件：{code}")
+            href = quote(Path(os.path.relpath(path, OUTPUT.parent)).as_posix(), safe="/")
+            code_link = f'<p class="walkthrough-source">源码入口：<a class="source-link" href="{href}">{escape(code)}</a></p>'
+        snapshot = json.dumps(step.get("snapshot", {}), ensure_ascii=False, indent=2)
+        panels.append(
+            f'<section class="walkthrough-panel" role="tabpanel" id="{panel_id}" '
+            f'aria-labelledby="{tab_id}" tabindex="0" data-step-panel="{index}"'
+            + (' hidden' if index else '') + '>'
+            f'<h4>{index + 1:02d} · {escape(title)}</h4><dl>{fields}</dl>{code_link}'
+            '<details class="walkthrough-snapshot"><summary>查看此步骤的示例状态</summary>'
+            f'<pre><code class="language-json">{escape(snapshot)}</code></pre></details></section>'
+        )
+    return (
+        f'<div class="walkthrough-intro"><strong>{escape(flow.get("title", flow["id"]))}</strong>'
+        f'<p>{escape(flow.get("description", ""))}</p>'
+        '<p class="walkthrough-note">教学示例，非运行日志。按步骤查看数据怎样变化；分支与并行关系以配套 Graph 图及正文为准。</p></div>'
+        f'<div class="walkthrough-tabs" role="tablist" aria-label="{escape(flow.get("title", "流程"))}讲解步骤">'
+        + "".join(buttons) + '</div><div class="walkthrough-panels">' + "".join(panels) + '</div>'
+        '<div class="walkthrough-controls"><button type="button" class="tool-button" data-step-prev disabled>← 上一步</button>'
+        f'<span class="walkthrough-position" aria-live="polite">1 / {len(panels)}</span>'
+        '<button type="button" class="tool-button" data-step-next'
+        + (' disabled' if len(panels) == 1 else '') + '>下一步 →</button></div>'
+    )
 
 
 def local_path(reference: str, source: Path) -> Path | None:
@@ -34,7 +103,7 @@ def local_path(reference: str, source: Path) -> Path | None:
     return (source.parent / parts.path).resolve()
 
 
-def clean_document(source: Path, key: str, ordinal: str):
+def clean_document(source: Path, key: str, ordinal: str, flows=None):
     renderer = MarkdownIt("commonmark", {"html": True, "breaks": False}).enable("table")
     soup = BeautifulSoup(renderer.render(source.read_text(encoding="utf-8")), "html.parser")
     for node in soup.find_all(["script", "iframe", "object", "embed", "style", "link", "base", "form", "input"]):
@@ -47,6 +116,18 @@ def clean_document(source: Path, key: str, ordinal: str):
             value = str(node.get(attr, "")).strip()
             if re.match(r"(?i)^\s*(javascript|vbscript|data):", value):
                 del node[attr]
+
+    for index, node in enumerate(soup.select("[data-walkthrough]")):
+        flow_id = str(node.get("data-walkthrough", ""))
+        flow = (flows or {}).get(flow_id)
+        if flow is None:
+            raise ValueError(f"正文引用了未定义的流程：{source.name}: {flow_id}")
+        node["class"] = [*node.get("class", []), "walkthrough"]
+        node["aria-label"] = str(flow.get("title", flow_id))
+        node.clear()
+        fragment = BeautifulSoup(walkthrough_markup(flow, f"{key}-flow-{index}"), "html.parser")
+        for child in list(fragment.contents):
+            node.append(child.extract())
 
     for img in soup.find_all("img"):
         reference = str(img.get("src", ""))
@@ -75,6 +156,8 @@ def clean_document(source: Path, key: str, ordinal: str):
         if href.startswith("#"):
             continue
         path = local_path(href, source)
+        if "walkthrough-source" in str(link.parent.get("class", [])):
+            continue  # These source links were already made relative to OUTPUT.
         if path in known_paths:
             link["href"] = f"#{known_paths[path]}"
             link["data-document-link"] = known_paths[path]
@@ -160,11 +243,18 @@ figure{margin:27px 0;border:1px solid #deE8ed;border-radius:10px;background:#f9f
 """
 
 
+CSS += r"""
+.document-list{display:block;padding:0}.document-picker{padding:0 16px 5px;flex-shrink:0}.document-picker label{display:block;font-size:11px;color:var(--muted);margin:0 10px 7px}.document-picker select{width:100%;padding:11px 31px 11px 12px;border:1px solid #b9d9d3;border-radius:9px;background:#eaf6f2;color:#205e59;font:600 13px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;cursor:pointer}.toc{min-height:100px}.sidebar .brand{flex-shrink:0}.walkthrough{margin:26px 0;border:1px solid #bcdad6;border-radius:12px;background:#f9fcfb;overflow:hidden}.walkthrough-intro{padding:20px 22px 12px;border-bottom:1px solid #d7e7e2}.walkthrough-intro>strong{font-size:17px}.walkthrough-intro p{font-size:13px!important;line-height:1.8;margin:8px 0!important}.walkthrough-intro .walkthrough-note{color:#59766c;font-size:12px!important}.walkthrough-tabs{display:flex;gap:7px;padding:13px 17px;background:#edf6f3;overflow-x:auto;scrollbar-width:thin}.walkthrough-step{flex:0 0 auto;display:flex;align-items:center;gap:7px;max-width:235px;text-align:left;border:1px solid #ccddd8;border-radius:8px;padding:9px 11px;background:white;color:#496b64;font-size:12px;line-height:1.5}.walkthrough-step>span{font:700 11px Consolas,monospace;opacity:.75}.walkthrough-step[aria-selected=true]{background:#167c72;color:white;border-color:#167c72}.walkthrough-panel{padding:19px 22px 7px}.walkthrough-panel>h4{margin:0 0 16px!important;font-size:17px!important}.walkthrough-panel dl{display:grid;gap:12px;margin:0}.walkthrough-field{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;font-size:13px;line-height:1.85}.walkthrough-field dt{font-weight:700;color:#247265}.walkthrough-field dd{margin:0;color:#355269;white-space:pre-wrap;overflow-wrap:anywhere}.walkthrough-source{font-size:12px!important;margin-top:17px!important}.walkthrough-snapshot{margin:13px 0!important}.walkthrough-snapshot pre{margin:0!important;border-radius:0}.walkthrough-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 20px;border-top:1px solid #dce9e5;background:#f2f8f5}.walkthrough-position{font-size:12px;color:#557c70;font-variant-numeric:tabular-nums}.walkthrough-controls button:disabled{opacity:.4}.walkthrough-panel:focus-visible{outline:2px solid #53a99a;outline-offset:-3px}
+@media(max-width:500px){.walkthrough-intro,.walkthrough-panel{padding-left:15px;padding-right:15px}.walkthrough-field{grid-template-columns:1fr;gap:1px}.walkthrough-tabs{padding-left:12px;padding-right:12px}.walkthrough-controls{padding-left:14px;padding-right:14px}.walkthrough-step{max-width:195px}.document-picker{padding-bottom:0}.document-meta .right .updated-date{display:none}}
+@media print{.walkthrough{border:1px solid #aaa;overflow:visible;background:white;break-inside:auto}.walkthrough-tabs,.walkthrough-controls{display:none!important}.walkthrough-panel,.walkthrough-panel[hidden]{display:block!important;padding:14px;border-top:1px solid #ddd;break-inside:auto}.walkthrough-intro{padding:14px}.walkthrough-field{font-size:9pt;grid-template-columns:70px minmax(0,1fr)}.walkthrough-panel h4{break-after:avoid}.walkthrough-snapshot{break-inside:auto}.walkthrough-source{font-size:8pt!important}}
+"""
+
+
 SCRIPT = r"""
 (() => {
   'use strict';
-  const documents = JSON.parse(document.querySelector('#document-data').textContent);
-  const searchIndex = JSON.parse(document.querySelector('#search-data').textContent);
+  const documents = JSON.parse(document.querySelector('#reader-document-metadata').textContent);
+  const searchIndex = JSON.parse(document.querySelector('#reader-search-index').textContent);
   const articles = [...document.querySelectorAll('.article')];
   const search = document.querySelector('#search');
   const results = document.querySelector('#search-results');
@@ -184,6 +274,7 @@ SCRIPT = r"""
     current=id;
     articles.forEach(x=>x.hidden=x.id!=='document-'+id);
     document.querySelectorAll('.document-button').forEach(x=>x.setAttribute('aria-current',String(x.dataset.document===id)));
+    document.querySelector('#document-select').value=id;
     const info=documents.find(x=>x.id===id);
     document.querySelector('#current-label').textContent=info.label;
     document.querySelector('#section-count').textContent=info.navigation.filter(x=>x.level===2).length+' 个章节';
@@ -227,12 +318,41 @@ SCRIPT = r"""
     if(!hits.length)markup+='<p class="search-empty">没有找到对应内容，试试“权限”“发布”或“成本”。</p>';
     results.innerHTML=markup;
   }
+  function selectStep(box, index, focus=false){
+    const tabs=[...box.querySelectorAll('.walkthrough-step')];
+    if(index<0||index>=tabs.length)return;
+    tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
+    box.querySelectorAll('.walkthrough-panel').forEach((panel,i)=>panel.hidden=i!==index);
+    box.dataset.currentStep=String(index);
+    box.querySelector('[data-step-prev]').disabled=index===0;
+    box.querySelector('[data-step-next]').disabled=index===tabs.length-1;
+    box.querySelector('.walkthrough-position').textContent=(index+1)+' / '+tabs.length;
+    if(focus){tabs[index].focus();tabs[index].scrollIntoView({block:'nearest',inline:'nearest'});}
+    updateProgress();
+  }
+  document.querySelectorAll('.walkthrough').forEach(box=>{
+    box.dataset.currentStep='0';
+    box.addEventListener('click',event=>{
+      const tab=event.target.closest('.walkthrough-step');
+      if(tab){selectStep(box,Number(tab.dataset.stepIndex));return;}
+      if(event.target.closest('[data-step-prev]'))selectStep(box,Number(box.dataset.currentStep)-1);
+      if(event.target.closest('[data-step-next]'))selectStep(box,Number(box.dataset.currentStep)+1);
+    });
+    box.addEventListener('keydown',event=>{
+      if(!event.target.closest('.walkthrough-step'))return;
+      const count=box.querySelectorAll('.walkthrough-step').length;
+      const current=Number(box.dataset.currentStep);
+      const next={ArrowRight:(current+1)%count,ArrowLeft:(current-1+count)%count,Home:0,End:count-1}[event.key];
+      if(next!==undefined){event.preventDefault();selectStep(box,next,true);}
+    });
+  });
+  document.querySelector('#document-select').addEventListener('change',event=>openDocument(event.target.value));
   document.addEventListener('click',event=>{
     const doc=event.target.closest('[data-document-link]');if(doc){event.preventDefault();openDocument(doc.dataset.documentLink);return;}
     const button=event.target.closest('.document-button');if(button){openDocument(button.dataset.document);return;}
     const nav=event.target.closest('#toc a');if(nav){event.preventDefault();openDocument(current,nav.dataset.target);return;}
     const result=event.target.closest('.search-result');if(result){
-      const words=normalize(search.value).trim().split(/\s+/).filter(Boolean);openDocument(result.dataset.document,result.dataset.resultTarget);const target=document.getElementById(result.dataset.resultTarget);const section=target?.closest('section');if(section)section.querySelectorAll('details').forEach(x=>{if(words.every(w=>normalize(x.textContent).includes(w)))x.open=true;});results.hidden=true;detailsState();return;
+      const words=normalize(search.value).trim().split(/\s+/).filter(Boolean);openDocument(result.dataset.document,result.dataset.resultTarget);const target=document.getElementById(result.dataset.resultTarget);const section=target?.closest('section');if(section){section.querySelectorAll('details').forEach(x=>{if(words.every(w=>normalize(x.textContent).includes(w)))x.open=true;});section.querySelectorAll('.walkthrough').forEach(box=>{const panels=[...box.querySelectorAll('.walkthrough-panel')];const index=panels.findIndex(panel=>words.every(w=>normalize(panel.textContent).includes(w)));if(index>=0)selectStep(box,index);});}results.hidden=true;detailsState();return;
     }
     const img=event.target.closest('img.diagram-image');if(img){const dialog=document.querySelector('#zoom');document.querySelector('#zoom-image').src=img.src;document.querySelector('#zoom-image').alt=img.alt;document.querySelector('#zoom-caption').textContent=img.alt||'图解';dialog.showModal();return;}
     if(!event.target.closest('.search-wrap')&&!event.target.closest('.search-results'))results.hidden=true;
@@ -240,7 +360,7 @@ SCRIPT = r"""
   search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderSearch,100);});
   search.addEventListener('focus',()=>{if(search.value.trim())renderSearch();});
   search.addEventListener('keydown',event=>{if(event.key==='Enter'){const first=results.querySelector('.search-result');if(first){event.preventDefault();first.click();}}if(event.key==='Escape'){results.hidden=true;search.blur();}});
-  document.addEventListener('keydown',event=>{if(event.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){event.preventDefault();search.focus();}if(event.key==='Escape'){results.hidden=true;closeMenu();}});
+  document.addEventListener('keydown',event=>{if(event.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){event.preventDefault();search.focus();}if(event.key==='Escape'){results.hidden=true;closeMenu();}});
   document.querySelector('#menu-toggle').addEventListener('click',()=>{const open=sidebar.classList.toggle('open');backdrop.classList.toggle('visible',open);document.querySelector('#menu-toggle').setAttribute('aria-expanded',String(open));});
   backdrop.addEventListener('click',closeMenu);
   document.querySelector('#toggle-details').addEventListener('click',()=>{const nodes=[...activeArticle().querySelectorAll('details')];const close=nodes.length&&nodes.every(x=>x.open);nodes.forEach(x=>x.open=!close);detailsState();});
@@ -266,22 +386,29 @@ def safe_json(value):
 
 def build():
     articles, metadata, search_data = [], [], []
+    flows = load_flows()
     for key, label, filename, ordinal in DOCUMENTS:
         source = ROOT / filename
         if not source.is_file():
             raise FileNotFoundError(f"尚未找到正文：{source}")
-        body, title, navigation, sections = clean_document(source, key, ordinal)
+        body, title, navigation, sections = clean_document(source, key, ordinal, flows)
         metadata.append({"id": key, "label": label, "title": title, "navigation": navigation})
         search_data.extend(sections)
         articles.append(f'<article class="article" id="document-{key}" aria-label="{html.escape(label)}"'+(' hidden' if key != DOCUMENTS[0][0] else '')+'>'+body+'</article>')
-    doc_buttons = "".join(f'<button class="document-button" data-document="{key}" aria-current="{str(i == 0).lower()}"><span class="number">{ordinal}</span><span>{html.escape(label)}</span></button>' for i, (key, label, _, ordinal) in enumerate(DOCUMENTS))
+    doc_options = "".join(f'<option value="{key}">{ordinal} · {html.escape(label)}</option>' for key, label, _, ordinal in DOCUMENTS)
+    doc_buttons = ('<div class="document-picker"><label for="document-select">按学习顺序选择一篇</label>'
+                   f'<select id="document-select" aria-label="选择阅读材料">{doc_options}</select></div>')
     page = f'''<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Knowledge Hub · 企业项目与面试资料</title><style>{CSS}</style></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Knowledge Hub · 项目全解</title><style>{CSS}</style></head>
 <body><div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
 <aside class="sidebar" aria-label="阅读导航"><div class="brand"><div class="brand-line"><span class="brand-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-3H4V4Z"/><path d="M20 4h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-3h3V4Z"/><path d="M7 8h3M7 11h3M16 8h1M16 11h1"/></svg></span><h1>Knowledge Hub</h1></div><p>企业项目 · 面试资料</p></div><div class="nav-label">阅读材料</div><nav class="document-list" aria-label="材料切换">{doc_buttons}</nav><div class="nav-label">本篇目录</div><nav id="toc" class="toc" aria-label="章节目录"></nav><div class="sidebar-foot"><span class="status-dot"></span>离线阅读 · 点击图解可放大</div></aside>
 <div class="backdrop"></div><main class="main"><header class="topbar"><button class="tool-button mobile-menu" id="menu-toggle" aria-label="打开阅读目录" aria-expanded="false">☰ 目录</button><div class="breadcrumb">面试资料 <span aria-hidden="true"> / </span> <b id="current-label">企业项目讲解</b></div><div class="top-actions"><div class="search-wrap"><span class="search-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></span><input id="search" type="search" placeholder="搜索资料中的内容" aria-label="搜索全部资料" autocomplete="off"><span class="search-key" aria-hidden="true">/</span></div><button class="tool-button" id="toggle-details">展开全部</button><button class="tool-button" id="print">打印本篇</button></div></header><div class="search-results" id="search-results" aria-live="polite" hidden></div><div class="reading-shell"><div class="document-meta"><span class="pill">业务 · 设计 · 实现 · 演进</span><div class="right"><span id="section-count"></span><span>阅读进度 <b id="progress-label">0%</b></span></div></div>{''.join(articles)}<footer class="reading-end"><span>Knowledge Hub · 企业知识管理与智能问答</span><button id="to-top">回到顶部 ↑</button></footer></div></main>
 <dialog class="zoom-dialog" id="zoom" aria-label="查看图解"><div class="zoom-head"><span id="zoom-caption">图解</span><span class="zoom-note">小屏幕可横向滚动查看</span><button id="zoom-close" class="tool-button">关闭 ✕</button></div><div class="zoom-body"><img id="zoom-image" alt=""></div></dialog>
-<script type="application/json" id="document-data">{safe_json(metadata)}</script><script type="application/json" id="search-data">{safe_json(search_data)}</script><script>{SCRIPT}</script></body></html>'''
+<script type="application/json" id="reader-document-metadata">{safe_json(metadata)}</script><script type="application/json" id="reader-search-index">{safe_json(search_data)}</script><script>{SCRIPT}</script></body></html>'''
+    page = page.replace("企业项目 · 面试资料", "项目全解 · 学习与面试")
+    page = page.replace('面试资料 <span aria-hidden="true"> / </span>', '项目全解 <span aria-hidden="true"> / </span>')
+    page = page.replace('<b id="current-label">企业项目讲解</b>', '<b id="current-label">业务与系统地图</b>')
+    page = page.replace('<span id="section-count"></span>', '<span class="updated-date">更新于 2026-12-02</span><span id="section-count"></span>')
     OUTPUT.write_text(page, encoding="utf-8")
     print(json.dumps({"output": str(OUTPUT), "bytes": OUTPUT.stat().st_size, "documents": len(metadata), "chapters": len(search_data), "embedded_images": page.count('class="diagram-image"') + page.count('class="diagram-image ')}, ensure_ascii=True))
 

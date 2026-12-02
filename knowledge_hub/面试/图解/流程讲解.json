@@ -1,0 +1,380 @@
+{
+  "flows": [
+    {
+      "id": "ingestion",
+      "title": "跟一份 DOCX 走完七个节点",
+      "description": "以《差旅标准.docx》为教学材料。U1 / R1 / A1 是知识单元、修订和 attempt 的简写；快照只展示部分实际字段，hash 与向量使用占位说明。",
+      "steps": [
+        {
+          "id": "detect",
+          "title": "识别格式",
+          "input": "图外已准备原件路径；执行服务传入 unit_id=U1、source_id=R1、task_id=A1。",
+          "action": "检查文件，判定类型和标题。DOCX 进入转换节点；MD 走另一条边直接处理图片。",
+          "output": "document_type、file_title；格式决定后续边。",
+          "failure": "空路径、缺失 / 非普通文件或不支持的格式不能继续；内容大小与空正文由上传及后续环节另行校验。图外准备不属于七个注册节点。",
+          "code": "backend/app/workflows/ingestion/nodes/detect_document_type.py",
+          "snapshot": {
+            "unit_id": "U1",
+            "source_id": "R1",
+            "task_id": "A1",
+            "original_filename": "差旅标准.docx",
+            "document_type": "docx",
+            "file_title": "差旅标准"
+          }
+        },
+        {
+          "id": "convert",
+          "title": "转换为 Markdown",
+          "input": "DOCX 原件路径与工作目录。",
+          "action": "使用 DOCX 转换组件保留文字结构并提取图片；PDF 使用 MinerU，TXT 走纯文本处理。",
+          "output": "markdown_path 指向本次工作目录中的 Markdown。",
+          "failure": "外部解析可能失败；转换成功仍需抽查排版和内容。不能认为所有格式转换完全无损。",
+          "code": "backend/app/workflows/ingestion/nodes/convert_to_markdown.py",
+          "snapshot": {
+            "document_type": "docx",
+            "markdown_path": ".../A1/converted.md"
+          }
+        },
+        {
+          "id": "images",
+          "title": "处理图片",
+          "input": "Markdown 文件及 images 引用。",
+          "action": "关联图片资源、保存对象；需要时调用视觉模型，把描述写入 alt，保留路径与图片关联。",
+          "output": "Markdown 里的图片可被文本检索理解，images 保留资源信息。",
+          "failure": "没有图片也经过节点；坏路径或外部描述失败按实际规则处理。视觉文字不能替代核对关键数字。",
+          "code": "backend/app/workflows/ingestion/nodes/process_markdown_images.py",
+          "snapshot": {
+            "markdown_path": ".../A1/converted.md",
+            "images": [
+              {
+                "relative_path": "images/travel.png",
+                "description": "教学摘要：差旅审批流程"
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "id": "split",
+          "title": "切分正文",
+          "input": "带图片描述的 Markdown。",
+          "action": "按标题层级和长度处理文本，表格、图片原子采用对应规则。TXT 保留纯文本语义。",
+          "output": "chunks 包含正文与 title_path，供后续补充元数据。",
+          "failure": "过长内容、空切片与数量上限有校验；800 / 100 是字符窗口与重叠，不是模型 Token。",
+          "code": "backend/app/workflows/ingestion/nodes/split_document.py",
+          "snapshot": {
+            "chunks": [
+              {
+                "content": "住宿按适用标准报销。",
+                "title_path": [
+                  "差旅标准",
+                  "住宿"
+                ]
+              },
+              {
+                "content": "提交报销时应附审批记录。",
+                "title_path": [
+                  "差旅标准",
+                  "材料"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "metadata",
+          "title": "补元数据并衔接持久化",
+          "input": "切片、U1/R1、标题、原件对象键。",
+          "action": "节点补 unit_id、revision_id、source_id、file_title 和正文 hash；外层服务适配保存 PG 切片及标准化正文。",
+          "output": "每片具备可关联身份与正文 hash；稳定 ID 由执行流程确定。",
+          "failure": "节点代码与外层持久化不是同一层；数据缺失不能靠模型补出。",
+          "code": "backend/app/workflows/ingestion/nodes/attach_metadata.py",
+          "snapshot": {
+            "chunks": [
+              {
+                "unit_id": "U1",
+                "revision_id": "R1",
+                "source_id": "R1",
+                "file_title": "差旅标准",
+                "content": "住宿按适用标准报销。",
+                "content_hash": "<正文 UTF-8 SHA256>",
+                "title_path": [
+                  "差旅标准",
+                  "住宿"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "embed",
+          "title": "生成 dense / sparse",
+          "input": "带标题路径与正文的 chunks。",
+          "action": "拼接“文件、标题路径、正文”，按最多 10 片一批调用 BGE-M3；同进程模型复用并用锁保护推理。",
+          "output": "每个切片增加 dense_vector 和 sparse_vector。",
+          "failure": "输入 / 输出数量不一致时失败；更多导入线程不等于 GPU 推理无限并行。",
+          "code": "backend/app/workflows/ingestion/nodes/embed_chunks.py",
+          "snapshot": {
+            "chunks": [
+              {
+                "content": "住宿按适用标准报销。",
+                "dense_vector": "<实际为浮点列表，示例省略>",
+                "sparse_vector": "<实际为稀疏权重，示例省略>"
+              }
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "title": "索引写入与核验",
+          "input": "稳定 chunk ID、正文 hash 和向量。",
+          "action": "按稳定 ID upsert；对该修订 Strong 读回，核对切片 ID/hash 清单。",
+          "output": "inserted_count、collection_name；外层收尾才把 Revision 标为 ready。",
+          "failure": "写入成功但核验不通过仍不能视为可用。完成后还需人工发布与阅读授权。",
+          "code": "backend/app/workflows/ingestion/nodes/write_milvus.py",
+          "snapshot": {
+            "inserted_count": 2,
+            "collection_name": "knowledge_hub_chunks_v1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "query",
+      "title": "跟一次检索看并行、融合与重排",
+      "description": "教学问题：住宿报销标准是什么？默认 Agent 路径由工具提供查询和范围；basic 模式可先加历史改写。流程卡片是阅读顺序，直接 / HyDE 两分支在实际图中并行。",
+      "steps": [
+        {
+          "id": "entry",
+          "title": "输入问题与范围",
+          "input": "task / attempt、当前身份、问题和经过授权的发布修订。",
+          "action": "默认 Agent 工具构建检索 State；basic 通过 LoadContextAndRewrite 加载有效历史并按需改写。",
+          "output": "original_query、rewritten_query、allowed_revisions。",
+          "failure": "原问题、检索查询和证据正文用途不同；模型不能自行声明一个更大的可读范围。",
+          "code": "backend/app/workflows/query/graph.py",
+          "snapshot": {
+            "task_id": "T1",
+            "attempt_id": "A1",
+            "original_query": "住宿报销标准是什么？",
+            "rewritten_query": "住宿报销标准是什么？",
+            "allowed_revisions": [
+              "R1"
+            ]
+          }
+        },
+        {
+          "id": "parallel",
+          "title": "并行跑直接 / HyDE",
+          "input": "同一查询及同一授权范围。",
+          "action": "SearchMilvus 用原查询做 hybrid；SearchHyde 用 LLM 假设文本扩展查询后再 hybrid。每一分支内部先融合 dense/sparse。",
+          "output": "direct_chunks 与 hyde_chunks 分别写入 State。",
+          "failure": "HyDE 是检索线索，不是回答资料；该分支失败可留警告、空结果。实际两分支无先后依赖。",
+          "code": "backend/app/workflows/query/nodes.py",
+          "snapshot": {
+            "direct_chunks": [
+              {
+                "chunk_id": "C1",
+                "revision_id": "R1",
+                "score": 0.8
+              },
+              {
+                "chunk_id": "C2",
+                "revision_id": "R1",
+                "score": 0.7
+              }
+            ],
+            "hyde_chunks": [
+              {
+                "chunk_id": "C2",
+                "revision_id": "R1",
+                "score": 0.82
+              },
+              {
+                "chunk_id": "C3",
+                "revision_id": "R1",
+                "score": 0.65
+              }
+            ]
+          }
+        },
+        {
+          "id": "rrf",
+          "title": "等待汇合，再做 RRF",
+          "input": "两分支均已返回，可能有空分支。",
+          "action": "按 chunk_id 去重和融合名次；C2 在两分支均出现，会累计两个 1/(60+rank)。",
+          "output": "retrieved_chunks：C2 优先，之后是 C1、C3。",
+          "failure": "这里的 RRF 分数不是答对概率，也不是把上一步原始分数平均。只在候选有效时合并。",
+          "code": "backend/app/workflows/query/nodes.py",
+          "snapshot": {
+            "retrieved_chunks": [
+              {
+                "chunk_id": "C2",
+                "score": 0.032522
+              },
+              {
+                "chunk_id": "C1",
+                "score": 0.016393
+              },
+              {
+                "chunk_id": "C3",
+                "score": 0.016129
+              }
+            ]
+          }
+        },
+        {
+          "id": "rerank",
+          "title": "取 PG 原文并重排",
+          "input": "融合的候选 ID / 修订 / hash。",
+          "action": "验证当前授权和发布状态，从 PG 读原文；重排模型评分，应用阈值和数量限制，再检查有效性。",
+          "output": "reranked_chunks 提供真实正文与章节位置。",
+          "failure": "同一记录在排队和处理期间可能失效。资料不足、访问受限、依赖失败不能混成一个空答案。",
+          "code": "backend/app/workflows/query/nodes.py",
+          "snapshot": {
+            "reranked_chunks": [
+              {
+                "chunk_id": "C2",
+                "unit_id": "U1",
+                "revision_id": "R1",
+                "content_hash": "<正文 SHA256>",
+                "score": 0.91,
+                "content": "住宿按适用标准报销。",
+                "chunk_index": 1,
+                "file_title": "差旅标准",
+                "title_path": [
+                  "住宿"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "outside",
+          "title": "Graph 返回以后",
+          "input": "已授权真实切片与检索审计。",
+          "action": "Agent 可继续补查 / 读上下文；满足结束条件后，外层用真实依据生成答案并保存引用和完整依据。",
+          "output": "工具观察，或进入后续回答生成。",
+          "failure": "生成不是 Rerank 内的又一个隐藏节点。纯检索接口只返回原文，连 HyDE 和回答生成也不运行。",
+          "code": "backend/app/query_agent_execution.py",
+          "snapshot": {
+            "task_id": "T1",
+            "attempt_id": "A1",
+            "retrieval_audit": {
+              "教学说明": "此处返回检索审计，具体字段见当前代码"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "title": "一次分点问答：决定、执行、观察、再决定",
+      "description": "教学问题包含两个独立事项：“住宿上限是什么？报销需要什么材料？”下列动作是可能路径，不是每次都必须执行的固定步骤；例中两个分点都在同一个注册范围内检索。",
+      "steps": [
+        {
+          "id": "route",
+          "title": "路由并登记问题点",
+          "input": "当前问题与已经复核的历史。",
+          "action": "模型选择 agent，程序校验 points 是否属于原问题，登记 q1 / q2。",
+          "output": "进入有界决策循环。",
+          "failure": "只是多个背景词不必拆成多个分点；缺关键条件可走 clarify。",
+          "code": "backend/app/workflows/query/agent_flow.py",
+          "snapshot": {
+            "route": "agent",
+            "query": "住宿上限是什么？报销需要什么材料？",
+            "points": [
+              "住宿上限是什么？",
+              "报销需要什么材料？"
+            ],
+            "clarification": ""
+          }
+        },
+        {
+          "id": "first",
+          "title": "先搜索 q1",
+          "input": "已登记的问题点，无可用观察。",
+          "action": "模型选 search_knowledge；服务端校验参数并执行受权检索工具。",
+          "output": "观察里有 reference、title、section、text。",
+          "failure": "工具不接受随意扩大的身份或 revision；模型工具参数还受预算限制。",
+          "code": "backend/app/workflows/query/agent_tools.py",
+          "snapshot": {
+            "action": "search_knowledge",
+            "question": "住宿上限是什么？",
+            "subquestion_id": "q1"
+          }
+        },
+        {
+          "id": "context",
+          "title": "需要时补读相邻片",
+          "input": "q1 的返回引用 C1 已知，但条件可能在相邻片。",
+          "action": "read_context 使用已返回 anchor_ref，在同一修订中按窗口补读。",
+          "output": "更多真实上下文进入该分点的依据集合。",
+          "failure": "不能拿任意 chunk ID 读库；前后各最多 2 片，并继续复核 ACL。",
+          "code": "backend/app/workflows/query/agent_tools.py",
+          "snapshot": {
+            "action": "read_context",
+            "anchor_ref": "C1",
+            "before": 1,
+            "after": 1
+          }
+        },
+        {
+          "id": "second",
+          "title": "再搜索 q2",
+          "input": "q1 已有依据，q2 尚未搜索。",
+          "action": "决策选 q2 检索，必要时根据既有观察改善问法。",
+          "output": "q2 有独立引用集合，例如 C3。",
+          "failure": "不能把 q1 的证据自动当作 q2 已被解答。每次工具和模型请求都累计预算。",
+          "code": "backend/app/workflows/query/agent_flow.py",
+          "snapshot": {
+            "action": "search_knowledge",
+            "question": "报销需要什么材料？",
+            "subquestion_id": "q2"
+          }
+        },
+        {
+          "id": "finish",
+          "title": "列出足够依据并结束",
+          "input": "各分点已搜索，得到本轮真实 references。",
+          "action": "finish 按分点列出支撑引用，程序核验分点与引用归属；没有解决的点保留未解决状态。",
+          "output": "确认可用依据，退出补查循环。",
+          "failure": "finish 不是一份自由编造的最终答案；引用必须来自对应分点工具结果。",
+          "code": "backend/app/workflows/query/agent_flow.py",
+          "snapshot": {
+            "action": "finish",
+            "evidence": [
+              {
+                "subquestion_id": "q1",
+                "references": [
+                  "C1"
+                ]
+              },
+              {
+                "subquestion_id": "q2",
+                "references": [
+                  "C3"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "answer",
+          "title": "外层生成与结果保存",
+          "input": "当前有效的编号原文依据。",
+          "action": "生成模型组织答案，校验引用，保存完整依据；通过 SSE 发给前端，后续历史继续复核。",
+          "output": "带来源的答案、覆盖状态、用量、时间。",
+          "failure": "hash 与引用存在性校验不等于逐句事实自动证明；拒答、部分回答和澄清保留各自语义。",
+          "code": "backend/app/workflows/query/answer.py",
+          "snapshot": {
+            "教学说明": "最终记录属于 QueryTurn / Task / TurnEvidence，不是 Agent Decision",
+            "citations": [
+              "C1",
+              "C3"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
