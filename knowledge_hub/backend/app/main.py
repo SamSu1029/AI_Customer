@@ -121,11 +121,13 @@ def create_app(settings: Settings | None = None, sessions=None) -> FastAPI:
     from app.query_api import router as query_router
     from app.operations_model_config import router as model_config_router
     from app.operations_api import router as operations_router
+    from app.retrieval_api import router as retrieval_router
     app.include_router(task_router)
     app.include_router(knowledge_router)
     app.include_router(query_router)
     app.include_router(model_config_router)
     app.include_router(operations_router)
+    app.include_router(retrieval_router)
 
     from app.errors import AppError
     @app.exception_handler(AppError)

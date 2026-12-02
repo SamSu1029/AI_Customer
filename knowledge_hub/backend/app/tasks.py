@@ -48,6 +48,16 @@ def query_execute(task_id: str, attempt_id: str):
         execute_runtime_check(sessions, publisher, task_id, attempt_id, "hub_query")
 
 
+@shared_task(name="knowledge_hub.query.retrieve", ignore_result=True)
+def retrieval_execute(payload: dict):
+    from app.retrieval_service import execute_retrieval
+    sessions, _ = resources()
+    settings = get_settings()
+    with Redis.from_url(settings.broker_url(), decode_responses=True,
+                        socket_connect_timeout=2, socket_timeout=2) as redis:
+        execute_retrieval(sessions, settings, redis, payload)
+
+
 @shared_task(bind=True, name="knowledge_hub.operations.redispatch", ignore_result=True)
 def redispatch(self):
     sessions, _ = resources()
