@@ -1,0 +1,49 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+*.egg-info/
+
+# Web
+node_modules/
+.next/
+*.tsbuildinfo
+coverage/
+dist/
+build/
+
+# Data, logs, local backups
+.runtime/
+.backups/
+uploads/
+*.log
+*.db
+*.sqlite*
+*.sql
+*.dump
+*.bak
+celerybeat-schedule*
+*.tar
+*.tar.gz
+*.zip
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
